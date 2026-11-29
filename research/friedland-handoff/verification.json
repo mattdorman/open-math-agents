@@ -1,0 +1,50 @@
+{
+  "lean": "4.33.1",
+  "originalCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "soleImport": "FormalConjectures.Arxiv.\u00ab0805.3777\u00bb.TensorRank",
+  "warningsAsErrors": true,
+  "runs": [
+    {
+      "source": "FriedlandFullIntegerCritical.lean",
+      "sourceSHA256": "8f5e5bc5b6859e34dbaf75623c8f2c5a2ebdefef53a9b15f3d1b67cd3e815be0",
+      "appendForExactAudit": "IntegerCritical.audit-tail.txt",
+      "kernel": {
+        "source": "FriedlandFullIntegerCriticalAudit.lean",
+        "sha256": "9593caaff269bb2c8a5ca90bf8273af7c050c5cf948e53fa6b55768579e983e3",
+        "bytes": 1152892,
+        "exit": 0,
+        "seconds": 211.83,
+        "peakMiB": 10427,
+        "oleanSHA256": "0eef74cc7df3c2a34765852a967fd7a194be25570b6576b6cd74707729eecfce"
+      },
+      "readbacks": [
+        "'FriedlandFullRelation.packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandStrideRescue.packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.normal_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.five_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.from_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandCyclicSquare.pure_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.every_funded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.every_critical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "UnrestrictedPureRectangleAudit.lean",
+      "sourceSHA256": "cf5b17def5e4ec804fb79e8858e4ff8e6f155d7a04107d08e9bdbcde6ca57a88",
+      "appendForExactAudit": null,
+      "kernel": {
+        "source": "UnrestrictedPureRectangleAudit.lean",
+        "sha256": "cf5b17def5e4ec804fb79e8858e4ff8e6f155d7a04107d08e9bdbcde6ca57a88",
+        "bytes": 167701,
+        "exit": 0,
+        "seconds": 30.95,
+        "peakMiB": 6258,
+        "oleanSHA256": "5db6877c1eafeadb001cd67c51f20806cda6c647ad9ac3486efed3aa042a1cdc"
+      },
+      "readbacks": [
+        "'FriedlandCyclicRectangle.all_savings' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandCyclicRectangle.unrestricted_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ]
+}
