@@ -10,10 +10,16 @@ import tempfile
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout",type=Path)
+    parser.add_argument("--source",help="Replay one source filename from verification.json")
     args=parser.parse_args()
     root=Path(__file__).resolve().parent
     fc=args.checkout.resolve()
     record=json.loads((root/"verification.json").read_text())
+    runs=record["runs"]
+    if args.source:
+        runs=[run for run in runs if run["source"]==args.source]
+        if not runs:
+            parser.error("Unknown proof source: "+args.source)
     commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=fc,text=True).strip()
     if commit!=record["originalCommit"]:
         raise SystemExit("Use the formal-conjectures commit in verification.json")
@@ -21,7 +27,7 @@ def main():
     if record["lean"] not in ver:
         raise SystemExit("Lean version differs from the recorded toolchain")
     with tempfile.TemporaryDirectory() as tmp:
-        for run in record["runs"]:
+        for run in runs:
             raw=(root/run["source"]).read_bytes()
             if sha256(raw).hexdigest()!=run["sourceSHA256"]:
                 raise SystemExit("Source digest mismatch for "+run["source"])
@@ -30,7 +36,8 @@ def main():
             if sha256(raw).hexdigest()!=run["kernel"]["sha256"]:
                 raise SystemExit("Audit digest mismatch")
             src=Path(tmp)/run["kernel"]["source"];src.write_bytes(raw)
-            result=subprocess.run(["lake","env","lean","-j1","-M14000","-DElab.async=false",
+            memory=run.get("leanMemoryMiB",14000)
+            result=subprocess.run(["lake","env","lean","-j1",f"-M{memory}","-DElab.async=false",
                                    "-DwarningAsError=true",str(src)],cwd=fc,capture_output=True,text=True)
             if result.returncode:
                 raise SystemExit(result.stdout+result.stderr)

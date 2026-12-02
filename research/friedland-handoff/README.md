@@ -1,80 +1,96 @@
 # Friedland tensor rank handoff
 
-Matt Dorman · 29 November 2026
+Matt Dorman · 2 December 2026
 
-The open target is Friedland’s conjecture on the generic rank of complex
-three-tensors in the ordered critical range. The enclosed proofs establish
-families of the conjecture and geometric lemmas for proving further cases.
-The general conjecture remains open.
+This handoff concerns the generic complex tensor rank of ordered formats
+(a × b × c) in Friedland’s critical range. The general conjecture remains open.
+The latest standalone file contains the integer-slope, rational-offset and
+neighboring-width proofs. [Lean source](FriedlandNeighborWidths.lean) · [Replay receipt](verification.json)
 
-## Main theorem
+## Two-Fifths Line
 
-Let k≥1, a≥4k+6, and c=(a−1−k)(b+a−2). Whenever (a−k)(a−2)≤kb, the
-generic complex rank of an a×b×c tensor is
+Fix `a = 10` and `c = floor(43(b+8)/5)`. Lean proves the predicted rank at
+every middle width from **193 through 429**, starting with the first critical
+width. At each of these 237 middle widths it also proves the rank throughout
+the corresponding dimension-count plateau, up to the maximum eligible third
+dimension on that plateau.
 
-    (a−1)b − floor(kb/(a−k)).
+| Middle width | Third dimension | Generic complex rank |
+|---:|---:|---:|
+| 311 | 2,743 | 2,786 |
+| 312 | 2,752 | 2,795 |
+| 313 | 2,760 | 2,804 |
+| 430 | 3,765 | 3,852 |
+| 430 | 3,766 | 3,852 or 3,853 |
 
-Under a≤b, the strict funding inequality is exactly Friedland’s ordered
-critical condition c≤(a−1)(b−1). Every critical middle width on these
-integer lines is covered. The kernel checks include 31×121×3600 of rank
-3601; 48×429×18050 of rank 20064; and 53×473×22008 of rank 24486.
-An earlier sufficient test missed 72 formats in its finite range. All 72
-are covered by the theorem. Their dimensions are in the accompanying table.
+The remaining question at the last row is whether one more third-coordinate
+slice can be spanned with 3,852 points. Adding it costs 448 dimensions in the
+parameter count and leaves eight spare. The marked-packet construction with
+the short axis first needs 86, and the reverse orientation also exceeds its
+capacity. Both orientations fail on infinitely many perfect endpoints of this
+same line. A different witness could still attain the dimension count.
 
-The key construction is a cyclic evaluation pattern with two Cauchy
-systems. Its pure square fits every width at least the number of missing
-marks. This lets a low normal-height configuration be moved across one
-stride to the remaining high heights. Copies of the full packet fill the
-third side, with any division remainder placed in a zero-width summand.
+## Integer and Rational Offsets
 
-[Full source](FriedlandFullIntegerCritical.lean) · [Exact replay receipt](verification.json) · [Former screen misses](former-screen-misses.tsv)
+For every integer `k ≥ 1`, first side `a ≥ 3k+6` and middle side `b ≥ a`,
+set `c = (a−1−k)(a+b−2)`. Whenever `c ≤ (a−1)(b−1)`, the generic complex
+rank is `(a−1)b − floor(kb/(a−k))`. Every odd `k ≥ 51` also gives a registered
+R3.H3 endpoint at the new cutoff. The first is 159 × 756 × 97,691 of rank
+119,091.
 
-## Where to start in Lean
+For every rational offset represented by `p/h` with `p ≥ 1` and `h ≥ 3`,
+choose any integer `d ≥ 5`. Put
 
-| Declaration | What it supplies |
+    a = pd           t = a+h−2          M = dt
+    q = h(a−1)−p     B = (hd−1)t        C = q(M−1)
+
+The generic rank of `a × B × C` is `qM`. Here `C` is the top third dimension
+at that rank, and the format meets the residual hypotheses of the proposed
+mixed-block reduction. At `p=2, h=5, d=5` this gives the 10 × 312 example
+above.
+
+At other widths use `c = floor(q(a+b−2)/h)`. The dimension-count theorem
+applies to every positive `b`. The right-neighbor theorem gives the exact
+initial interval where increasing `b` by one increases the generic rank
+by `a−1`. The immediate left neighbor attains its predicted generic rank,
+including its top third dimension at that rank, whenever `h+2 ≤ a`.
+For `p<h`, this first-side threshold exactly characterizes feasibility
+of either orientation of the marked-packet construction at the left endpoint.
+
+## Where to Start in Lean
+
+| Declaration | Result |
 |---|---|
-| `FriedlandIntegerWidths.every_critical` | Integer slopes under the original critical inequality |
-| `FriedlandIntegerWidths.every_funded` | The rank formula and its adjacent funded boundary |
-| `FriedlandIntegerWidths.lower_third` | Projection to smaller third sides with the same count |
-| `FriedlandCyclicSquare.pure_square` | The cyclic Cauchy square, including equal widths |
-| `FriedlandStrideRescue.pool` | Assembly of full packets and leftover ordinary marks |
-| `FriedlandRationalWidening.gcd_widths` | All sufficiently large middle widths on compatible rational slopes |
-| `FriedlandAllMiddleSides.critical_rank` | Every critical midpoint width when six divides the first dimension |
-| `FriedlandCyclicRectangle.all_savings` | Pure rectangles admitted by the fibre budget, including large savings |
-
-The last declaration is in a separate standalone file. It proves
-`Aug a b c 0 0 (c+k) ((a−1)b−f)` under 2≤a, 0<b, k≤a−2 and fc≤kb.
-Its square specialization `FriedlandCyclicRectangle.unrestricted_square`
-holds for every positive width. The two files are independent compilations.
-
-[Rectangular interpolation proof](UnrestrictedPureRectangleAudit.lean)
-
-## Remaining work
-
-The integer-line theorem assumes a≥4k+6. A concrete next test is the range
-3k+6≤a<4k+6. In the existing stride proof, weaken the lower bound on the
-starting width K from n=a−2 to K≥2, keeping the explicit sample and width
-inequalities. The unrestricted square supplies the geometric input at
-K<n. At high height h=n+j, try ℓ=floor(a/k) and K=b−hℓ. Prove the
-remaining transverse and low-height inequalities before treating the
-result as established. The format 186×878×132750 is a useful test;
-its dimension-count prediction is 162012. The broader conjecture also
-includes third dimensions outside the proved lines and plateaus.
+| `FriedlandTwoFifths.plateaus` | All 237 middle widths and their full plateaus |
+| `FriedlandTwoFifths.one_slice_before_gap` | Rank 3,852 at 3,765 slices |
+| `FriedlandNeighborWindow.ten_by_430` | The one-rank window at 3,766 slices |
+| `FriedlandTwoFifths.first_packet_gap` | Obstructions in both orientations at that endpoint |
+| `FriedlandTwoFifths.periodic_obstruction` | Infinite family of perfect endpoints outside both orientations |
+| `FriedlandThirdCut.critical` | All eligible middle widths at the 3k+6 integer cutoff |
+| `FriedlandOuterRational.rational_endpoints` | An explicit infinite family at every positive rational offset |
+| `FriedlandNeighborWidths.count` | Exact dimension count at arbitrary positive middle width |
+| `FriedlandNeighborRight.right_cutoff` | Sharp linear progression to the right |
+| `FriedlandNeighborEndpoints.left_rank` | Left-neighbor ranks and plateau endpoints |
+| `FriedlandNeighborPackets.packet_iff` | Exact slack needed by the short-axis packet |
 
 ## Replay
 
-Use the formal-conjectures checkout at commit
-`9097e2f90e66d2f6244209cb1c07f7120d17ec53` with its compiled Mathlib
-dependencies and Lean 4.33.1. From the handoff directory, run
+Use Lean 4.33.1 and a built formal-conjectures checkout at commit
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53`. From this directory, check the
+December result with
 
-    python3 replay.py /path/to/formal-conjectures
+    python3 replay.py /path/to/formal-conjectures --source FriedlandNeighborWidths.lean
 
-The script checks both source digests, replays the audit bytes recorded
-in `verification.json` with warnings as errors, and checks the axiom
-reports. It only adds temporary files in a disposable directory. The
-main replay used a single Lean worker and about 10.2 GiB of memory.
-The proof archive and its SHA-256 index preserve earlier mathematical
-sources, including intermediate attempts. Use the two standalone files
-and their receipts for the checked results above.
+Omit `--source` to replay every published entry point. The script verifies
+the source digests, compiles with one worker and warnings as errors, and
+compares every printed axiom list with the receipt. The December run
+reported 26 axiom lists and used about 13.4 GiB of peak memory.
 
-[Open project target](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical) · [Earlier three-slice proof PR](https://github.com/lefttosolve2/open-math-agents/pull/110046) · [Friedland’s paper](https://arxiv.org/abs/0805.3777)
+## November Archive
+
+The earlier handoff contains the integer-line theorem under `a ≥ 4k+6`, an
+independent unrestricted pure-rectangle theorem, and an indexed archive
+of 8,481 mathematical source files and intermediate attempts.
+[Earlier integer proof](FriedlandFullIntegerCritical.lean) · [Pure-rectangle proof](UnrestrictedPureRectangleAudit.lean) · [Former screen misses](former-screen-misses.tsv) · [Source index](source-archive.json)
+
+[Project target](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical) · [Earlier three-slice proof PR](https://github.com/lefttosolve2/open-math-agents/pull/110046) · [Friedland’s paper](https://arxiv.org/abs/0805.3777)

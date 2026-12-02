@@ -45,6 +45,49 @@
         "'FriedlandCyclicRectangle.all_savings' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'FriedlandCyclicRectangle.unrestricted_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
+    },
+    {
+      "source": "FriedlandNeighborWidths.lean",
+      "sourceSHA256": "08a96f1b87f21ef6bc43f5e67cc8b3294b93cb55fc5de04846c2580877f85fbf",
+      "appendForExactAudit": null,
+      "leanMemoryMiB": 14500,
+      "kernel": {
+        "source": "FriedlandNeighborWidths.lean",
+        "sha256": "08a96f1b87f21ef6bc43f5e67cc8b3294b93cb55fc5de04846c2580877f85fbf",
+        "bytes": 1294349,
+        "exit": 0,
+        "seconds": 251.82,
+        "peakMiB": 13740,
+        "oleanSHA256": "94e3f0386e22ad94b96e2c13749675b713ffcc57e4c4a4a20155b4bf23329534"
+      },
+      "readbacks": [
+        "'FriedlandNeighborSlope.counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWidths.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWidths.count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWidths.interval_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborPackets.packet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborPackets.rank_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborRight.right_ray' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborRight.right_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborRight.right_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.forced_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.fit_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.rational_left_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.projected_left_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborEndpoints.top_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborEndpoints.left_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.critical_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.plateaus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.first_packet_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.one_slice_before_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.periodic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.first_gap_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.periodic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWindow.left_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWindow.ten_by_430' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborEndpoints.right_top' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
     }
   ]
 }
