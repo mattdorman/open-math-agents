@@ -1,0 +1,21 @@
+{
+  "format": [
+    10,
+    1032,
+    8944
+  ],
+  "genericRank": 9245,
+  "prime": 2,
+  "coordinateSamples": 8256,
+  "extraSamples": 989,
+  "commonNormalDimension": 1075,
+  "localNormals": 215,
+  "equationsPerNormal": 997,
+  "normalDimension": 35,
+  "packetRank": 7525,
+  "determinantModTwo": 1,
+  "blocks": 43,
+  "certificateSHA256": "492ec9f5d0c5e57251364ef42f216811bcce8dd4b07b1247fbfc3652e6cf0771",
+  "verifierSHA256": "8fafeb4013fcb917c9618c2a777bc281f4d5cdfd98a42e42c731e95e150f78ac",
+  "replaySeconds": 14.264
+}

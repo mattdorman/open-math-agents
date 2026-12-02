@@ -1,0 +1,16 @@
+{
+  "source": "FriedlandExactSectors.lean",
+  "sourceSHA256": "0f9cec4efe7322fd2b23bbf3edfd6a93db1df3e9bb1113fd89249c079ccd7d33",
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 4.52,
+  "peakMiB": 5931,
+  "verifiedUTC": "2026-12-02T22:17:52.755010+00:00",
+  "axioms": [
+    "'FriedlandExactSectors.all_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandExactSectors.four_families' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandExactSectors.final_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "objectSHA256": "40adaf5d50dab9d34d8489faff8cf4571bb9d35c6e435f11f93067ed813a8e23"
+}

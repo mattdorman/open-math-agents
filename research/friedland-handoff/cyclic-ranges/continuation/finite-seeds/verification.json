@@ -1,0 +1,188 @@
+{
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": {
+    "FriedlandTwoFifthsPropagation": {
+      "sourceSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "readbacks": [
+        "FriedlandPeriod120.price",
+        "FriedlandPeriod120.rank",
+        "FriedlandPeriod120.one_below",
+        "FriedlandPeriod120.four_residual",
+        "FriedlandPeriod120.partition"
+      ],
+      "originalCheckSeconds": 276.18
+    },
+    "FriedlandMultiway": {
+      "sourceSHA256": "d5e4ba9409178c7ef7881704d36168a8c9e004c9dcb7cade72e6e264bdf0b62f",
+      "readbacks": [
+        "FriedlandMultiway.max_credit",
+        "FriedlandMultiway.transfer"
+      ],
+      "originalCheckSeconds": 5.18
+    },
+    "FriedlandMultiwayCofinite": {
+      "sourceSHA256": "6706b56da3707411512c573b01ae637ccd5822996ae91d876dc5a2a55ad698df",
+      "readbacks": [
+        "FriedlandMultiway.seed_at",
+        "FriedlandMultiway.cofinite_steps",
+        "FriedlandMultiway.rank_by_width",
+        "FriedlandMultiway.all_fifty",
+        "FriedlandMultiway.solved_classes"
+      ],
+      "originalCheckSeconds": 4.6
+    },
+    "FriedlandCyclicBase": {
+      "sourceSHA256": "64076d34e7481ef57f151f3aca51a776f4e354097accca532ac480f1a927460e",
+      "readbacks": [
+        "FriedlandCyclicFamily.Friedland430Leading.from_last"
+      ],
+      "originalCheckSeconds": 34.81
+    },
+    "Friedland430Wrapped": {
+      "sourceSHA256": "b933e2e9e9acd52ad7b26857efaa63abeff9a99a73fb67a2bf2250596a55c116",
+      "readbacks": [
+        "Case430.Friedland430.rank"
+      ],
+      "originalCheckSeconds": 143.58
+    },
+    "Friedland431Wrapped": {
+      "sourceSHA256": "4923998df1a414d450dfd200df14a90d0443e021f3d1a6803c327d8e1c334cdc",
+      "readbacks": [
+        "Case431.Friedland431.rank"
+      ],
+      "originalCheckSeconds": 156.3
+    },
+    "Friedland670": {
+      "sourceSHA256": "6747e115342e71059092704db2098074017e50b8b1fab65e5e3dc0013a47b7d9",
+      "readbacks": [
+        "Friedland670.rank"
+      ],
+      "originalCheckSeconds": 428.88
+    },
+    "Friedland671": {
+      "sourceSHA256": "6d80e8e3a23ab7ca0de9947e526295a0fa6ea7f635e33de8782753dd114cefe6",
+      "readbacks": [
+        "Friedland671.rank"
+      ],
+      "originalCheckSeconds": 762.61
+    },
+    "Friedland695": {
+      "sourceSHA256": "2b66e599594b5d2ccecf80ab4e68e21f78ab48cd4d2bb475377398eda1585d4a",
+      "readbacks": [
+        "Friedland695.rank"
+      ],
+      "originalCheckSeconds": 364.19
+    },
+    "Friedland743": {
+      "sourceSHA256": "d8ce2d79d1109ee957b8696ff6d13ab2e81d185b3325055954aa092c67285837",
+      "readbacks": [
+        "Friedland743.rank"
+      ],
+      "originalCheckSeconds": 515.64
+    },
+    "Friedland1032": {
+      "sourceSHA256": "72ae219a9c0724d6e6fd9663937cb8e4725e640173c87dcaa24227e2a76106e2",
+      "readbacks": [
+        "Friedland1032.rank"
+      ],
+      "originalCheckSeconds": 1222.56
+    },
+    "FriedlandSeedCover": {
+      "sourceSHA256": "ce4e1570417be17383ebd81d66fbfb8f8e625d8a79e515ad54ea77a836864b58",
+      "readbacks": [
+        "FriedlandSeedCover.below_1200",
+        "FriedlandSeedCover.exact_except"
+      ],
+      "originalCheckSeconds": 8.09
+    },
+    "FriedlandAffineRemainder": {
+      "sourceSHA256": "34369da6617188c0da26bda2c6e539eee6c3ede904529b737cc9758e4c7911cd",
+      "readbacks": [
+        "FriedlandAffineRemainder.high_classes_of_center",
+        "FriedlandAffineRemainder.remaining_iff_of_centers"
+      ],
+      "originalCheckSeconds": 4.81
+    },
+    "FriedlandAllHighClasses": {
+      "sourceSHA256": "0eed66c32ac27930cddc58fac0c1cc7adda0fc38fd8901d5d2d92018682a7766",
+      "readbacks": [
+        "FriedlandExactSectors.all_nonnegative"
+      ],
+      "originalCheckSeconds": 4.56
+    },
+    "FriedlandExactSectors": {
+      "sourceSHA256": "0f9cec4efe7322fd2b23bbf3edfd6a93db1df3e9bb1113fd89249c079ccd7d33",
+      "readbacks": [
+        "FriedlandExactSectors.all_nonnegative",
+        "FriedlandExactSectors.four_families",
+        "FriedlandExactSectors.final_frontier"
+      ],
+      "originalCheckSeconds": 4.52
+    }
+  },
+  "subject": "10 \u00d7 b \u00d7 floor(43(b+8)/5), b \u2265 193",
+  "exactResidueCount": 116,
+  "residueModulus": 120,
+  "possibleExceptions": [
+    23,
+    70,
+    71,
+    95
+  ],
+  "perfectFiniteEndpoint": {
+    "shape": [
+      10,
+      1032,
+      8944
+    ],
+    "rank": 9245
+  },
+  "fieldForPerfectEndpoint": 73961,
+  "sharedMinorForPerfectEndpoint": 59528,
+  "parametersForRemainingFamilies": "m \u2265 6",
+  "splitSearchDirectSeeds": 888,
+  "splitSearchTableSize": 1008,
+  "verifiedUTC": "2026-12-02T22:18:33.498979+00:00",
+  "cleanLayoutReplay": {
+    "mode": "Independently kernel-checked prerequisites reused by verified hashes; four final Lean modules rebuilt",
+    "results": {
+      "FriedlandAffineRemainder": {
+        "sourceSHA256": "34369da6617188c0da26bda2c6e539eee6c3ede904529b737cc9758e4c7911cd",
+        "objectSHA256": "f266e06866db162c671f56aab289416636d1f72261f3d42226f0840586d5a6a0",
+        "seconds": 4.69,
+        "axioms": [
+          "FriedlandAffineRemainder.high_classes_of_center",
+          "FriedlandAffineRemainder.remaining_iff_of_centers"
+        ]
+      },
+      "FriedlandAllHighClasses": {
+        "sourceSHA256": "0eed66c32ac27930cddc58fac0c1cc7adda0fc38fd8901d5d2d92018682a7766",
+        "objectSHA256": "03b5faf2eb7dd76248187407c5b2abf7237ddb53a9ba5237d948902b6486b1e9",
+        "seconds": 4.16,
+        "axioms": [
+          "FriedlandExactSectors.all_nonnegative"
+        ]
+      },
+      "FriedlandExactSectors": {
+        "sourceSHA256": "0f9cec4efe7322fd2b23bbf3edfd6a93db1df3e9bb1113fd89249c079ccd7d33",
+        "objectSHA256": "40adaf5d50dab9d34d8489faff8cf4571bb9d35c6e435f11f93067ed813a8e23",
+        "seconds": 4.14,
+        "axioms": [
+          "FriedlandExactSectors.all_nonnegative",
+          "FriedlandExactSectors.four_families",
+          "FriedlandExactSectors.final_frontier"
+        ]
+      },
+      "FriedlandSeedCover": {
+        "sourceSHA256": "ce4e1570417be17383ebd81d66fbfb8f8e625d8a79e515ad54ea77a836864b58",
+        "objectSHA256": "b77bfddf30e66f44d0a978c9a7b89630dfa5f1744b2528fbbe2febb9f748c137",
+        "seconds": 7.97,
+        "axioms": [
+          "FriedlandSeedCover.below_1200",
+          "FriedlandSeedCover.exact_except"
+        ]
+      }
+    },
+    "actuallyReused": 11
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "commitFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "previousPublicHandoffCommit": "0413facea4bcfa3ec5261c442206e469cca024a8",
+  "lean": "4.33.1",
+  "results": {
+    "rounded": {
+      "interval": [
+        193,
+        789
+      ],
+      "widths": 597,
+      "theorem": "FriedlandCyclicRanges.rounded_193_789"
+    },
+    "topPlateaus": {
+      "interval": [
+        193,
+        536
+      ],
+      "widths": 344,
+      "theorem": "FriedlandCyclicRanges.plateaus_193_536"
+    },
+    "period": {
+      "interval": [
+        670,
+        789
+      ],
+      "modulus": 120,
+      "theorem": "FriedlandCyclicRanges.checked_period"
+    }
+  },
+  "sourceFiles": {
+    "README.md": "682782b7d771f923d679dba29dded2fdbc80327484f594cffa5360af188a8700",
+    "PERIOD.md": "f0f96b23edd315a986fa1eaa93f08579082390c809c8dbe91b93eb82de89476f",
+    "inputs.json": "a10dccc9c0c4f16e20ff5d6759648730ccd033f133140e8ed17048b196322e94",
+    "period-inputs.json": "55a59eb5594b97e239ea0b4aa425b93ba649ae9e4a2f192626a9adf0032617bb",
+    "replay.py": "d56f8c6781723713f7addaebb906276cd2fbaed610d5bea977055a92fc5afade",
+    "replay_period.py": "a0b22f00f70d306272e73a4f87562b1fee04dfbf35525e7485bfdb3f87ca848d",
+    "FriedlandRangeExtension.lean": "bdc3249e073065256e12e0d728ca40ea4e326b3b554c9c39c6df4fed76d089f9",
+    "FriedlandRounded742.lean": "cb977e9e0e697708177d2533ce2e420cae5158c321000f71ca9f5293d8ad6714",
+    "FriedlandPlateaus536.lean": "3d24a1bb15d3e64c7834530a16f366a20a9940fab44e8376b671673767c0acdc",
+    "FriedlandTo789.lean": "37544b4c0c51df5157bb4b19f83b8c88e6e9cf12949b621d47230cf08094a691",
+    "FriedlandRounded789.lean": "ba3f4bf82493800f9a8d8f6fdd4584e8917519c78e382df18edb716bdb860a7e"
+  },
+  "proofReceipts": {
+    "verification-all.json": "6dc070988360ab59903dd70f946d3e8ce6ac33a3ffe3919d1b4978fb6badc03b",
+    "verification-rounded.json": "9b894c85912c4e41d522261b0399045c7f31141751d38517c40de271c2a5e1e9",
+    "verification-period.json": "ea3ebe3f79935706a82cc667aed296f795efc51032a43fbfa94f5ed41a1d0f11"
+  },
+  "sharedFoundation": {
+    "source": "FriedlandCyclicBase.lean",
+    "sha256": "64076d34e7481ef57f151f3aca51a776f4e354097accca532ac480f1a927460e",
+    "objectSHA256": "75a9f07e4029350b912d1cf69948bf53f7163130d34e0f2d9919faa0ff2fe697",
+    "receiptSHA256": "7799c395facb8f519db083ea00fab1696dcccd7ab9a3f06a47e85a106ad109c8"
+  },
+  "endpoints": {
+    "520": {
+      "shape": [
+        10,
+        520,
+        4547,
+        4659
+      ],
+      "source": "Friedland520.lean",
+      "sha256": "7f907a5ac928a962004cb1ae9d3619dc073ca4667d4ab61a80335663bddc3581",
+      "objectSHA256": "3a3d71e4832016e9f3f805dec3e9482574da10e36e2bb6c3e998c1cf62a51b29",
+      "rankReceiptSHA256": "5afe8564723788e1fcb648a832bc1cdc450941def92a17b5669393253f00a28a"
+    },
+    "521": {
+      "shape": [
+        10,
+        521,
+        4556,
+        4668
+      ],
+      "source": "Friedland521.lean",
+      "sha256": "f69a2dcf901d7f6835994202651fa5d610817c5aed458460c68d773e78340f91",
+      "objectSHA256": "0899cabedda472545c617e59b156f9bed9f454eff7d2989669e0eeec0a30a2b5",
+      "rankReceiptSHA256": "7e6fad34ed2c0e0e73c41bb517b6a02ba55f51b9a8b77b591b200c33c285c99e"
+    },
+    "522": {
+      "shape": [
+        10,
+        522,
+        4565,
+        4677
+      ],
+      "source": "Friedland522.lean",
+      "sha256": "857dd188ddb67aa1f728306b00b52ab8b2d69ef4b04553697c5a7e4123d2008b",
+      "objectSHA256": "e2169af0a42755ca9272818b891d62577dd17cc3a547306944183c3df23f1b41",
+      "rankReceiptSHA256": "9f8ee6a783b7984db4c2f83846cc631193c5b0fc78890ebc5a9c848418f5cb98"
+    },
+    "523": {
+      "shape": [
+        10,
+        523,
+        4574,
+        4686
+      ],
+      "source": "Friedland523.lean",
+      "sha256": "5b72dcb51ccd9d0dfe3fd6e5a6c4a299017269b322c24142a323f363e3b30ece",
+      "objectSHA256": "c4966c81ed1209580b81e4ea5112677ad28c89cc2d57a911dede06af66c6f82c",
+      "rankReceiptSHA256": "ac3af76079af505c93b46eb814b70f777675e348d479207514f94c470d78f486"
+    },
+    "524": {
+      "shape": [
+        10,
+        524,
+        4583,
+        4695
+      ],
+      "source": "Friedland524.lean",
+      "sha256": "bb9feb4da69f9a38a55ea6b946dce9be6a018215d37f46c04f8dbeb1edd10502",
+      "objectSHA256": "afa48179b3949dbfccc13ddf264f4bfeb06ccc5fcbeb97d170b3baad551856a4",
+      "rankReceiptSHA256": "c0f3b6f9d922d32a157b67cd9c1af829cc5582755475feaac6011f2ccb6dc4c2"
+    },
+    "670": {
+      "shape": [
+        10,
+        670,
+        5830,
+        6002
+      ],
+      "source": "Friedland670.lean",
+      "sha256": "6747e115342e71059092704db2098074017e50b8b1fab65e5e3dc0013a47b7d9",
+      "objectSHA256": "38459923981951b66c0df8fab565a3fdbbcec7b2ad78b87b2c9c30a9b0f903b2",
+      "rankReceiptSHA256": "408dfd8d5dc33954332a5a58d77924ce1c974666dde40220496fd8aa523b3cec"
+    },
+    "671": {
+      "shape": [
+        10,
+        671,
+        5839,
+        6011
+      ],
+      "source": "Friedland671.lean",
+      "sha256": "6d80e8e3a23ab7ca0de9947e526295a0fa6ea7f635e33de8782753dd114cefe6",
+      "objectSHA256": "fe3de761f5263ddc04ecc22031e5046a0789f00540c700d6a6e9af28c4315401",
+      "rankReceiptSHA256": "4a50fa191c262abfb21c1002d2470ded5c07c713adb1df4c7b7827901878fa85"
+    },
+    "695": {
+      "shape": [
+        10,
+        695,
+        6045,
+        6226
+      ],
+      "source": "Friedland695.lean",
+      "sha256": "2b66e599594b5d2ccecf80ab4e68e21f78ab48cd4d2bb475377398eda1585d4a",
+      "objectSHA256": "e870c59ae71fea52f97b8192a804b227df4987795440363b04baef846ec68cee",
+      "rankReceiptSHA256": "ea35ceb83c98b541614f89548bf12129a435b5f81beea3a3c3fcb8cbeb6e918a"
+    },
+    "743": {
+      "shape": [
+        10,
+        743,
+        6458,
+        6656
+      ],
+      "source": "Friedland743.lean",
+      "sha256": "d8ce2d79d1109ee957b8696ff6d13ab2e81d185b3325055954aa092c67285837",
+      "objectSHA256": "b40db6f1287afff2a09f7674e9116952f8290c3893f3225978c37043d1057a77",
+      "rankReceiptSHA256": "2951ff88f244287e64be3783ca231a664d283063a7b3dd965231edfc371a779f"
+    }
+  }
+}

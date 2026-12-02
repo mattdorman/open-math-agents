@@ -11,11 +11,11 @@ respectively. The general conjecture remains open.
 ## Two-Fifths Line
 
 Fix `a = 10` and `c = floor(43(b+8)/5)`. Lean proves the predicted rank at
-every middle width from **193 through 669**, starting with the first critical
-width. These are 477 consecutive exact ranks. For **193 through 519**,
+every middle width from **193 through 789**, starting with the first critical
+width. These are 597 consecutive exact ranks. For **193 through 536**,
 Lean also proves the rank at the maximum eligible third side and throughout
-the corresponding plateau, covering 327 consecutive middle widths.
-[Continuous-width proof](cyclic-ranges/FriedlandCyclicRanges.lean) · [Full-plateau theorem](cyclic-ranges/FriedlandFiveTops.lean#L15) · [Construction and replay](cyclic-ranges/README.md)
+the corresponding plateau, covering 344 consecutive middle widths.
+[Continuous-width proof](cyclic-ranges/continuation/FriedlandRounded789.lean) · [Full-plateau theorem](cyclic-ranges/continuation/FriedlandPlateaus536.lean) · [Construction and replay](cyclic-ranges/continuation/OVERVIEW.md)
 
 | Middle width | Third dimension | Generic complex rank |
 |---:|---:|---:|
@@ -95,11 +95,14 @@ the generic rank is either the parameter count or one greater. This bound
 covers arbitrarily large widths in all 120 residues.
 [All-width theorem](cyclic-ranges/propagation/FriedlandTwoFifthsGlobalWindow.lean) · [Replay receipt](cyclic-ranges/propagation/global-window-verification.json)
 
-Multiway gluing reaches the rounded line for **116 of 120 residue classes**
-at every `b ≥ 1200`. Cyclic certificates also give the exact top ranks
-at widths 520–524, 670, 671 and 695. At width 670, the generic rank of
+Multiway gluing and finite seeds give the exact generic rank for
+**116 of 120 residue classes at every critical width `b ≥ 193`**.
+The finite bridge uses the rank 9,245 endpoint at 10 × 1,032 × 8,944.
+The remaining conjecture on this line is equivalent to four explicit
+affine families. Further cyclic certificates settle the top ranks at
+widths 520–524, 670, 671, 695 and 743. At width 670 the generic rank of
 10 × 670 × 5,830 tensors is **6,002**.
-[Continuation proofs and replay](cyclic-ranges/continuation/README.md) · [Width 670 construction](cyclic-ranges/continuation/certificates/rounded-endpoints/PROOF.md)
+[All 116 sectors](cyclic-ranges/continuation/finite-seeds/FriedlandAllHighClasses.lean#L13) · [Four-family equivalence](cyclic-ranges/continuation/finite-seeds/FriedlandExactSectors.lean) · [Continuation proofs and replay](cyclic-ranges/continuation/OVERVIEW.md) · [Width 670 Lean theorem](cyclic-ranges/continuation/endpoints/Friedland670.lean#L4704)
 
 Five independently kernel-checked endpoint proofs settle the top third
 sides at middle widths 464, 475, 507, 510 and 511. A compact C++17
