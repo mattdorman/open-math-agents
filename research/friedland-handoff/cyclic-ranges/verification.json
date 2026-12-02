@@ -1,0 +1,206 @@
+{
+  "target": [
+    10,
+    431,
+    3775
+  ],
+  "rank": 3861,
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "coreSources": {
+    "Friedland430": "b933e2e9e9acd52ad7b26857efaa63abeff9a99a73fb67a2bf2250596a55c116",
+    "Friedland431": "4923998df1a414d450dfd200df14a90d0443e021f3d1a6803c327d8e1c334cdc",
+    "FriedlandNeighborWidths": "08a96f1b87f21ef6bc43f5e67cc8b3294b93cb55fc5de04846c2580877f85fbf"
+  },
+  "intervals": {
+    "rounded": [
+      193,
+      669
+    ],
+    "topAndPlateau": [
+      193,
+      519
+    ],
+    "nextMarkedPacketGaps": {
+      "rounded": 670,
+      "top": 520
+    }
+  },
+  "periodic": {
+    "full": 66,
+    "oneSliceBelow": 50,
+    "onePointResidues": [
+      23,
+      70,
+      71,
+      95
+    ],
+    "allCriticalGenericWindow": [
+      0,
+      1
+    ],
+    "sourceSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+    "globalWindowReceiptSHA256": "4852ed9e8f8589ade5507465866fb023436205d1668253e2201eabfe79628658"
+  },
+  "additionalCases": {
+    "464": {
+      "shape": [
+        10,
+        464,
+        4062,
+        4157
+      ],
+      "source": "Friedland464.lean",
+      "sourceSHA256": "fc11c7248cf2006a840ddbcadf4bb607797c357659db5c74bc7372a79fda11a9",
+      "bytes": 395669,
+      "theorem": "Friedland464.rank",
+      "oleanSHA256": "e60d7a5041bd069ce5eb58347a105e994a1165e51bdd616628aabe185c26ad7b",
+      "seconds": 155.52
+    },
+    "475": {
+      "shape": [
+        10,
+        475,
+        4161,
+        4256
+      ],
+      "source": "Friedland475.lean",
+      "sourceSHA256": "c2a3ad9f28ff8430d4a632b2021b05ca9964034b50a6f0722458717607dd932a",
+      "bytes": 392321,
+      "theorem": "Friedland475.rank",
+      "oleanSHA256": "b2f54f4af95da527fdf97ce53c08ae96b458d71b89e90fc0fce0c35267c4fdaa",
+      "seconds": 161.91
+    },
+    "507": {
+      "shape": [
+        10,
+        507,
+        4430,
+        4542
+      ],
+      "source": "Friedland507.lean",
+      "sourceSHA256": "3488dd2dbf783e8bc2da18174ff910511eb5a8964e7e242964db567244798da1",
+      "bytes": 426998,
+      "theorem": "Friedland507.rank",
+      "oleanSHA256": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382",
+      "seconds": 196.82
+    },
+    "510": {
+      "shape": [
+        10,
+        510,
+        4457,
+        4569
+      ],
+      "source": "Friedland510.lean",
+      "sourceSHA256": "879939c2f0dfe90c82fa245191019c5ce9b6c9887167ba5b3f9a5eee791b2ad3",
+      "bytes": 449344,
+      "theorem": "Friedland510.rank",
+      "oleanSHA256": "838b6d34c7bd796a2ea81f087f528cb1ab7f5351d37562228431d30857bbcaee",
+      "seconds": 197.02
+    },
+    "511": {
+      "shape": [
+        10,
+        511,
+        4466,
+        4578
+      ],
+      "source": "Friedland511.lean",
+      "sourceSHA256": "dbe7982b274115c1675589ede921245b757f5901a66bdac6a500d95f421d3db4",
+      "bytes": 469850,
+      "theorem": "Friedland511.rank",
+      "oleanSHA256": "63b7df7ef8aeb227bb9f34bbb38e9134b949dd7d6e0aaf3fb0186155e681e08b",
+      "seconds": 206.46
+    }
+  },
+  "modules": {
+    "FriedlandCyclicRanges": {
+      "source": "FriedlandCyclicRanges.lean",
+      "sourceSHA256": "bb84f917f4d060f6411b14b861e4923ead5b11435f80cb9d0990ee7648a5232b",
+      "objectSHA256": "afce662587dcd2e79fc0c874dc03260c4745f3bdc4d3b2b6c271ca7262b50a57",
+      "exit": 0,
+      "seconds": 6.32,
+      "peakMiB": 5994,
+      "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "axioms": {
+        "FriedlandCyclicRanges.rounded_tail": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.all_rounded_from_ends": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.top_to_463": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.top_to_519": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.next_gaps": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.rounded_193_669": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.plateaus_193_463": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.exact_count_431": "propext, Classical.choice, Quot.sound",
+        "FriedlandCyclicRanges.plateau_at_431": "propext, Classical.choice, Quot.sound"
+      },
+      "dependencies": {
+        "FriedlandNeighborWidths": "94e3f0386e22ad94b96e2c13749675b713ffcc57e4c4a4a20155b4bf23329534",
+        "Friedland430Wrapped": "b9763d553fc3041f8e68586496a187ac3ee23200870a3cecdf966f4a16924404",
+        "Friedland431Wrapped": "c10809f3133076f757b7b6d402664db04098f6225b15354726e20971f709af5e"
+      },
+      "verifiedUTC": "2026-12-02T19:53:11.523122+00:00"
+    },
+    "FriedlandFiveTops": {
+      "source": "FriedlandFiveTops.lean",
+      "sourceSHA256": "ff42d63b20ec6211926bc959c5b911badc6a797ab1c5ca723f944995338984a3",
+      "objectSHA256": "1b3ffc3af50c216f0ae44413bf3e9f830789edae1a5ffde544fec697f3be8d26",
+      "exit": 0,
+      "seconds": 4.6,
+      "peakMiB": 5932,
+      "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "axioms": {
+        "FriedlandCyclicRanges.plateaus_193_519": "propext, Classical.choice, Quot.sound"
+      },
+      "dependencies": {
+        "FriedlandCyclicRanges": "afce662587dcd2e79fc0c874dc03260c4745f3bdc4d3b2b6c271ca7262b50a57",
+        "Friedland464": "e60d7a5041bd069ce5eb58347a105e994a1165e51bdd616628aabe185c26ad7b",
+        "Friedland475": "b2f54f4af95da527fdf97ce53c08ae96b458d71b89e90fc0fce0c35267c4fdaa",
+        "Friedland507": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382",
+        "Friedland510": "838b6d34c7bd796a2ea81f087f528cb1ab7f5351d37562228431d30857bbcaee",
+        "Friedland511": "63b7df7ef8aeb227bb9f34bbb38e9134b949dd7d6e0aaf3fb0186155e681e08b"
+      },
+      "verifiedUTC": "2026-12-02T20:06:43.186094+00:00"
+    },
+    "FriedlandPacketRules": {
+      "source": "FriedlandPacketRules.lean",
+      "sourceSHA256": "a18cb80cc07369d8fa793e95a418692864555ac452269b41939cc01c3b812b52",
+      "objectSHA256": "880b4c7b5e04891730cbd4782b3fc00f19a8f9665a8bbc01490293965c65ae8b",
+      "exit": 0,
+      "seconds": 10.55,
+      "peakMiB": 6357,
+      "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "axioms": {
+        "FriedlandTightPackets.schedule": "propext, Classical.choice, Quot.sound",
+        "FriedlandTightPackets.rank_of_two_packets": "propext, Classical.choice, Quot.sound",
+        "FriedlandLoosePackets.rank_of_greedy": "propext, Classical.choice, Quot.sound",
+        "Case431.Friedland431.rank_by_repeated_packets": "propext, Classical.choice, Quot.sound"
+      },
+      "dependencies": {
+        "Friedland431Wrapped": "c10809f3133076f757b7b6d402664db04098f6225b15354726e20971f709af5e"
+      },
+      "verifiedUTC": "2026-12-02T19:56:12.137187+00:00"
+    }
+  },
+  "replaySHA256": "8c3e37b2dd667a4947bab3b9c0f6eb80951d87ab61dbefb06877618f335888ea",
+  "plannerSHA256": "e352339bc872537f5a03a04fff130b5693962f7a7e17456229e94e2ddbc1f426",
+  "directVerifierSHA256": "70606e8775024da02c81b7b7ecde9a42cc8a146f109c00e94e3f2579d7e9e8dc",
+  "directInputSHA256": "529e717000bebe71469534f95759a2fd74b23d802f00aa95898be112a2412b7c",
+  "directOutput": [
+    "430 3766 3852 3853 10 5x4=2367 1x0=2932 whole=38520/38528",
+    "431 3775 3861 7723 10 10x9=2049 6x5=6983 whole=38610/38614",
+    "464 4062 4157 24943 11 5x0=8576 5x4=2665 whole=45727/45885",
+    "475 4161 4256 8513 11 5x4=5769 whole=46816/46930",
+    "507 4430 4542 13627 13 2x0=11142 5x0=4598 5x2=9219 5x3=12447 whole=59046/59136",
+    "510 4457 4569 45691 13 2x1=42789 5x4=18950 whole=59397/59472",
+    "511 4466 4578 9157 13 8x7=2329 whole=59514/59584"
+  ],
+  "shortVerifierSHA256": "bec6a916e76624659ad06a89dfe26a32a1d9889feabf78b931292aadd7647d92",
+  "shortOutput": [
+    "{\"b\":464,\"floorThird\":4059,\"top\":4062,\"rank\":4157,\"p\":24943,\"omega\":64,\"identityRank\":472,\"ordinaryRank\":473,\"blocks\":[{\"u\":5,\"v\":0,\"copies\":1,\"minor\":1,\"rows\":50,\"columns\":0,\"selectedRows\":[]},{\"u\":5,\"v\":4,\"copies\":18,\"minor\":6795,\"rows\":50,\"columns\":44,\"selectedRows\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]}],\"globalNormalRank\":45727}",
+    "{\"b\":475,\"floorThird\":4153,\"top\":4161,\"rank\":4256,\"p\":8513,\"omega\":25,\"identityRank\":483,\"ordinaryRank\":484,\"blocks\":[{\"u\":5,\"v\":4,\"copies\":19,\"minor\":1424,\"rows\":50,\"columns\":44,\"selectedRows\":[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,41,42,43,44,45,46,47,48]}],\"globalNormalRank\":46816}",
+    "{\"b\":507,\"floorThird\":4429,\"top\":4430,\"rank\":4542,\"p\":13627,\"omega\":8,\"identityRank\":515,\"ordinaryRank\":520,\"blocks\":[{\"u\":2,\"v\":0,\"copies\":1,\"minor\":1,\"rows\":16,\"columns\":0,\"selectedRows\":[]},{\"u\":5,\"v\":0,\"copies\":1,\"minor\":1,\"rows\":40,\"columns\":0,\"selectedRows\":[]},{\"u\":5,\"v\":2,\"copies\":1,\"minor\":1980,\"rows\":40,\"columns\":26,\"selectedRows\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]},{\"u\":5,\"v\":3,\"copies\":20,\"minor\":5994,\"rows\":40,\"columns\":39,\"selectedRows\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]}],\"globalNormalRank\":59046}",
+    "{\"b\":510,\"floorThird\":4454,\"top\":4457,\"rank\":4569,\"p\":45691,\"omega\":33442,\"identityRank\":518,\"ordinaryRank\":520,\"blocks\":[{\"u\":2,\"v\":1,\"copies\":1,\"minor\":22011,\"rows\":22,\"columns\":13,\"selectedRows\":[0,1,2,3,4,5,6,7,8,9,10,11,12]},{\"u\":5,\"v\":4,\"copies\":22,\"minor\":4760,\"rows\":55,\"columns\":52,\"selectedRows\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51]}],\"globalNormalRank\":59397}",
+    "{\"b\":511,\"floorThird\":4463,\"top\":4466,\"rank\":4578,\"p\":9157,\"omega\":36,\"identityRank\":519,\"ordinaryRank\":520,\"blocks\":[{\"u\":8,\"v\":7,\"copies\":14,\"minor\":3585,\"rows\":96,\"columns\":91,\"selectedRows\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90]}],\"globalNormalRank\":59514}"
+  ],
+  "verifiedUTC": "2026-12-02T20:07:40.682826+00:00"
+}

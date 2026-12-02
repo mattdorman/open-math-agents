@@ -1,0 +1,81 @@
+{
+  "source": "Friedland507.lean",
+  "sourceSHA256": "3488dd2dbf783e8bc2da18174ff910511eb5a8964e7e242964db567244798da1",
+  "bytes": 426998,
+  "audit": "Friedland507Audit.lean",
+  "auditSHA256": "5871d86fa4a5ed4f9d95df1a334f19db978cc80d8c565d5f53c2d3e887bbd644",
+  "shape": [
+    10,
+    507,
+    4430,
+    4542
+  ],
+  "theorem": "Friedland507.rank",
+  "p": 13627,
+  "omega": 8,
+  "h": 13,
+  "D": 528,
+  "m": 40,
+  "canonicalSHA256": "090d6dbf7872caa2944c4072b2dc0dd4e9a4fcf08dab73d94b6afab9851e6fa2",
+  "graphSHA256": "3f1228813e41ff5162dc9cf539cb7b69d6c689028d0f00d5dfb158c6fb582963",
+  "quotientSHA256": "0ce2409790ae3268fd31f474ff324e014320163edd9e1d74e8fcecc2992851c2",
+  "exit": 0,
+  "seconds": 196.82,
+  "peakMiB": 6793,
+  "onlyImport": "FormalConjectures.Arxiv.«0805.3777».TensorRank",
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "logicalModule": "Friedland507",
+  "compilerInputSHA256": "5871d86fa4a5ed4f9d95df1a334f19db978cc80d8c565d5f53c2d3e887bbd644",
+  "oleanSHA256": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "auditAppend": "\n#print axioms Friedland507.rank\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ordinaryMinor": 12547,
+  "packetSchedule": [
+    {
+      "copies": 1,
+      "groups": 2,
+      "shared": 0,
+      "points": 80,
+      "width": 78,
+      "minor": null
+    },
+    {
+      "copies": 1,
+      "groups": 5,
+      "shared": 0,
+      "points": 200,
+      "width": 195,
+      "minor": null
+    },
+    {
+      "copies": 1,
+      "groups": 5,
+      "shared": 2,
+      "points": 202,
+      "width": 197,
+      "minor": 1980
+    },
+    {
+      "copies": 20,
+      "groups": 5,
+      "shared": 3,
+      "points": 203,
+      "width": 198,
+      "minor": 5994
+    }
+  ],
+  "parameterCount": {
+    "numerator": 22460100,
+    "denominator": 4945,
+    "ceiling": 4542,
+    "slack": 90
+  },
+  "verifiedUTC": "2026-12-02T19:59:37.801855+00:00"
+}

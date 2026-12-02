@@ -11,10 +11,11 @@ respectively. The general conjecture remains open.
 ## Two-Fifths Line
 
 Fix `a = 10` and `c = floor(43(b+8)/5)`. Lean proves the predicted rank at
-every middle width from **193 through 429**, starting with the first critical
-width. At each of these 237 middle widths it also proves the rank throughout
-the corresponding dimension-count plateau, up to the maximum eligible third
-dimension on that plateau.
+every middle width from **193 through 669**, starting with the first critical
+width. These are 477 consecutive exact ranks. For **193 through 519**,
+Lean also proves the rank at the maximum eligible third side and throughout
+the corresponding plateau, covering 327 consecutive middle widths.
+[Continuous-width proof](cyclic-ranges/FriedlandCyclicRanges.lean) · [Full-plateau theorem](cyclic-ranges/FriedlandFiveTops.lean#L15) · [Construction and replay](cyclic-ranges/README.md)
 
 | Middle width | Third dimension | Generic complex rank |
 |---:|---:|---:|
@@ -79,6 +80,35 @@ by `a−1`. The immediate left neighbor attains its predicted generic rank,
 including its top third dimension at that rank, whenever `h+2 ≤ a`.
 For `p<h`, this first-side threshold exactly characterizes feasibility
 of either orientation of the marked-packet construction at the left endpoint.
+
+## Propagation and Additional Endpoints
+
+The period-120 propagation theorem applies to all widths of the form
+`b = 120m+s` with `m ≥ 2` and `0 ≤ s < 120` on the two-fifths line.
+In 66 residue classes it proves the predicted rank at the rounded third
+side. In another 50 it proves the same rank one third coordinate lower.
+The four remaining classes, 23, 70, 71 and 95, have a one-rank window.
+[Propagation proof](cyclic-ranges/propagation/FriedlandTwoFifthsPropagation.lean) · [Residue classification](cyclic-ranges/propagation/RESULTS.txt)
+
+For every critical middle width `b ≥ 193` on the rounded two-fifths line,
+the generic rank is either the parameter count or one greater. This bound
+covers arbitrarily large widths in all 120 residues.
+[All-width theorem](cyclic-ranges/propagation/FriedlandTwoFifthsGlobalWindow.lean) · [Replay receipt](cyclic-ranges/propagation/global-window-verification.json)
+
+Five independently kernel-checked endpoint proofs settle the top third
+sides at middle widths 464, 475, 507, 510 and 511. A compact C++17
+verifier reconstructs all five from 913 bytes of parameters. A separate direct elimination checks all
+seven hard endpoints, including 430 and 431. [Endpoint table and reproduction](cyclic-ranges/certificates/README.md) · [Direct seven-case verifier](cyclic-ranges/certificates/direct/verify_direct_batch.cpp)
+
+The general tight and loose packet theorems calculate schedules at variable
+widths. Their geometric deductions require witnesses for the packet shapes
+selected by the schedule. [Packet scheduling theorems](cyclic-ranges/FriedlandPacketRules.lean)
+
+The weighted-normal child reduction has passed the project checker against
+its exact prerequisite. At the time of the check, the parent R2 was pending
+in canonical PR #185044. Its child is staged in this handoff for submission
+after that prerequisite reaches upstream main.
+[Checked child reduction](pending-reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H3.R2.H2.R1.lean) · [Checker receipt](pending-reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H3.R2.H2.R1.verification.json) · [Parent PR](https://github.com/lefttosolve2/open-math-agents/pull/185044)
 
 ## Where to Start in Lean
 

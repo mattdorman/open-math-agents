@@ -1,0 +1,40 @@
+{
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "frozenBaseSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+  "modules": [
+    {
+      "source": "FriedlandTwoFifthsPropagation.lean",
+      "sha256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "bytes": 1306746,
+      "exit": 0,
+      "seconds": 302.33,
+      "oleanSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+      "peakMiB": 13798,
+      "axiomReadback": [
+        "'FriedlandPeriod120.price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandPeriod120.rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandPeriod120.one_below' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandPeriod120.four_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandPeriod120.partition' does not depend on any axioms"
+      ]
+    },
+    {
+      "source": "FriedlandTwoFifthsGlobalWindow.lean",
+      "sha256": "ebac4896956c36cedac58c181963cc1e9c15f6f34cc7723395a6cea03b92733b",
+      "bytes": 5971,
+      "exit": 0,
+      "seconds": 5.37,
+      "oleanSHA256": "1cc7e9c446ea34c847dc2757ea029da0e1d99b127e56a4c206d5728a36ce488b",
+      "peakMiB": 5932,
+      "axiomReadback": [
+        "'FriedlandTwoFifthsWindow.missed_classes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifthsWindow.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifthsWindow.all_critical_widths' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "verifiedUTC": "2026-12-02T20:04:16.249378+00:00"
+}
