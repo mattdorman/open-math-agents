@@ -95,6 +95,12 @@ the generic rank is either the parameter count or one greater. This bound
 covers arbitrarily large widths in all 120 residues.
 [All-width theorem](cyclic-ranges/propagation/FriedlandTwoFifthsGlobalWindow.lean) · [Replay receipt](cyclic-ranges/propagation/global-window-verification.json)
 
+Multiway gluing reaches the rounded line for **116 of 120 residue classes**
+at every `b ≥ 1200`. Cyclic certificates also give the exact top ranks
+at widths 520–524, 670, 671 and 695. At width 670, the generic rank of
+10 × 670 × 5,830 tensors is **6,002**.
+[Continuation proofs and replay](cyclic-ranges/continuation/README.md) · [Width 670 construction](cyclic-ranges/continuation/certificates/rounded-endpoints/PROOF.md)
+
 Five independently kernel-checked endpoint proofs settle the top third
 sides at middle widths 464, 475, 507, 510 and 511. A compact C++17
 verifier reconstructs all five from 913 bytes of parameters. A separate direct elimination checks all
