@@ -3,10 +3,10 @@
 Matt Dorman · 2 December 2026
 
 This handoff concerns the generic complex tensor rank of ordered formats
-(a × b × c) in Friedland’s critical range. Lean proves that the generic
-complex rank of **10 × 430 × 3,766** tensors is **3,852**. The general
-conjecture remains open.
-[Exact-rank Lean proof](Friedland430.lean#L8809) · [Mathematical argument](rank-3852/PROOF.md) · [Neighboring-width Lean proof](FriedlandNeighborWidths.lean)
+(a × b × c) in Friedland’s critical range. The generic complex ranks at
+**10 × 430 × 3,766** and **10 × 431 × 3,775** are **3,852** and **3,861**,
+respectively. The general conjecture remains open.
+[Width 430 Lean proof](Friedland430.lean#L8809) · [Width 431 Lean proof](Friedland431.lean#L5936) · [Neighboring-width Lean proof](FriedlandNeighborWidths.lean)
 
 ## Two-Fifths Line
 
@@ -23,8 +23,9 @@ dimension on that plateau.
 | 313 | 2,760 | 2,804 |
 | 430 | 3,765 | 3,852 |
 | 430 | 3,766 | 3,852 |
+| 431 | 3,775 | 3,861 |
 
-The neighboring-width Lean proof narrows the last row to 3,852 or 3,853.
+The neighboring-width Lean proof narrowed 10 × 430 × 3,766 to 3,852 or 3,853.
 Adding the last slice costs 448 dimensions in the parameter count and leaves
 eight spare. The original marked-packet construction with the short axis
 first needs 86, and the reverse orientation also exceeds its capacity.
@@ -44,6 +45,13 @@ A separate construction over the field of two elements yields determinant
 one for a 2,240 × 2,240 normal system. Running `python3 -B verify_star.py`
 in its directory regenerates the local normal-chart data from the included
 seed and verifies the determinant. [Characteristic-two argument](rank-3852/characteristic-two/STAR-PROOF.md) · [Python verifier](rank-3852/characteristic-two/verify_star.py)
+
+At width 431 the parameter count leaves four spare dimensions. A cyclic
+witness over the field of order 7,723 yields a coupled system of rank
+38,610 in 38,614 rows. Eight blocks use a 90 × 90 determinant of 1,218.
+The final block uses a 50 × 50 minor of 3,069. These nonzero residues
+certify the upper bound over the complex numbers. The lower bound follows
+from the parameter count. [Mathematical argument](rank-3861/PROOF.md) · [C++17 verifier](rank-3861/verify_gap431.cpp)
 
 ## Integer and Rational Offsets
 
@@ -77,6 +85,7 @@ of either orientation of the marked-packet construction at the left endpoint.
 | Declaration | Result |
 |---|---|
 | `Friedland430.rank` | Generic rank 3,852 for 10 × 430 × 3,766 in the standalone exact-rank file |
+| `Friedland431.rank` | Generic rank 3,861 for 10 × 431 × 3,775 in the width 431 file |
 | `FriedlandTwoFifths.plateaus` | All 237 middle widths and their full plateaus |
 | `FriedlandTwoFifths.one_slice_before_gap` | Rank 3,852 at 3,765 slices |
 | `FriedlandNeighborWindow.ten_by_430` | The one-rank window at 3,766 slices |
@@ -96,6 +105,10 @@ Use Lean 4.33.1 and a built formal-conjectures checkout at commit
 exact rank with
 
     python3 replay.py /path/to/formal-conjectures --source Friedland430.lean
+
+The width 431 proof can be replayed with
+
+    python3 replay.py /path/to/formal-conjectures --source Friedland431.lean
 
 The neighboring-width proof can also be replayed on its own with
 

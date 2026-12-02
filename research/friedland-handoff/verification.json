@@ -106,6 +106,24 @@
       "readbacks": [
         "'Friedland430.rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
+    },
+    {
+      "source": "Friedland431.lean",
+      "sourceSHA256": "4923998df1a414d450dfd200df14a90d0443e021f3d1a6803c327d8e1c334cdc",
+      "appendForExactAudit": "Rank431.audit-tail.txt",
+      "leanMemoryMiB": 14000,
+      "kernel": {
+        "source": "Friedland431CompactAudit.lean",
+        "sha256": "21eae0e31561c0490f7a2977d00d840d11c20456a3f1d42acb2c532fa8213e0c",
+        "bytes": 440795,
+        "exit": 0,
+        "seconds": 158.03,
+        "peakMiB": 6675,
+        "oleanSHA256": "56438e07df7004054cbe67ab3464b68ec7543c3d28c24d4851c3ddd4b617c360"
+      },
+      "readbacks": [
+        "'Friedland431.rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
     }
   ]
 }

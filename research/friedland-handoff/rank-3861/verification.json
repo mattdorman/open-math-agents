@@ -1,0 +1,156 @@
+{
+  "shape": [
+    10,
+    431,
+    3775
+  ],
+  "rank": 3861,
+  "parametersPerTerm": 4214,
+  "volume": 16270250,
+  "parameterSlack": 4,
+  "prime": 7723,
+  "primitiveRoot": 9,
+  "alpha": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    998
+  ],
+  "baseGap": 9,
+  "nonzeroGapDefects": [
+    [
+      48,
+      1
+    ],
+    [
+      62,
+      1
+    ],
+    [
+      87,
+      1
+    ],
+    [
+      108,
+      1
+    ],
+    [
+      150,
+      1
+    ],
+    [
+      175,
+      1
+    ],
+    [
+      177,
+      1
+    ],
+    [
+      188,
+      1
+    ],
+    [
+      193,
+      1
+    ],
+    [
+      194,
+      1
+    ],
+    [
+      228,
+      1
+    ],
+    [
+      279,
+      1
+    ],
+    [
+      282,
+      2
+    ],
+    [
+      294,
+      1
+    ],
+    [
+      300,
+      1
+    ],
+    [
+      346,
+      1
+    ],
+    [
+      401,
+      1
+    ]
+  ],
+  "gapConvention": "gap = 9 minus listed defect; indices zero-based",
+  "finiteFieldReplay": {
+    "prime": 7723,
+    "primitiveRoot": 9,
+    "armRank": 439,
+    "ordinaryRank": 440,
+    "shared10x9Rank": 90,
+    "shared10x9Minor": 1218,
+    "shared6x5Rank": 50,
+    "shared6x5Minor": 3069,
+    "globalNormalRank": 38610,
+    "genericRank": 3861
+  },
+  "independentSchur": {
+    "ordinaryMinor": 2291,
+    "fullSquare90": 1218,
+    "tailRectangular50Minor": 3069,
+    "ordinaryDimensions": [
+      449,
+      440
+    ],
+    "sharedDimensions": [
+      [
+        90,
+        90
+      ],
+      [
+        54,
+        50
+      ]
+    ],
+    "schedule": [
+      [
+        8,
+        10,
+        9
+      ],
+      [
+        1,
+        6,
+        5
+      ]
+    ],
+    "identityGraphChords": 19
+  },
+  "hashes": {
+    "verify_gap431.cpp": "d8bd5fc29fee567add1e2fc6588299fea257359c55f2c92c9fcb3186fdcc4072",
+    "PROOF.md": "28c0eee32777bc91cfb334140a2f7ba8c31feae2c76d60fa7d022080f80acc35",
+    "canonical-10x431.json": "3adcc92a41dd6adfb7e6935fac8ac7bcba316fac4213adfca76d8e52a2362b22",
+    "graph-10x431.json": "e8718304f2b09ef57e2d3b35c38d969d5901ee530b0e984bab20467eea721ba8",
+    "packet-quotient.json": "4f1f21d7e25567775a1abc1dacc115bdee498132615c0f51ef87d4831b9a9bf3",
+    "quotient_packets.cpp": "b35bcae1337d59412d4ea4aa00f830fbc9bee97cbc1955aba0b74a8cdaba6ff1",
+    "search_packets.cpp": "fd3f73eef2fb34ffbcc2a954c02555b78b0a364e375ec7149034d20da441aa3a"
+  },
+  "search": {
+    "seed": 20302,
+    "attempts": 15027,
+    "shapeMode": "translated-all-ones"
+  },
+  "verifiedUTC": "2026-12-02T19:34:53.697942+00:00"
+}
