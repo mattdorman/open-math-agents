@@ -264,6 +264,35 @@ private theorem triple_join {K:Finset Point} {x y z : Point}
     · exact xy x (mem_insert_self ..) y (mem_insert_of_mem (mem_insert_self ..))
         u (mem_insert_of_mem (mem_insert_of_mem uk)) v (mem_insert_of_mem (mem_insert_of_mem vk))
 
+/-- Once the three pairs extend the core, the entire triple extends it exactly
+when a single chosen core vertex forms a convex quadruple with the triple. -/
+theorem triple_iff_at {K X : Finset Point} {e u v t : Point}
+    (gp : GP (K∪X)) (dis : Disjoint K X) (he : e∈K)
+    (pairs : ∀ x∈X, ∀ y∈X, x≠y → E107AdjacentHull.Poly (insert x (insert y K)))
+    (hu : u∈X) (hv : v∈X) (ht : t∈X) (uv : u≠v) (ut : u≠t) (vt : v≠t) :
+    E107AdjacentHull.Poly (insert u (insert v (insert t K))) ↔ 0≤four e u v t := by
+  constructor
+  · intro poly
+    exact poly e (mem_insert_of_mem (mem_insert_of_mem (mem_insert_of_mem he))) u (mem_insert_self ..)
+      v (mem_insert_of_mem (mem_insert_self ..)) t (mem_insert_of_mem (mem_insert_of_mem (mem_insert_self ..)))
+  · intro quad
+    have separate {k p:Point} (km:k∈K) (pm:p∈X) : k≠p :=
+      fun eq=>disjoint_left.mp dis km (eq.symm ▸ pm)
+    have pos := qpos gp (mem_union_left _ he) (mem_union_right _ hu) (mem_union_right _ hv) (mem_union_right _ ht)
+      (separate he hu) (separate he hv) (separate he ht) uv ut vt quad
+    apply triple_join (pairs u hu v hv uv) (pairs u hu t ht ut) (pairs v hv t ht vt)
+    intro k hk
+    by_cases eq:e=k
+    · exact eq ▸ quad
+    have cross {p q:Point} (pm:p∈X) (qm:q∈X) (pq:p≠q) : 0<four e k p q := by
+      have poly:=pairs p pm q qm pq
+      exact qpos gp (mem_union_left _ he) (mem_union_left _ hk) (mem_union_right _ pm) (mem_union_right _ qm)
+        eq (separate he pm) (separate he qm) (separate hk pm) (separate hk qm) pq
+        (poly e (mem_insert_of_mem (mem_insert_of_mem he)) k (mem_insert_of_mem (mem_insert_of_mem hk))
+          p (mem_insert_self ..) q (mem_insert_of_mem (mem_insert_self ..)))
+    exact factor (mul_pos (mul_pos (mul_pos (cross hu hv uv) (cross hu ht ut)) (cross hv ht vt)) pos)
+      (pentad e k u v t)
+
 /-- If a core extends with every pair, any nonconvex four-set outside it supplies
 a triple that extends the entire core. No projection or separation premise is needed. -/
 theorem three_extenders {K X:Finset Point} (gp:GP (K∪X)) (dis:Disjoint K X) (old:K.Nonempty)
@@ -290,22 +319,7 @@ theorem three_extenders {K X:Finset Point} (gp:GP (K∪X)) (dis:Disjoint K X) (o
       simpa only [mul_assoc] using mul_pos pq rs
     exact False.elim ((not_lt_of_ge (pentad e x y z w)) (mul_neg_of_pos_of_neg pos bad))
   obtain ⟨u,hu,v,hv,t,ht,uv,ut,vt,quad⟩:=pick
-  have separate {k p:Point} (km:k∈K) (pm:p∈X) : k≠p :=
-    fun eq=>disjoint_left.mp dis km (eq.symm ▸ pm)
-  have pos := qpos gp (mem_union_left _ he) (mem_union_right _ hu) (mem_union_right _ hv) (mem_union_right _ ht)
-    (separate he hu) (separate he hv) (separate he ht) uv ut vt quad
-  refine ⟨u,hu,v,hv,t,ht,uv,ut,vt,triple_join (pairs u hu v hv uv) (pairs u hu t ht ut) (pairs v hv t ht vt) ?_⟩
-  intro k hk
-  by_cases eq:e=k
-  · exact eq ▸ quad
-  have cross {p q:Point} (pm:p∈X) (qm:q∈X) (pq:p≠q) : 0<four e k p q := by
-    have poly:=pairs p pm q qm pq
-    exact qpos gp (mem_union_left _ he) (mem_union_left _ hk) (mem_union_right _ pm) (mem_union_right _ qm)
-      eq (separate he pm) (separate he qm) (separate hk pm) (separate hk qm) pq
-      (poly e (mem_insert_of_mem (mem_insert_of_mem he)) k (mem_insert_of_mem (mem_insert_of_mem hk))
-        p (mem_insert_self ..) q (mem_insert_of_mem (mem_insert_self ..)))
-  exact factor (mul_pos (mul_pos (mul_pos (cross hu hv uv) (cross hu ht ut)) (cross hv ht vt)) pos)
-    (pentad e k u v t)
+  exact ⟨u,hu,v,hv,t,ht,uv,ut,vt,(triple_iff_at gp dis he pairs hu hv ht uv ut vt).mpr quad⟩
 
 /-- Pairwise extensions of any nonempty convex core of size m by at least m+3 points
 force a convex (m+3)-gon. -/
@@ -333,6 +347,7 @@ theorem seven_pairwise_extensions {K X:Finset Point} (gp:GP (K∪X)) (dis:Disjoi
   have bound:K.card+3≤X.card:=by omega
   simpa only [fourPts] using pairwise_extensions_force gp dis old bound pairs
 
+#print axioms triple_iff_at
 #print axioms pairwise_extensions_force
 #print axioms three_extenders
 #print axioms seven_pairwise_extensions
