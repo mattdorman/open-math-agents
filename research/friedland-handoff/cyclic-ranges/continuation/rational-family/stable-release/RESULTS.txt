@@ -1,0 +1,15 @@
+A finite residue test for rational lines
+
+Keep the rational-line notation a=pd, L=hd−1, q=h(a−1)−p and c=floor(q(b+a−2)/h). Once b>pL²(a−2), the dimension ceiling is Z=(a−1)b−floor(b/L) precisely when
+
+  (q(b+a−2) mod h) < p(L−(b mod L)).
+
+In the other case it is Z−1. This test is periodic in b with period hL. Combining it with the rational-line tail theorem proves the generic rank equals Z on every passing residue as soon as h+4≤a and both size thresholds hold. It always passes if (L−b mod L) exceeds floor((h−1)/p). At p/h=2/5 and a=10 its four failing residues are exactly 23,70,71,95 modulo 120. These are statements about the actual rounded third width; equality with the predicted rank in the failing classes remains a separate geometric issue.
+
+The public arithmetic statement is FriedlandStableResidues.eventual_count at line 40 of FriedlandStableResidues.lean. The exact tensor rank on passing phases is FriedlandRationalPhases.exact_on_period at line 33 of FriedlandRationalPhases.lean. The addenda import the byte-pinned FriedlandRationalLines and FriedlandTwoFifthsPropagation modules.
+
+For a fresh replay put the two new source files next to replay.py and run
+
+  python3 -B replay.py --final-module FriedlandRationalPhases --base /path/to/FriedlandTwoFifthsPropagation.lean --lines /path/to/FriedlandRationalLines.lean --project /path/to/formal-conjectures --lean /path/to/lean
+
+The recorded replay reused both frozen dependency objects after exact SHA-256 verification, checked both new sources serially with Lean 4.33.1 and warnings as errors, and read back all five axiom lists. verification.json records the input and output digests.

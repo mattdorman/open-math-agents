@@ -1,0 +1,109 @@
+{
+  "pinnedUpstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "base": {
+    "source": "FriedlandTwoFifthsPropagation.lean",
+    "sha256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+    "oleanSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+    "provenance": "Verified public-base object reused by SHA-256"
+  },
+  "result": {
+    "source": "FriedlandRationalLines.lean",
+    "sha256": "89a88f0e6a313c076c79336fda566eef672670dcf7a93c001c2a2f9fdd24fbfd",
+    "bytes": 31677,
+    "oleanSHA256": "a438bc710eac2202c1795474c8031edfb8492c5bab97f009ea81c8a2afe6a92d",
+    "exit": 0,
+    "seconds": 9.96,
+    "peakMiB": 6026,
+    "axiomReadbacks": {
+      "FriedlandRationalMultiway.canonical": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.integral_credit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.transfer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.consecutive_steps": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.cofinite_steps": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.cofinite_from_interval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalStarts.starts": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalStarts.donor_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalStarts.donor_h": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalStarts.denominator_identity": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FriedlandRationalStarts.price_of_unit_offset": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.all_large_tangents": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.exact_of_rounding": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.cofinite_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.all_large_unit_offsets": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandRationalMultiway.sample_four_thirds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "assembly": {
+    "FriedlandRationalMultiway.lean": "9ff5f9be68f147e75876aebbb1c8925ffec9529c21ec73ec3f9eb0ca43be479e",
+    "FriedlandRationalSteps.lean": "550f73a6dda95e65f5dadf3afcb5c1a2e4c665cd5d65d66e3b81eb30a01429af",
+    "RationalFamilySeeds.lean": "6ff5ddf08c4b47c2b244d64076531d630b5298e9852dd11466f8f7045d5f3c20",
+    "FriedlandRationalAllWidths.lean": "95378cb7fc46d56aa4c360f7f2a76a6866ee00ab2141155069504f3697eec5d8"
+  },
+  "verifiedUTC": "2026-12-02T22:26:10.659408+00:00"
+}

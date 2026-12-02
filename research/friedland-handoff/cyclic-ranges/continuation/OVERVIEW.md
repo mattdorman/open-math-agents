@@ -77,6 +77,22 @@ four explicit affine families. After the width 743 proof the remaining
 parameters start at m = 7 in residue 23 and m = 6 in residues 70, 71 and 95.
 [All 116 sectors](finite-seeds/FriedlandAllHighClasses.lean#L13) · [Four-family equivalence](finite-seeds/FriedlandExactSectors.lean) · [Replay and affine families](finite-seeds/README.md) · [Off-ray gluing obstruction](obstruction/README.md)
 
+## Other Rational Offsets
+
+For `a = pd`, `d ≥ 5` and `p ≥ h ≥ 3`, put `L = hd−1` and
+`c = floor((h(a−1)−p)(a+b−2)/h)`. At every
+`b ≥ L(a+1) + hL(a−2)(a−3)`, the generic rank of `a × b × c` is
+`(a−1)b − floor(b/L)`. At 4/3 the theorem includes
+24 × 23,988 × 520,216 with generic rank 550,313.
+[Cofinite theorem](rational-family/FriedlandRationalLines.lean#L675) · [Rational-family replay](rational-family/RESULTS.txt)
+
+For arbitrary positive offsets a residue test determines which sufficiently
+large widths have dimension count `(a−1)b − floor(b/L)`. The test is
+periodic with period `hL`. On each passing residue the construction
+achieves that count once the stated size conditions hold. At offset 2/5
+and first side 10, the test recovers the same four exceptional classes.
+[Periodic rank criterion](rational-family/stable-release/FriedlandRationalPhases.lean#L33) · [Arithmetic and replay](rational-family/stable-release/RESULTS.txt)
+
 ## Replay
 
 To check the eight endpoint certificates, compile once from this directory

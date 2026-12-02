@@ -81,6 +81,13 @@ including its top third dimension at that rank, whenever `h+2 ≤ a`.
 For `p<h`, this first-side threshold exactly characterizes feasibility
 of either orientation of the marked-packet construction at the left endpoint.
 
+When `p ≥ h`, the rank formula extends to **every sufficiently large
+middle width**. Set `L = hd−1`. At any
+`b ≥ L(a+1) + hL(a−2)(a−3)`, the generic complex rank at the rounded
+third side is `(a−1)b − floor(b/L)`. For instance, every middle width
+from 23,987 onward at offset 4/3 and first side 24 is covered.
+[Rational-family theorem](cyclic-ranges/continuation/rational-family/FriedlandRationalLines.lean#L675) · [Hypotheses, construction and replay](cyclic-ranges/continuation/rational-family/RESULTS.txt)
+
 ## Propagation and Additional Endpoints
 
 The period-120 propagation theorem applies to all widths of the form

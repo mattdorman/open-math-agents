@@ -1,0 +1,21 @@
+Cofinite rational-offset generic tensor ranks
+
+Let h≥3, p≥1 and d≥5 be integers. Put a=pd, L=hd−1, q=h(a−1)−p, and
+
+  c = floor(q(b+a−2)/h)
+  Z = (a−1)b − floor(b/L)
+  B = L(a+1) + hL(a−2)(a−3).
+
+When p≥h, every middle width b≥B has generic complex rank Z at a×b×c, and Z equals the dimension-count prediction. This includes arbitrary rational offsets p/h≥1 at the specified first dimensions, without a congruence requirement on b or a−2. At offset 4/3 and a=24, every b≥23987 is covered. The example 24×23988×520216 has rank 550313.
+
+For general positive offsets with h+4≤a, the construction still supplies a spanning tangent at charge Z for every b≥B. Put S=b+a−2, δ=b mod L and e=(qS) mod h. When dbe<(L−δ)(S+c), the predicted rank is Z and is attained. Otherwise the count is Z−1 and a dense open set of complex tensors has ranks between the count and one above it. The bound B is a sufficient cutoff.
+
+The transfer uses many middle blocks at once. A donor of middle width Li has maximal interaction credit whenever h divides Li+(a−2). Both i=a−2 and i=a+h−2 have this property. The first is a boundary tangent of height zero. The second is a height-h tangent where the available dimension is divisible by h. A list of h such donors can add n or n+1 entire periods, with n=a−2. Every integer at least n(n−1) is a sum of n and n+1. A single normalized tangent seed in each middle-width residue class modulo hL suffices; those seeds come from the consecutive initial widths L(a+1)≤b<L(a+h+1).
+
+FriedlandRationalLines.lean is the release addendum. The normalized tangent theorem begins at line 563, the test for actual rank at line 641, the one-point window at line 653, the exact universal width theorem for offsets at least one at line 675, and the numerical example at line 686. The addendum SHA-256 is 89a88f0e6a313c076c79336fda566eef672670dcf7a93c001c2a2f9fdd24fbfd.
+
+The single dependency is FriedlandTwoFifthsPropagation.lean of SHA-256 43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63. The dependency imports FormalConjectures.Arxiv.«0805.3777».TensorRank at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53. A fresh two-source replay uses
+
+  python3 -B replay.py --base /path/to/FriedlandTwoFifthsPropagation.lean --project /path/to/formal-conjectures --lean /path/to/lean
+
+For the recorded addendum check, the previously replayed frozen dependency was loaded after verifying its exact .olean SHA-256, 29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca. Lean used one thread and warnings as errors. The result and axiom audit are in rational-lines-verification.json.
