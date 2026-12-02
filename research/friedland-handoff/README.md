@@ -3,9 +3,9 @@
 Matt Dorman · 2 December 2026
 
 This handoff concerns the generic complex tensor rank of ordered formats
-(a × b × c) in Friedland’s critical range. The general conjecture remains open.
-The latest standalone file contains the integer-slope, rational-offset and
-neighboring-width proofs. [Lean source](FriedlandNeighborWidths.lean) · [Replay receipt](verification.json)
+(a × b × c) in Friedland’s critical range. A cyclic certificate establishes
+rank **3,852** for **10 × 430 × 3,766**. The general conjecture remains open.
+[Exact-rank proof](rank-3852/PROOF.md) · [Neighboring-width Lean source](FriedlandNeighborWidths.lean)
 
 ## Two-Fifths Line
 
@@ -21,14 +21,22 @@ dimension on that plateau.
 | 312 | 2,752 | 2,795 |
 | 313 | 2,760 | 2,804 |
 | 430 | 3,765 | 3,852 |
-| 430 | 3,766 | 3,852 or 3,853 |
+| 430 | 3,766 | 3,852 |
 
-The remaining question at the last row is whether one more third-coordinate
-slice can be spanned with 3,852 points. Adding it costs 448 dimensions in the
-parameter count and leaves eight spare. The marked-packet construction with
-the short axis first needs 86, and the reverse orientation also exceeds its
-capacity. Both orientations fail on infinitely many perfect endpoints of this
-same line. A different witness could still attain the dimension count.
+The neighboring-width Lean proof narrows the last row to 3,852 or 3,853.
+Adding the last slice costs 448 dimensions in the parameter count and leaves
+eight spare. The original marked-packet construction with the short axis
+first needs 86, and the reverse orientation also exceeds its capacity.
+Both orientations fail on infinitely many perfect endpoints of this line.
+
+The cyclic construction resolves the last row by exhibiting a full tangent
+Jacobian over the prime field of order 3,853. A nonzero minor lifts to the
+complex numbers. The parameter count excludes rank 3,851. A compact C++17
+verifier reconstructs the 40 × 40 residual determinant, which is 1,194 in
+the prime field. A second verifier evaluates all 3,852 points and directly
+eliminates a 2,240 × 2,240 matrix with determinant 2,367. Both yield a
+coupled system of rank 38,520 with eight spare equations.
+[Mathematical argument and compact replay](rank-3852/PROOF.md) · [Independent direct verifier](rank-3852/verify_direct.cpp) · [Direct replay record](rank-3852/direct-verification.json)
 
 ## Integer and Rational Offsets
 

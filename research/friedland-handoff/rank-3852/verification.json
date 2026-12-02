@@ -1,0 +1,173 @@
+{
+  "shape": [
+    10,
+    430,
+    3766
+  ],
+  "rank": 3852,
+  "parameterCount": 4204,
+  "volume": 16193800,
+  "excess": 8,
+  "prime": 3853,
+  "root": 2,
+  "labels": {
+    "alpha": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      2690
+    ],
+    "baseGap": 9,
+    "specialGaps": [
+      [
+        5,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        118,
+        1
+      ],
+      [
+        148,
+        1
+      ],
+      [
+        157,
+        1
+      ],
+      [
+        221,
+        1
+      ],
+      [
+        224,
+        1
+      ],
+      [
+        246,
+        -1
+      ],
+      [
+        249,
+        1
+      ],
+      [
+        294,
+        1
+      ],
+      [
+        311,
+        1
+      ],
+      [
+        313,
+        1
+      ],
+      [
+        319,
+        1
+      ],
+      [
+        341,
+        1
+      ],
+      [
+        359,
+        1
+      ],
+      [
+        370,
+        1
+      ],
+      [
+        375,
+        1
+      ],
+      [
+        377,
+        1
+      ],
+      [
+        392,
+        1
+      ],
+      [
+        421,
+        1
+      ]
+    ],
+    "gapConvention": "gap = 9 minus listed value, indices zero-based"
+  },
+  "compactAllOnes": {
+    "ordinary": [
+      448,
+      440
+    ],
+    "shared": [
+      40,
+      40
+    ],
+    "packets": [
+      [
+        17,
+        5,
+        4
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "out": {
+      "prime": 3853,
+      "primitiveRoot": 2,
+      "armRank": 438,
+      "ordinaryRank": 440,
+      "sharedRank": 40,
+      "sharedMinor": 1194,
+      "globalNormalRank": 38520,
+      "genericRank": 3852
+    }
+  },
+  "independentGlobal": {
+    "weightMode": "signs",
+    "ordinaryMinor": 2932,
+    "sharedMinor": 3530,
+    "globalMinor": 3654,
+    "coupledRows": 38528,
+    "coupledColumns": 38520,
+    "omittedRows": [
+      38520,
+      38521,
+      38522,
+      38523,
+      38524,
+      38525,
+      38526,
+      38527
+    ]
+  },
+  "checks": {
+    "sourceSHA256": "8ffff11e8487bbd3a7f4c3b39a683b4f68ec093a1135dda0f911d8eabe177b3e",
+    "diagramArticleSHA256": "1e92ee84a2001ee7e2eaea86f0d6d1951962f0b27d387f4e79de139c36c69fc5",
+    "canonicalSHA256": "66bb16e6b7959bc4322f8f3ed90eba63b8667306551f37c02c3730ec8cba0d0b",
+    "integerGraphSHA256": "51f7bbed2b2d2725ef96b64d7c0325935ec1d4013bdb6feae89ba5990d8b6869",
+    "globalQuotientSHA256": "f4c3c20336eee370a9cbc0314e46c3149c3dde988d796739ee61641aefcf4fc0",
+    "searchSourceSHA256": "cb4b140a8b625ee59696b50ca9c6cdca5e96fd9c460f5f3f445d9bc16caa3995",
+    "independentGlobalSourceSHA256": "645b63b1ca88245d80bef04b8afa2b0dafab14c1f1d57a14a9c27b2e39b82734",
+    "searchSeed": 20301,
+    "chartAttempts": 74568
+  },
+  "verifiedUTC": "2026-12-02T18:36:26.058001+00:00"
+}
