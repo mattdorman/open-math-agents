@@ -1,0 +1,30 @@
+{
+  "format": [
+    10,
+    430,
+    3766
+  ],
+  "rank": 3852,
+  "field": 2,
+  "ordinaryProductSamples": 3440,
+  "additionalProductSamples": 412,
+  "ambientCommonSpace": 4300,
+  "commonFree": 448,
+  "validLocalTangentCharts": 224,
+  "dimensionsPerMarkedNormal": 10,
+  "weightedMatrix": [
+    2240,
+    2240
+  ],
+  "determinantModTwo": 1,
+  "coverage": {
+    "perfectPackets": 17,
+    "marksPerPerfect": 224,
+    "slicesPerPerfect": 219,
+    "ordinaryPackets": 1,
+    "marksOrdinary": 44,
+    "slicesOrdinary": 43
+  },
+  "dataSHA256": "879048c29c222160963e83c2746a4725de81c6e380710d55ecfa42bda2ca1c76",
+  "searchReceiptSHA256": "bc87c5b4157552130b1a081a7bf2a564c2e0b5a5b492c2cec23a28cf7e466f4a"
+}

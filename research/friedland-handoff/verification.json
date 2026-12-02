@@ -88,6 +88,24 @@
         "'FriedlandNeighborWindow.ten_by_430' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'FriedlandNeighborEndpoints.right_top' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
+    },
+    {
+      "source": "Friedland430.lean",
+      "sourceSHA256": "b933e2e9e9acd52ad7b26857efaa63abeff9a99a73fb67a2bf2250596a55c116",
+      "appendForExactAudit": "Rank430.audit-tail.txt",
+      "leanMemoryMiB": 14000,
+      "kernel": {
+        "source": "Friedland430CompactAudit.lean",
+        "sha256": "381997ed3f92de16f1766659fbefe621334552226f0fe9d407fccfadcdd7ae9d",
+        "bytes": 486050,
+        "exit": 0,
+        "seconds": 141.12,
+        "peakMiB": 6852,
+        "oleanSHA256": "27bd05519fd48be730d13e70aa19f00e94e5ed95c1d391e8a32f95e27a88ee17"
+      },
+      "readbacks": [
+        "'Friedland430.rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
     }
   ]
 }

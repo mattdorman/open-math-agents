@@ -3,9 +3,10 @@
 Matt Dorman · 2 December 2026
 
 This handoff concerns the generic complex tensor rank of ordered formats
-(a × b × c) in Friedland’s critical range. A cyclic certificate establishes
-rank **3,852** for **10 × 430 × 3,766**. The general conjecture remains open.
-[Exact-rank proof](rank-3852/PROOF.md) · [Neighboring-width Lean source](FriedlandNeighborWidths.lean)
+(a × b × c) in Friedland’s critical range. Lean proves that the generic
+complex rank of **10 × 430 × 3,766** tensors is **3,852**. The general
+conjecture remains open.
+[Exact-rank Lean proof](Friedland430.lean#L8809) · [Mathematical argument](rank-3852/PROOF.md) · [Neighboring-width Lean proof](FriedlandNeighborWidths.lean)
 
 ## Two-Fifths Line
 
@@ -35,8 +36,14 @@ complex numbers. The parameter count excludes rank 3,851. A compact C++17
 verifier reconstructs the 40 × 40 residual determinant, which is 1,194 in
 the prime field. A second verifier evaluates all 3,852 points and directly
 eliminates a 2,240 × 2,240 matrix with determinant 2,367. Both yield a
-coupled system of rank 38,520 with eight spare equations.
+coupled system of rank 38,520 with eight spare equations. Lean verifies the
+cyclic witness and the resulting complex generic rank in `Friedland430.rank`.
 [Mathematical argument and compact replay](rank-3852/PROOF.md) · [Independent direct verifier](rank-3852/verify_direct.cpp) · [Direct replay record](rank-3852/direct-verification.json)
+
+A separate construction over the field of two elements yields determinant
+one for a 2,240 × 2,240 normal system. Running `python3 -B verify_star.py`
+in its directory regenerates the local normal-chart data from the included
+seed and verifies the determinant. [Characteristic-two argument](rank-3852/characteristic-two/STAR-PROOF.md) · [Python verifier](rank-3852/characteristic-two/verify_star.py)
 
 ## Integer and Rational Offsets
 
@@ -69,6 +76,7 @@ of either orientation of the marked-packet construction at the left endpoint.
 
 | Declaration | Result |
 |---|---|
+| `Friedland430.rank` | Generic rank 3,852 for 10 × 430 × 3,766 in the standalone exact-rank file |
 | `FriedlandTwoFifths.plateaus` | All 237 middle widths and their full plateaus |
 | `FriedlandTwoFifths.one_slice_before_gap` | Rank 3,852 at 3,765 slices |
 | `FriedlandNeighborWindow.ten_by_430` | The one-rank window at 3,766 slices |
@@ -85,13 +93,19 @@ of either orientation of the marked-packet construction at the left endpoint.
 
 Use Lean 4.33.1 and a built formal-conjectures checkout at commit
 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. From this directory, check the
-December result with
+exact rank with
+
+    python3 replay.py /path/to/formal-conjectures --source Friedland430.lean
+
+The neighboring-width proof can also be replayed on its own with
 
     python3 replay.py /path/to/formal-conjectures --source FriedlandNeighborWidths.lean
 
 Omit `--source` to replay every published entry point. The script verifies
 the source digests, compiles with one worker and warnings as errors, and
-compares every printed axiom list with the receipt. The December run
+compares every printed axiom list with the receipt. The exact-rank source contains 486,017 bytes. Its audit took
+141 seconds with one worker and reported only `propext`, `Classical.choice`
+and `Quot.sound`. The neighboring-width run
 reported 26 axiom lists and used about 13.4 GiB of peak memory.
 
 ## November Archive
