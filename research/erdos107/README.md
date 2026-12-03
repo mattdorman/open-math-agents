@@ -62,6 +62,23 @@ The exact audit starts from every hexagon containing exactly one endpoint of eit
 
 In the replacement control, enlarging the search to all 45,479 convex hexagons still gives zero successes across 272,874 choices. Changing hexagons by single-vertex replacements cannot reach a successful choice there. In the third control the test succeeds through the four opposite vertices. None of its 100 heptagons contains an edge of the ambient hull. [Integer audit](check_nested_edge.py)
 
+## Six Hexagons and a Common Triple
+
+Choose three points $u,v,w$ and two sets of four other points $A,B$. Suppose each quartet, together with each of the three pairs $uv,uw,vw$, is a convex hexagon. Choose one observer from each quartet. If an **odd** number of the lines $uv,uw,vw$ separate the observers, exactly one of $A\cup\{u,v,w\}$ and $B\cup\{u,v,w\}$ is a convex heptagon. The decision that a heptagon exists uses six convex hexagons and three line-side comparisons. The turn of $u,v,w$ cancels from the product of the two observers’ tests. [Six-hexagon theorem](SixHexagons.lean)
+
+The audit starts with the lists of convex hexagons. It searches for an unmarked triple and two eligible quartets with opposite line parities. The first quartet contains exactly one endpoint of a prescribed edge, so all three of its hexagons are deletion repairs at that edge. The second quartet can come from other hexagons. The search constructs the certificates before using the orientation of the triple to identify which output is convex. Every output is compared with an exhaustive seven-point census. [Search and exact replay](check_six_hexagons.py)
+
+| Configuration | Unmarked triples admitting a marked quartet | Recovered / actual heptagons |
+|---|---:|---:|
+| Unique unmarked heptagon | 49 | 1 / 1 |
+| One-point replacement | 35 | 180 / 180 |
+| Four-extender alternative | 263 | 100 / 100 |
+| Interior heptagons | 261 | 12 / 12 |
+
+The seven 32-point deletions of the unique-heptagon control give zero conflicting comparisons. The replacement control illustrates the extra reach of the six-hexagon test. For the triple with source labels $10,11,12$, the marked quartet $9,23,28,41$ and the unmarked quartet $0,2,14,18$ have opposite views. The second quartet supplies the seven. In the interior control **all** convex heptagons avoid **every** vertex of the ambient hull. Lean verifies the literal nontriangular hypotheses, an actual heptagon, and the failure of the proposed hull-vertex strengthening. The exact enumeration finds twelve. [Interior obstruction](InteriorHeptagons.lean) · [Coordinates](interior_control.json)
+
+For five common candidates, a related sufficient condition uses only pairs. If the candidates can be colored with two colors so that the line through each like-colored pair separates the observers and each unlike-colored pair leaves them on the same side, every candidate triple extends exactly one of the two cores. A two-point core and a four-point core then force a seven. [General theorem](OppositeViews.lean)
+
 ## What Two Hexagons Can Force
 
 Keep one oriented edge $ac$ of two distinct convex hexagons. Order their other vertices by angle at $a$ and record which hexagon contains each vertex. Up to exchanging the two hexagons there are 160 possible words. Exactly **13** force a convex heptagon in their union. In twelve, two shared vertices occur at positions far enough apart in the two sequences to splice a five-vertex chain. In the thirteenth the two inner chains are $(u,x,p,y)$ and $(x,q,y,v)$ with $p$ before $q$ at $a$. At least one of $(u,x,p,y,v)$ and $(u,x,q,y,v)$ forms the required chain. Each of the other 147 words has an integer realization with no convex heptagon anywhere in the union. [Splice theorems](EdgeChainSplice.lean) · [Unordered-polygon adapter](EdgeRepairFamily.lean) · [Classification verifier](check_supported_hexagon_pairs.py) · [147 realizations](supported_hexagon_pairs.json)
@@ -82,7 +99,7 @@ The unique heptagon has two vertices that form an edge of the entire 33-point hu
 
 The first example has no nonconvex four-clique. In the third, that condition supplies a heptagon despite every repair graph having clique number at most six. The first two use the public 64-point binomial configuration recorded by **animeinc** in desk note 931163. A separate dynamic program verifies that 32 is the maximum heptagon-free subset size in that 64-point configuration. [Public coordinate source](https://lefttosolve.com/api/desk/board?problem=Erdos107.erdos_107&since=931162) · [Exact controls](controls.json) · [Integer audit](check_controls.py)
 
-The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The unique-heptagon control shows that a proof restricted to heptagons through the marked corners misses a genuine case. A more specific target is to recognize the five interior vertices as a convex chain between the two exposed endpoints, or to use repairs at different pentagons to force a different heptagon.
+The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The unique-heptagon control shows that a proof restricted to heptagons through the marked corners misses a genuine case. The six-hexagon theorem now couples different repair families, including families that reach a heptagon wholly inside the ambient hull. The remaining question is how to rule out 33-point configurations in which all compatible quartets agree on the line parity of every accessible triple, or to find a heptagon by another argument in that case.
 
 ## Reproduce
 
@@ -97,6 +114,7 @@ python3 "$research_dir/check_controls.py"
 python3 "$research_dir/check_repair_intersections.py"
 python3 "$research_dir/check_nested_edge.py" --direct --deletions --all-hexagons
 python3 "$research_dir/check_supported_hexagon_pairs.py"
+python3 "$research_dir/check_six_hexagons.py" --deletions
 ```
 
 The first command compiles into a temporary directory and audits the declarations again after a fresh import. The finite audits use Python’s standard library and exact integer arithmetic.
