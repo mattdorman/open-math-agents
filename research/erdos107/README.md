@@ -50,6 +50,18 @@ There are two outcomes. If every inner triple forms a convex quadruple with $a$,
 
 For the first outcome there is a short ordered test. Order the five inner points so that their rays turn positively at both $a$ and $c$. The three consecutive inner turns then decide whether all seven vertices are convex. Eight adjacent ray comparisons suffice to establish the order. [Fixed-edge chain test](EdgeChainChart.lean)
 
+The triangle condition also has a deletion interpretation. For a fresh point inside the convex hull of the starting hexagon, membership in all four triangles is equivalent to being able to replace **either** $a$ **or** $c$ by that point. More generally, five candidates that pass the pair comparisons and survive both endpoint replacements suffice as long as each lies on the polygon side of the oriented edge. [Replacement equivalence](PocketRepairs.lean) · [Seven from endpoint replacements](DoubleReplacements.lean)
+
+The exact audit starts from every hexagon containing exactly one endpoint of either prescribed edge. A choice consists of such a hexagon and one of its six oriented boundary edges. For each choice, the audit enumerates the triples and quintuples that pass the two tests.
+
+| 33-point control | Successful choices / eligible choices | Heptagons from the endpoints | Heptagons from the opposite four | Total heptagons in the drawing |
+|---|---:|---:|---:|---:|
+| Unique unmarked heptagon | 1,050 / 164,220 | 1 | 0 | 1 |
+| One-point replacement | 0 / 142,800 | 0 | 0 | 180 |
+| Four-extender alternative | 120 / 48,150 | 0 | 36 | 100 |
+
+In the replacement control, enlarging the search to all 45,479 convex hexagons still gives zero successes across 272,874 choices. Changing hexagons by single-vertex replacements cannot reach a successful choice there. In the third control the test succeeds through the four opposite vertices. None of its 100 heptagons contains an edge of the ambient hull. [Integer audit](check_nested_edge.py)
+
 ## Where The Hull Corners Can Fail
 
 One 33-point integer example satisfies all the nontriangular hypotheses and has exactly one convex heptagon. It avoids all three prescribed corners. Lean checks the hypotheses, the existence of a heptagon, and the failure of the strengthened statement requiring a heptagon to meet one of the corners. The finite audit checks uniqueness. [Corner obstruction](CornerObstruction.lean)
@@ -77,6 +89,7 @@ research_dir="$PWD/research/erdos107"
 (cd .oma/formal-conjectures && lake env python3 "$research_dir/check_lean.py")
 python3 "$research_dir/check_controls.py"
 python3 "$research_dir/check_repair_intersections.py"
+python3 "$research_dir/check_nested_edge.py" --direct --deletions --all-hexagons
 ```
 
-The first command compiles into a temporary directory and audits the declarations again after a fresh import. Both finite audits use Python’s standard library and exact integer arithmetic.
+The first command compiles into a temporary directory and audits the declarations again after a fresh import. The finite audits use Python’s standard library and exact integer arithmetic.
