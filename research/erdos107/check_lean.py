@@ -25,6 +25,9 @@ MODULES = (
     'HullSupportCap',
     'HullIncidence',
     'HiddenHeptagon',
+    'NestedLines',
+    'NestedHexagon',
+    'EdgeChainChart',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

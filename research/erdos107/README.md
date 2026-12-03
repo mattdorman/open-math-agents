@@ -42,6 +42,14 @@ For the prescribed consecutive corners $a,b,c$ in the registered 33-point case, 
 
 The exact integer audit examines all hull vertices. The one-point replacement control has 24 pentagon and nonadjacent hull-vertex pair choices. In 15 the whole seven-point union works. In nine the nearest-vertex repair is necessary, and every available vertex across the chord works. In the unique-heptagon control, deleting any of the seven vertices of that heptagon gives 32 points avoiding a heptagon. Each of the seven resulting configurations has exactly **16,008 pentagons** extended by two hull vertices. This attains the bound at the conjectured avoiding size. Two smaller drawings in the audit isolate the cases where the seventh vertex must be the middle corner and where it must be the outside witness. [Exact integer audit](check_repair_intersections.py) · [Coordinates](controls.json)
 
+## Five Inner Points Behind a Repair Edge
+
+Start with a convex hexagon. Choose an edge $ac$ and call the other four vertices $Y$. Look for five points that lie strictly inside **all four** triangles $acy$, one for each $y$ in $Y$. Assume that neither of any two of the five lies inside the triangle formed by $a,c$ and the other. These pair comparisons alone force a convex heptagon. The edge only needs to support the starting hexagon.
+
+There are two outcomes. If every inner triple forms a convex quadruple with $a$, the five points together with $a,c$ are convex. If a triple fails that test, it forms a convex heptagon with the **four** vertices of $Y$. Lines through any two of the five separate $a$ from every vertex of $Y$, which reverses the quadruple test at all four outer vertices. A failing triple suffices for the second outcome even if there are only three inner points. [Two polygon outcomes](NestedHexagon.lean) · [Line-side identities](NestedLines.lean)
+
+For the first outcome there is a short ordered test. Order the five inner points so that their rays turn positively at both $a$ and $c$. The three consecutive inner turns then decide whether all seven vertices are convex. Eight adjacent ray comparisons suffice to establish the order. [Fixed-edge chain test](EdgeChainChart.lean)
+
 ## Where The Hull Corners Can Fail
 
 One 33-point integer example satisfies all the nontriangular hypotheses and has exactly one convex heptagon. It avoids all three prescribed corners. Lean checks the hypotheses, the existence of a heptagon, and the failure of the strengthened statement requiring a heptagon to meet one of the corners. The finite audit checks uniqueness. [Corner obstruction](CornerObstruction.lean)

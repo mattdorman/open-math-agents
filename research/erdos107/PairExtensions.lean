@@ -226,7 +226,7 @@ private theorem eqzero (x y z : Point) : four x y z z=0 := by
 private theorem distinct {x y z : Point} (nz:area x y z≠0) : x≠y ∧ x≠z ∧ y≠z := by
   refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> apply nz <;> unfold area <;> ring
 
-private theorem distinct4 {x y z w : Point} (neg : four x y z w < 0) :
+theorem distinct_of_four_neg {x y z w : Point} (neg : four x y z w < 0) :
     x≠y ∧ x≠z ∧ x≠w ∧ y≠z ∧ y≠w ∧ z≠w := by
   have nz := ne_of_lt neg
   change area x y z * area x y w * area x z w * area y z w ≠ 0 at nz
@@ -236,7 +236,7 @@ private theorem distinct4 {x y z w : Point} (neg : four x y z w < 0) :
   have u := distinct q.2
   exact ⟨t.1,t.2.1,u.2.1,t.2.2,u.2.2,(distinct p.2).2.2⟩
 
-private theorem qpos {M : Finset Point} (gp:GP M) {a b c d : Point}
+theorem quad_pos_of_gp {M : Finset Point} (gp:GP M) {a b c d : Point}
     (ha:a∈M) (hb:b∈M) (hc:c∈M) (hd:d∈M)
     (ab:a≠b) (ac:a≠c) (ad:a≠d) (bc:b≠c) (bd:b≠d) (cd:c≠d)
     (nonneg:0≤four a b c d) : 0<four a b c d := by
@@ -245,7 +245,7 @@ private theorem qpos {M : Finset Point} (gp:GP M) {a b c d : Point}
       (gp _ ha _ hc _ hd ac ad cd)) (gp _ hb _ hc _ hd bc bd cd)
   exact lt_of_le_of_ne nonneg (Ne.symm nz)
 
-private theorem triple_join {K:Finset Point} {x y z : Point}
+theorem adjoin_three {K:Finset Point} {x y z : Point}
     (xy:E107AdjacentHull.Poly (insert x (insert y K))) (xz:E107AdjacentHull.Poly (insert x (insert z K)))
     (yz:E107AdjacentHull.Poly (insert y (insert z K)))
     (joined:∀ k∈K,0≤four k x y z) : E107AdjacentHull.Poly (insert x (insert y (insert z K))) := by
@@ -264,6 +264,21 @@ private theorem triple_join {K:Finset Point} {x y z : Point}
     · exact xy x (mem_insert_self ..) y (mem_insert_of_mem (mem_insert_self ..))
         u (mem_insert_of_mem (mem_insert_of_mem uk)) v (mem_insert_of_mem (mem_insert_of_mem vk))
 
+/-- All quadruple tests containing a fixed exterior point determine
+convexity of the old set by the five-point product identity. -/
+theorem poly_of_root_faces {M X : Finset Point} {a : Point} (gp : GP M)
+    (am : a∈M) (sub : X⊆M) (fresh : a∉X) (faces : Faces a X) : E107AdjacentHull.Poly X := by
+  intro i hi j hj k hk l hl
+  by_contra! bad
+  obtain ⟨ij,ik,il,jk,jl,kl⟩ := distinct_of_four_neg bad
+  have away {t} (ht:t∈X) : a≠t := fun eq=>fresh (eq ▸ ht)
+  have root {u v w} (hu:u∈X) (hv:v∈X) (hw:w∈X) (uv:u≠v) (uw:u≠w) (vw:v≠w) :=
+    quad_pos_of_gp gp am (sub hu) (sub hv) (sub hw) (away hu) (away hv) (away hw)
+      uv uw vw (faces _ hu _ hv _ hw)
+  exact (pentad a i j k l).not_gt (mul_neg_of_pos_of_neg (mul_pos (mul_pos (mul_pos
+    (root hi hj hk ij ik jk) (root hi hj hl ij il jl)) (root hi hk hl ik il kl))
+    (root hj hk hl jk jl kl)) bad)
+
 /-- Once the three pairs extend the core, the entire triple extends it exactly
 when a single chosen core vertex forms a convex quadruple with the triple. -/
 theorem triple_iff_at {K X : Finset Point} {e u v t : Point}
@@ -278,15 +293,15 @@ theorem triple_iff_at {K X : Finset Point} {e u v t : Point}
   · intro quad
     have separate {k p:Point} (km:k∈K) (pm:p∈X) : k≠p :=
       fun eq=>disjoint_left.mp dis km (eq.symm ▸ pm)
-    have pos := qpos gp (mem_union_left _ he) (mem_union_right _ hu) (mem_union_right _ hv) (mem_union_right _ ht)
+    have pos := quad_pos_of_gp gp (mem_union_left _ he) (mem_union_right _ hu) (mem_union_right _ hv) (mem_union_right _ ht)
       (separate he hu) (separate he hv) (separate he ht) uv ut vt quad
-    apply triple_join (pairs u hu v hv uv) (pairs u hu t ht ut) (pairs v hv t ht vt)
+    apply adjoin_three (pairs u hu v hv uv) (pairs u hu t ht ut) (pairs v hv t ht vt)
     intro k hk
     by_cases eq:e=k
     · exact eq ▸ quad
     have cross {p q:Point} (pm:p∈X) (qm:q∈X) (pq:p≠q) : 0<four e k p q := by
       have poly:=pairs p pm q qm pq
-      exact qpos gp (mem_union_left _ he) (mem_union_left _ hk) (mem_union_right _ pm) (mem_union_right _ qm)
+      exact quad_pos_of_gp gp (mem_union_left _ he) (mem_union_left _ hk) (mem_union_right _ pm) (mem_union_right _ qm)
         eq (separate he pm) (separate he qm) (separate hk pm) (separate hk qm) pq
         (poly e (mem_insert_of_mem (mem_insert_of_mem he)) k (mem_insert_of_mem (mem_insert_of_mem hk))
           p (mem_insert_self ..) q (mem_insert_of_mem (mem_insert_self ..)))
@@ -303,7 +318,7 @@ theorem three_extenders {K X:Finset Point} (gp:GP (K∪X)) (dis:Disjoint K X) (o
   obtain ⟨x,hx,y,hy,z,hz,w,hw,bad⟩ :
       ∃x∈X,∃y∈X,∃z∈X,∃w∈X,four x y z w<0 := by
     simpa only [E107AdjacentHull.Poly,not_forall,not_le,exists_prop] using fails
-  obtain ⟨xy,xz,xw,yz,yw,zw⟩ := distinct4 bad
+  obtain ⟨xy,xz,xw,yz,yw,zw⟩ := distinct_of_four_neg bad
   have pick : ∃u∈X,∃v∈X,∃t∈X,u≠v ∧ u≠t ∧ v≠t ∧ 0≤four e u v t := by
     by_cases p : 0≤four e x y z
     · exact ⟨x,hx,y,hy,z,hz,xy,xz,yz,p⟩
@@ -347,6 +362,7 @@ theorem seven_pairwise_extensions {K X:Finset Point} (gp:GP (K∪X)) (dis:Disjoi
   have bound:K.card+3≤X.card:=by omega
   simpa only [fourPts] using pairwise_extensions_force gp dis old bound pairs
 
+#print axioms poly_of_root_faces
 #print axioms triple_iff_at
 #print axioms pairwise_extensions_force
 #print axioms three_extenders
