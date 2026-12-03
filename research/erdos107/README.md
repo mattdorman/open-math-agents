@@ -18,6 +18,24 @@ If a pairwise-compatible group of at least three vertices cannot grow the core b
 
 This gives a degree test. If a line through two core points separates the endpoints of a compatible edge, the common neighbors are exactly the points that complete a heptagon with that edge and the core. The amount by which the sum of the endpoint degrees exceeds the candidate population is a lower bound on the number of distinct completions. The finite audit takes the candidates to be all points that individually extend the quadrilateral. In the unique-heptagon example, one such pool has three candidates and endpoint degrees two and two. In each of the other two examples, a pool of ten has degrees six and nine, guaranteeing at least five completions of the specified core and edge. [Degree certificate](RepairDegrees.lean)
 
+## When Two Hexagons Share a Pentagon
+
+Suppose two convex hexagons share a pentagon $P$. Their union has seven vertices. For each old vertex $p$ of the pentagon, erase $p$ and test the remaining six. The number of successful tests is **zero, one, or five**. Two successes already certify the convex heptagon. Equivalently, for fixed $P$ and one fixed extender, the sum of the five erasure-graph degrees equals their combined neighborhood size plus four times the number of full heptagon completions. [Intersection and counting proofs](RepairIntersections.lean)
+
+If a new point spoils a convex polygon but replacing either of two old vertices restores convexity, those vertices are adjacent on the old polygon. The two vertices and the new point also determine a supporting edge of the enlarged hull. The third point lies strictly inside the triangle on that edge and any retained old vertex. [Replacement theorem](ReplacementEdge.lean) · [Supporting-line height inequality](EdgeBase.lean)
+
+Let $a,b,c$ be consecutive hull vertices. If $a$ and $c$ each extend $P$ separately and $P$ straddles the line $ac$, adding both gives a convex heptagon. Two points on opposite sides form a convex quadruple with $a,c$. The five-point determinant identity then supplies the quadruples for pairs on the same side. [Ear diagonal proof](EarDiagonal.lean)
+
+The integer audit enumerates every unordered hexagon pair sharing a pentagon in each 33-point control. A convex heptagon contributes exactly 21 such pairs, one for each choice of two omitted vertices.
+
+| Configuration | No successful erasure | One successful erasure | Five successful erasures |
+|---|---:|---:|---:|
+| Unique unmarked heptagon | 406,224 | 404,073 | 21 |
+| One-point replacement | 366,207 | 309,966 | 3,780 |
+| Four-extender alternative | 133,852 | 171,957 | 2,100 |
+
+None of these configurations has an unmarked pentagon that both prescribed outer corners extend separately. Thus the registered deletion and angular hypotheses can hold even when these two families of pentagons are disjoint. [Integer overlap audit](check_repair_intersections.py)
+
 ## Where The Hull Corners Can Fail
 
 One 33-point integer example satisfies all the nontriangular hypotheses and has exactly one convex heptagon. It avoids all three prescribed corners. Lean checks the hypotheses, the existence of a heptagon, and the failure of the strengthened statement requiring a heptagon to meet one of the corners. The finite audit checks uniqueness. [Corner obstruction](CornerObstruction.lean)
@@ -42,6 +60,7 @@ The proofs were checked with Lean 4.33.1 and the Mathlib environment pinned by f
 research_dir="$PWD/research/erdos107"
 (cd .oma/formal-conjectures && lake env python3 "$research_dir/check_lean.py")
 python3 "$research_dir/check_controls.py"
+python3 "$research_dir/check_repair_intersections.py"
 ```
 
-The first command compiles into a temporary directory and audits the declarations again after a fresh import. The second uses Python’s standard library and exact integer arithmetic.
+The first command compiles into a temporary directory and audits the declarations again after a fresh import. Both finite audits use Python’s standard library and exact integer arithmetic.
