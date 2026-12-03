@@ -30,6 +30,9 @@ MODULES = (
     'EdgeChainChart',
     'PocketRepairs',
     'DoubleReplacements',
+    'EdgeChainSplice',
+    'EdgeRepairFamily',
+    'ThreeEdgeRepairs',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

@@ -62,6 +62,12 @@ The exact audit starts from every hexagon containing exactly one endpoint of eit
 
 In the replacement control, enlarging the search to all 45,479 convex hexagons still gives zero successes across 272,874 choices. Changing hexagons by single-vertex replacements cannot reach a successful choice there. In the third control the test succeeds through the four opposite vertices. None of its 100 heptagons contains an edge of the ambient hull. [Integer audit](check_nested_edge.py)
 
+## What Two Hexagons Can Force
+
+Keep one oriented edge $ac$ of two distinct convex hexagons. Order their other vertices by angle at $a$ and record which hexagon contains each vertex. Up to exchanging the two hexagons there are 160 possible words. Exactly **13** force a convex heptagon in their union. In twelve, two shared vertices occur at positions far enough apart in the two sequences to splice a five-vertex chain. In the thirteenth the two inner chains are $(u,x,p,y)$ and $(x,q,y,v)$ with $p$ before $q$ at $a$. At least one of $(u,x,p,y,v)$ and $(u,x,q,y,v)$ forms the required chain. Each of the other 147 words has an integer realization with no convex heptagon anywhere in the union. [Splice theorems](EdgeChainSplice.lean) · [Unordered-polygon adapter](EdgeRepairFamily.lean) · [Classification verifier](check_supported_hexagon_pairs.py) · [147 realizations](supported_hexagon_pairs.json)
+
+Three hexagons can force more than any of their pairs. If their inner vertices in order are $1234$, $1245$, and $1356$, then $12356$ makes a heptagon with the common edge. The turns $234$ and $245$ force the missing turn $235$. All three two-hexagon sublayouts have counterexamples in the same catalog. [Three-repair proof](ThreeEdgeRepairs.lean)
+
 ## Where The Hull Corners Can Fail
 
 One 33-point integer example satisfies all the nontriangular hypotheses and has exactly one convex heptagon. It avoids all three prescribed corners. Lean checks the hypotheses, the existence of a heptagon, and the failure of the strengthened statement requiring a heptagon to meet one of the corners. The finite audit checks uniqueness. [Corner obstruction](CornerObstruction.lean)
@@ -90,6 +96,7 @@ research_dir="$PWD/research/erdos107"
 python3 "$research_dir/check_controls.py"
 python3 "$research_dir/check_repair_intersections.py"
 python3 "$research_dir/check_nested_edge.py" --direct --deletions --all-hexagons
+python3 "$research_dir/check_supported_hexagon_pairs.py"
 ```
 
 The first command compiles into a temporary directory and audits the declarations again after a fresh import. The finite audits use Python’s standard library and exact integer arithmetic.
