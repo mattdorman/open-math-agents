@@ -2,7 +2,7 @@
 
 Matt Dorman · December 2, 2026
 
-The open 33-point case asks whether every 33 planar points in general position contain a convex heptagon. The nontriangular subproblem supplies three consecutive hull vertices, angular hexagon witnesses, and hexagons that survive single-point deletions along each of the two adjacent hull edges. The results here concern sufficient conditions and sharp examples for that subproblem. [Registered H2 statement](https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H3.R3.H2) · [Merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/125437)
+The open 33-point case asks whether every 33 planar points in general position contain a convex heptagon. The nontriangular subproblem supplies three consecutive hull vertices, angular hexagon witnesses, and hexagons that survive single-point deletions along each of the two adjacent hull edges. The bounds below describe how convex pentagons can extend to the hull and which configurations already force a heptagon. [Registered H2 statement](https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H3.R3.H2) · [Merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/125437)
 
 ## Exact Extension Threshold
 
@@ -24,8 +24,6 @@ Suppose two convex hexagons share a pentagon $P$. Their union has seven vertices
 
 If a new point spoils a convex polygon but replacing either of two old vertices restores convexity, those vertices are adjacent on the old polygon. The two vertices and the new point also determine a supporting edge of the enlarged hull. The third point lies strictly inside the triangle on that edge and any retained old vertex. [Replacement theorem](ReplacementEdge.lean) · [Supporting-line height inequality](EdgeBase.lean)
 
-Let $a,b,c$ be consecutive hull vertices. If $a$ and $c$ each extend $P$ separately and $P$ straddles the line $ac$, adding both gives a convex heptagon. Two points on opposite sides form a convex quadruple with $a,c$. The five-point determinant identity then supplies the quadruples for pairs on the same side. [Ear diagonal proof](EarDiagonal.lean)
-
 The integer audit enumerates every unordered hexagon pair sharing a pentagon in each 33-point control. A convex heptagon contributes exactly 21 such pairs, one for each choice of two omitted vertices.
 
 | Configuration | No successful erasure | One successful erasure | Five successful erasures |
@@ -34,7 +32,15 @@ The integer audit enumerates every unordered hexagon pair sharing a pentagon in 
 | One-point replacement | 366,207 | 309,966 | 3,780 |
 | Four-extender alternative | 133,852 | 171,957 | 2,100 |
 
-None of these configurations has an unmarked pentagon that both prescribed outer corners extend separately. Thus the registered deletion and angular hypotheses can hold even when these two families of pentagons are disjoint. [Integer overlap audit](check_repair_intersections.py)
+## A Pentagon Has at Most Two Hull Extenders
+
+In a heptagon-free set in general position with a nontriangular hull, fix a convex pentagon $P$. **At most two ambient hull vertices outside $P$ can individually extend it to a convex hexagon. If there are two, they are adjacent on the ambient hull.** More generally, this holds for any nonempty old polygon $P$ when the set avoids a convex polygon of size $|P|+2$. [Hull-extension bound](HullIncidence.lean) · [Supporting triangles](HullSupportCap.lean)
+
+To see what forces the bound, take two nonadjacent hull vertices $a,c$ that individually extend $P$. The chord $ac$ has ambient points on both sides. If $P$ straddles the chord, $P$ itself extends by both vertices. If $P$ lies on one side, delete an old vertex nearest the line $ac$. The remaining vertices are convex with $a,c$, and adding **any** ambient point across the line restores the lost vertex count. When $|P|\ge3$ and the full union fails, the nearest vertex is unique. The resulting polygon contains $a,c$ and keeps all but at most one vertex of $P$. [Chord theorem](HullExtensions.lean) · [Nearest-vertex proof](OneSideRepair.lean) · [Across-edge proof](AcrossEdge.lean)
+
+For the prescribed consecutive corners $a,b,c$ in the registered 33-point case, $b$ and the required outside witness lie on opposite sides of $ac$. A single pentagon extended separately by $a$ and $c$ therefore yields a heptagon through both. The unique-heptagon control satisfies the registered hypotheses and has **no such pentagon**, even allowing $b$ in it. Lean proves this obstruction as well. [Outer-corner theorem](HullExtensions.lean) · [Disjoint marked families](HullIncidence.lean)
+
+The exact integer audit examines all hull vertices. The one-point replacement control has 24 pentagon and nonadjacent hull-vertex pair choices. In 15 the whole seven-point union works. In nine the nearest-vertex repair is necessary, and every available vertex across the chord works. In the unique-heptagon control, deleting any of the seven vertices of that heptagon gives 32 points avoiding a heptagon. Each of the seven resulting configurations has exactly **16,008 pentagons** extended by two hull vertices. This attains the bound at the conjectured avoiding size. Two smaller drawings in the audit isolate the cases where the seventh vertex must be the middle corner and where it must be the outside witness. [Exact integer audit](check_repair_intersections.py) · [Coordinates](controls.json)
 
 ## Where The Hull Corners Can Fail
 
@@ -48,7 +54,7 @@ One 33-point integer example satisfies all the nontriangular hypotheses and has 
 
 The first example has no nonconvex four-clique. In the third, that condition supplies a heptagon despite every repair graph having clique number at most six. The first two use the public 64-point binomial configuration recorded by **animeinc** in desk note 931163. A separate dynamic program verifies that 32 is the maximum heptagon-free subset size in that 64-point configuration. [Public coordinate source](https://lefttosolve.com/api/desk/board?problem=Erdos107.erdos_107&since=931162) · [Exact controls](controls.json) · [Integer audit](check_controls.py)
 
-The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The supporting-edge and degree bounds constrain a putative counterexample. Their verification on the three drawings is finite evidence.
+The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The unique-heptagon control shows that a proof restricted to heptagons through the marked corners misses a genuine case. A remaining possibility is to combine repairs at different pentagons to force a heptagon among unmarked points.
 
 ## Reproduce
 

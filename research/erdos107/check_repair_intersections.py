@@ -31,6 +31,52 @@ def ear_examples():
               list(labels(predicted)))
 
 
+def hull_incidence(points, family, active):
+    """Test every shared pentagon at every pair of ambient hull vertices."""
+    indices = tuple(labels(active))
+    hull_edges = set()
+    heights = {}
+    left_sides = {}
+    for i, j in combinations(indices, 2):
+        row = [determinant(points[i], points[j], x) for x in points]
+        left = subset_mask(k for k in indices if row[k] > 0)
+        if not left or left == active ^ subset_mask((i, j)):
+            hull_edges.add((i, j))
+        heights[i, j] = row
+        left_sides[i, j] = left
+    boundary = sorted({i for pair in hull_edges for i in pair})
+    assert len(boundary) >= 4
+    counts = Counter()
+    for core in family:
+        if core.bit_count() != 5 or core & ~active:
+            continue
+        candidates = [v for v in boundary if not core & (1 << v) and core | (1 << v) in family]
+        counts['max_hull_extenders'] = max(len(candidates), counts['max_hull_extenders'])
+        for i, j in combinations(candidates, 2):
+            if (i, j) in hull_edges:
+                counts['adjacent_pairs'] += 1
+                continue
+            chord = subset_mask((i, j))
+            whole = core | chord
+            if whole in family:
+                counts['direct_chord_pairs'] += 1
+                continue
+            left = left_sides[i, j]
+            left_old = left & core
+            assert left_old in (0, core)
+            row = heights[i, j]
+            nearest = min(abs(row[v]) for v in labels(core))
+            roots = [v for v in labels(core) if abs(row[v]) == nearest]
+            assert len(roots) == 1
+            repaired = whole ^ (1 << roots[0])
+            assert repaired in family
+            across = (active ^ (left | chord)) if left_old else left
+            assert across and not across & core
+            assert all(repaired | (1 << w) in family for w in labels(across))
+            counts['repaired_chord_pairs'] += 1
+    return counts
+
+
 def audit(points, corners, expected):
     family = convex_subsets(points)
     n = len(points)
@@ -75,13 +121,25 @@ def audit(points, corners, expected):
     assert excess == 84 * len(seven)
     assert repair_edges == pair_counts[1]
 
-    a, b, c = corners
+    a, _, c = corners
     marked = subset_mask(corners)
     common = sum(1 for p in family if p.bit_count() == 5 and not p & marked
                  and p | (1 << a) in family and p | (1 << c) in family)
     assert all(not h & marked for h in seven)
     assert common == 0
-    return dict(pairs_by_successful_erasures={k: pair_counts[k] for k in (0, 1, 5)},
+    hull = hull_incidence(points, family, full)
+    deletions = []
+    if len(seven) == 1:
+        for v in labels(next(iter(seven))):
+            active = full ^ (1 << v)
+            assert active.bit_count() == 32 and all(h & ~active for h in seven)
+            surviving = hull_incidence(points, family, active)
+            assert not surviving['direct_chord_pairs'] and not surviving['repaired_chord_pairs']
+            assert surviving['max_hull_extenders'] == 2 and surviving['adjacent_pairs'] == 16_008
+            deletions.append(dict(removed=v, max_extenders=surviving['max_hull_extenders'],
+                                  two_extender_pentagons=surviving['adjacent_pairs']))
+    return dict(hull=dict(hull), unique_heptagon_deletions=deletions,
+                pairs_by_successful_erasures={k: pair_counts[k] for k in (0, 1, 5)},
                 unordered_overlap_excess=excess, verified_supporting_edges=repair_edges,
                 common_unmarked_pentagons=common)
 
