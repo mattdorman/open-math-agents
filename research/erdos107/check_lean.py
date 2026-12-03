@@ -36,8 +36,11 @@ MODULES = (
     'OppositeViews',
     'SixHexagons',
     'InteriorHeptagons',
+    'DifferentHiddenExample',
+    'RootedRepairClosure',
+    'RootedPacket',
 )
-AXIOM_REPORT = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]")
+AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
@@ -54,7 +57,7 @@ def check(arguments, directory, environment, source=None):
     if result.returncode or any(marker in output for marker in ('error:', 'warning:', 'sorryAx')):
         raise RuntimeError(output)
     declarations = dict(AXIOM_REPORT.findall(output))
-    if not declarations or any(set(names.split(', ')) - PERMITTED_AXIOMS
+    if not declarations or any(names and set(names.split(', ')) - PERMITTED_AXIOMS
                                for names in declarations.values()):
         raise RuntimeError('Unexpected axiom report\n' + output)
     return declarations

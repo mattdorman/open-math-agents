@@ -79,11 +79,25 @@ The seven 32-point deletions of the unique-heptagon control give zero conflictin
 
 For five common candidates, a related sufficient condition uses only pairs. If the candidates can be colored with two colors so that the line through each like-colored pair separates the observers and each unlike-colored pair leaves them on the same side, every candidate triple extends exactly one of the two cores. A two-point core and a four-point core then force a seven. [General theorem](OppositeViews.lean)
 
+## What the Marked Repairs Determine
+
+Fix a marked vertex $r$ and three other points. A convex six-point repair containing all four fixes the rooted quadruple as convex. A four-point core containing $r$ can give the opposite sign under heptagon avoidance: if the core takes each of the three pairs, a positive rooted test would extend it with all three. **The core may be different for every triple.** A group of seven is convex when each of its four-subsets has an even number of negative rooted triples. This follows from the five-point determinant product. [Rooted repair closure](RootedRepairClosure.lean)
+
+The finite traces start with marked convex hexagons and use parity and the three-pair implication under the hypothesis of no heptagon. They force a contradiction from 21 selected hexagons on 11 labels in the unique-heptagon drawing, 38 on 19 labels in the four-extender drawing, and 27 on 14 labels in the interior drawing. [Parity evidence](repair_parity_evidence.json) · [Replay](check_repair_parity.py)
+
+The one-point replacement drawing demonstrates the limit of those rules. A complete abstract assignment to its 40,920 quadruples satisfies all 23,800 marked-repair inputs and every five-point parity equation. Each of its 4,272,048 seven-subsets has a negative quadruple. An angular order rules out this behavior. For four points in increasing angular order at one supported vertex, the four rooted triple defects change value at most once. [Angular order theorem](RootedPacket.lean) · [Abstract countermodel replay](check_repair_parity.py)
+
+At source label 62, **67 marked hexagons and one angular order on 21 relevant labels** force at least one of six specified seven-subsets to be convex. The reduced Boolean proof has 417 input clauses and 163 deductions. The standard-library checker verifies each source hexagon, the angular comparisons, the derivation of every clause, and every deduction. In the published drawing the convex candidate has source labels $5,6,10,11,12,14,18$. [Certificate](replacement_packet_certificate.json) · [Independent verifier](check_rooted_repair.py)
+
+Two quartets with the same line parity may hide different members of the common triple while their eleven points avoid a heptagon. The integer example satisfies all six hexagon tests and excludes every one of its 330 seven-subsets. [Different hidden vertices](DifferentHiddenExample.lean)
+
 ## What Two Hexagons Can Force
 
 Keep one oriented edge $ac$ of two distinct convex hexagons. Order their other vertices by angle at $a$ and record which hexagon contains each vertex. Up to exchanging the two hexagons there are 160 possible words. Exactly **13** force a convex heptagon in their union. In twelve, two shared vertices occur at positions far enough apart in the two sequences to splice a five-vertex chain. In the thirteenth the two inner chains are $(u,x,p,y)$ and $(x,q,y,v)$ with $p$ before $q$ at $a$. At least one of $(u,x,p,y,v)$ and $(u,x,q,y,v)$ forms the required chain. Each of the other 147 words has an integer realization with no convex heptagon anywhere in the union. [Splice theorems](EdgeChainSplice.lean) · [Unordered-polygon adapter](EdgeRepairFamily.lean) · [Classification verifier](check_supported_hexagon_pairs.py) · [147 realizations](supported_hexagon_pairs.json)
 
 Three hexagons can force more than any of their pairs. If their inner vertices in order are $1234$, $1245$, and $1356$, then $12356$ makes a heptagon with the common edge. The turns $234$ and $245$ force the missing turn $235$. All three two-hexagon sublayouts have counterexamples in the same catalog. [Three-repair proof](ThreeEdgeRepairs.lean)
+
+In the four-extender control there are 2,704 pairs of marked repairs on a common oriented boundary edge whose union covers an actual heptagon through that edge. Together they cover all 100. Their 33 distinct pairs of angular-order words each have a rational realization avoiding a heptagon everywhere in the union. The additional ambient geometry matters even when the two repairs cover the desired points. [Two-order audit and counterexamples](check_paired_repairs.py)
 
 ## Where The Hull Corners Can Fail
 
@@ -115,6 +129,9 @@ python3 "$research_dir/check_repair_intersections.py"
 python3 "$research_dir/check_nested_edge.py" --direct --deletions --all-hexagons
 python3 "$research_dir/check_supported_hexagon_pairs.py"
 python3 "$research_dir/check_six_hexagons.py" --deletions
+python3 "$research_dir/check_paired_repairs.py" --classify --layouts
+python3 "$research_dir/check_repair_parity.py"
+python3 "$research_dir/check_rooted_repair.py"
 ```
 
 The first command compiles into a temporary directory and audits the declarations again after a fresh import. The finite audits use Python’s standard library and exact integer arithmetic.
