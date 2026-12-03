@@ -1,0 +1,19 @@
+{
+  "source": "FriedlandSeventyPlateau.lean",
+  "sha256": "83c5a2e0efbf7e36c6aae40fdbf03b2e448efc4fafb56d34ddba74462bb6325c",
+  "bytes": 3488,
+  "exit": 0,
+  "workers": 1,
+  "warningAsErrors": true,
+  "lean": "4.33.1",
+  "frozenBaseSource": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+  "frozenBaseOlean": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+  "seconds": 5.46,
+  "peakMiB": 5928,
+  "utc": "2026-12-03T00:54:45.170688+00:00",
+  "axioms": [
+    "'FriedlandSeventyMixed.plateau_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventyMixed.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "d88c616048cd75adeda8ef9c35569f5a4826a5098119d014690f8c51f64be702"
+}

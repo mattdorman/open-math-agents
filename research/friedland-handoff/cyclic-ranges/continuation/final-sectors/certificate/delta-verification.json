@@ -1,0 +1,26 @@
+{
+  "promotedRawOrdinary": 1,
+  "oldGroupRank": 246,
+  "newGroupRank": 248,
+  "dualWords": [
+    "0x450e7bba88f8a50d82acf4b36110f340ffa1c83c03697078586b963fc33100",
+    "0x71bd351ab1899d3bc56fc172d50e646f83b2cfcbc2834b16cc23524ad775e2"
+  ],
+  "newNormalWords": [
+    "0x1e88f1c6019e3180570705d6155cf04c22f09d011d0dea407b3ffe8725c5d49",
+    "0x273be9cf577714ec1c3f83776ef1da7897d210a07c70ffdea0c8e746b9bc241"
+  ],
+  "pairedReadout": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "annihilatedPriorColumns": 246,
+  "optionalSecondPromotion": 14,
+  "saturatedGroupRank": 250
+}

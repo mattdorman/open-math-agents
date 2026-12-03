@@ -1,0 +1,108 @@
+{
+  "pinnedProject": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "claim": "The shared class-71 cap proves every b = 95 mod 120 in the critical range and the full exact count plateau.",
+  "modules": {
+    "FriedlandTwoFifthsPropagation": {
+      "source": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "object": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca"
+    },
+    "FriedlandSeventyMixed": {
+      "source": "ace23848baa8cdfc5ecabefea4de42f1745fd9597dcb67a293d89ad658c29c3b",
+      "object": "83661127e98ff0369fe0c0bd29d3f2882569b019ff6c910b94c12531c8eb196b"
+    },
+    "FriedlandSeventyOneMixed": {
+      "source": "966d982cf9ec859d9d6719186852b65d631ec092fab891b8a720e5eefbe3d629",
+      "object": "bf46c37b5af3a2a193c1ea4ec8102e6b0856e1d23cdbe85189922ce9d12f1558"
+    },
+    "FriedlandNinetyFiveMixed": {
+      "source": "b2d22e5a51c684dfa0341bc9141a1baf171d2289e5432bdae05d2a1deb4c222d",
+      "object": "33b4a879d1a876ed809293df7ac4c83a5023fa40e7fb023b1b60ece218ecee6b"
+    },
+    "FriedlandNinetyFivePlateau": {
+      "source": "9dd70cefb0385582e3d9ca30537be67d1906232ca51f900f726a208f3b8deb7a",
+      "object": "101cc212dc106815906d21592b7e2ab97c0a64c92aabfe8091bcd07f50e988c2"
+    }
+  },
+  "localRuns": {
+    "FriedlandNinetyFiveMixed": {
+      "source": "FriedlandNinetyFiveMixed.lean",
+      "sha256": "b2d22e5a51c684dfa0341bc9141a1baf171d2289e5432bdae05d2a1deb4c222d",
+      "bytes": 5059,
+      "exit": 0,
+      "workers": 1,
+      "warningAsErrors": true,
+      "lean": "4.33.1",
+      "frozenBaseSource": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "frozenBaseOlean": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+      "seconds": 5.86,
+      "peakMiB": 5931,
+      "utc": "2026-12-03T03:06:29.856964+00:00",
+      "axioms": [
+        "'FriedlandNinetyFiveMixed.extended_right' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNinetyFiveMixed.step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNinetyFiveMixed.top_room' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNinetyFiveMixed.all_class95' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "oleanSHA256": "33b4a879d1a876ed809293df7ac4c83a5023fa40e7fb023b1b60ece218ecee6b"
+    },
+    "FriedlandNinetyFivePlateau": {
+      "source": "FriedlandNinetyFivePlateau.lean",
+      "sha256": "9dd70cefb0385582e3d9ca30537be67d1906232ca51f900f726a208f3b8deb7a",
+      "bytes": 4163,
+      "exit": 0,
+      "workers": 1,
+      "warningAsErrors": true,
+      "lean": "4.33.1",
+      "frozenBaseSource": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "frozenBaseOlean": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+      "seconds": 6.06,
+      "peakMiB": 5939,
+      "utc": "2026-12-03T03:09:17.525525+00:00",
+      "axioms": [
+        "'FriedlandNinetyFiveMixed.plateau_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNinetyFiveMixed.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNinetyFiveMixed.all_class95_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "oleanSHA256": "101cc212dc106815906d21592b7e2ab97c0a64c92aabfe8091bcd07f50e988c2"
+    }
+  },
+  "examples": [
+    {
+      "n": 0,
+      "middle": 215,
+      "thirdFrom": 1908,
+      "thirdThrough": 1917,
+      "rank": 1926
+    },
+    {
+      "n": 1,
+      "middle": 335,
+      "thirdFrom": 2941,
+      "thirdThrough": 2949,
+      "rank": 3001
+    },
+    {
+      "n": 2,
+      "middle": 455,
+      "thirdFrom": 3973,
+      "thirdThrough": 3981,
+      "rank": 4076
+    },
+    {
+      "n": 10,
+      "middle": 1415,
+      "thirdFrom": 12229,
+      "thirdThrough": 12237,
+      "rank": 12676
+    },
+    {
+      "n": 1000,
+      "middle": 120215,
+      "thirdFrom": 1033909,
+      "thirdThrough": 1033917,
+      "rank": 1076926
+    }
+  ],
+  "noteSHA256": "813a5f671d49b294e44d5e840e0e1643baecd63698a6ae638f8972e7522f5ebc"
+}

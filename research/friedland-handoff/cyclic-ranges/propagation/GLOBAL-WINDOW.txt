@@ -1,0 +1,9 @@
+A global one-point rank window on the two-fifths line
+
+For every integer b≥193 let c=floor(43(b+8)/5) and r=ceil(10bc/(b+c+8)). A dense open subset of the complex 10×b×c tensors has CP rank in {r,r+1}. This covers every ordered critical width on the physical line. The 66 exact infinite residue classes and the earlier exact finite ranges retain their stronger conclusions.
+
+The new step is on the 50 residues where the original neutral tile reaches c−1 at charge r. One additional point is reserved once in the residual block. It gives the opposite interaction enough capacity for the full third coordinate because 25 ceil(43s/5) ≤ 24(ceil(215s/24)+1). A zero-width summand adds the needed transverse fibre to the other interaction. At the two initial scales every case is certified by the ordinary-group construction or the one-normal volume bound. Every later period uses the original neutral core charge. The four lower-charge residues were already within one, and the earlier finite theorem supplies widths 193 through 239.
+
+FriedlandTwoFifthsWindow.all_critical_widths is at line 119 of FriedlandTwoFifthsGlobalWindow.lean. The released addendum imports the frozen FriedlandTwoFifthsPropagation.lean with its original filename and pinned Batteries.Tactic.OpenPrivate. The frozen file SHA-256 is 43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63. The addendum SHA-256 is ebac4896956c36cedac58c181963cc1e9c15f6f34cc7723395a6cea03b92733b.
+
+Place the two Lean files alongside global_replay.py. Run python3 -B global_replay.py --project /path/to/formal-conjectures --lean /path/to/lean. It uses one worker and rejects warnings, with formal-conjectures at 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and Lean 4.33.1. The receipt is global-window-verification.json.

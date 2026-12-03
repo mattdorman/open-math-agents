@@ -1,0 +1,2 @@
+
+#print axioms Friedland430.rank

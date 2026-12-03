@@ -1,0 +1,16 @@
+{
+  "source": "FriedlandFinalPlateaus.lean",
+  "sha256": "59515265baa52b93453fd311ed43572121d9f1d19ac2ee533644f9e6640953a4",
+  "exit": 0,
+  "lean": "4.33.1",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 7.78,
+  "verifiedUTC": "2026-12-03T03:16:28.864225+00:00",
+  "axioms": [
+    "'FriedlandCompleteLine.plateau23' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCompleteLine.plateau71' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCompleteLine.plateau95' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "34e28f0f87aaefa59d3977d9ab3af52a5fe656fddf0ead9add52b1de3784b8e6"
+}

@@ -1,0 +1,19 @@
+{
+  "source": "FriedlandCapObstruction.lean",
+  "sha256": "3a4cd9059fc539e1a8adbf756b80812c9c464ddcf0f6fc99f9ce6d6a271bb23b",
+  "earlierSourceSHA256": "822fe5a86879f2f7ef919252ccff43894b116f83065d4cad6de5f4230ce0879b",
+  "sourceBase": "FriedlandTwoFifthsPropagation",
+  "foundationSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+  "foundationObjectSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "exit": 0,
+  "seconds": 6.2,
+  "objectSHA256": "7a57fde92d0df14330fc6d60a70878844edcb37f1380755d7a2dda5c515df947",
+  "axiomReadback": [
+    "'FriedlandCapObstruction.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCapObstruction.no_mixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

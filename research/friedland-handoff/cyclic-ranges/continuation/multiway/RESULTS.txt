@@ -1,0 +1,15 @@
+Multiway gluing on the two-fifths tensor-rank line
+
+Let c(b)=floor(43(b+8)/5), r(b)=ceil(10bc(b)/(b+c(b)+8)), and v(b)=9b−floor(b/24). For every b≥1200 outside b mod 120 in {23,70,71,95}, complex tensors of format 10×b×c(b) have generic CP rank exactly r(b)=v(b). In particular, all 50 residues previously reached one third coordinate below the line are solved on the physical line for b≥1200. The other four have r(b)=v(b)−1 and retain the earlier open-dense window from r(b) to r(b)+1. The separate finite proofs at individual widths still apply. For example, 10×1201×10397 has generic rank 10759, and 10×1272×11008 has rank 11395.
+
+A middle block of width 24d uses 215d points. The new construction lifts every block to the final third dimension before splitting the middle axis. Its interaction inequality with the residual width b is
+
+  25 c(b) − 24 v(b) ≤ 25 c(24d) − 24·215d.
+
+The left side is always at most 1720. Three specific blocks attain equality on the right: d=8, 13 and 18, with middle widths 192, 312 and 432. These three witnesses are a height-zero seed and two ordinary-group seeds. Lean checks their defining inequalities directly. With any five of these blocks the donor indices sum to a multiple of five, so the total increment lies exactly on the required ray. By varying the five choices one obtains all increments 120k for 8≤k≤15. Induction then gives every k≥8. A finite kernel computation supplies an initial tangent at b=240+s for every 0≤s<120. The combined tangent has charge v(b) and the earlier ceiling formula determines precisely when this is sharp.
+
+The reusable transfer also accepts any list of certified donors whose indices sum to 5k and satisfy the interaction inequality, including heterogeneous phases where the inequality allows them.
+
+In the release directory, FriedlandMultiway.lean line 73 proves the general transfer. FriedlandMultiwayCofinite.lean line 84 propagates a seed through every displacement of at least eight periods, line 121 addresses all fifty former gaps, and line 128 states the result at arbitrary b≥1200.
+
+The release files import the previously published FriedlandTwoFifthsPropagation.lean as their mathematical base. Its exact SHA-256 is 43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63. To replay them, put the two addenda in release/ next to replay.py and supply --base /path/to/FriedlandTwoFifthsPropagation.lean, --project /path/to/formal-conjectures, and --lean /path/to/lean. The script uses one thread, Lean 4.33.1, and formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53. multiway-verification.json records source and object digests and axiom reports.

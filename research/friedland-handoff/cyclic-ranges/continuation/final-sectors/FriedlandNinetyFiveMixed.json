@@ -1,0 +1,21 @@
+{
+  "source": "FriedlandNinetyFiveMixed.lean",
+  "sha256": "b2d22e5a51c684dfa0341bc9141a1baf171d2289e5432bdae05d2a1deb4c222d",
+  "bytes": 5059,
+  "exit": 0,
+  "workers": 1,
+  "warningAsErrors": true,
+  "lean": "4.33.1",
+  "frozenBaseSource": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+  "frozenBaseOlean": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+  "seconds": 5.86,
+  "peakMiB": 5931,
+  "utc": "2026-12-03T03:06:29.856964+00:00",
+  "axioms": [
+    "'FriedlandNinetyFiveMixed.extended_right' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandNinetyFiveMixed.step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandNinetyFiveMixed.top_room' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandNinetyFiveMixed.all_class95' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "33b4a879d1a876ed809293df7ac4c83a5023fa40e7fb023b1b60ece218ecee6b"
+}

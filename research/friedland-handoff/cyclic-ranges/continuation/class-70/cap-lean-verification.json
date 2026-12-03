@@ -1,0 +1,85 @@
+{
+  "dateUTC": "2026-12-03T01:12:01.933166+00:00",
+  "theorem": "FriedlandCapTwo.verified",
+  "format": [
+    10,
+    240,
+    190
+  ],
+  "ordinary": 148,
+  "extraFirst": 0,
+  "extraMiddle": 45,
+  "extraThird": 2002,
+  "sourceLocation": "Original checked Friedland worktree; public snapshot has independent receipts.",
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "warningsAsErrors": true,
+  "singleThread": true,
+  "records": [
+    {
+      "source": "FriedlandCapTwo.lean",
+      "sha256": "6f23932e6abd819b33bb147ee8b618381bbcc1450f11f69926408ceeaa3bd4d6",
+      "oleanSHA": "7d34937b1f92af9cfe56107ec8181ac7891b0ad5c838d4e0ee68ee37264bedd5",
+      "seconds": 4.24,
+      "axiomReadbacks": [
+        "'FriedlandCapTwo.verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "MixedCapLogic.lean",
+      "sha256": "ec07e93ee3122127b3ee2457188227cb219c45038259c4842e6364811c51ddaf",
+      "oleanSHA": "48379085a52140ef502b693ba0d6f1984bc05a77c03d3e544ab7790502b4ce49",
+      "seconds": 4.64,
+      "axiomReadbacks": [
+        "'FriedlandMixedLogic.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "MixedCapReadbacks.lean",
+      "sha256": "58eb46ef921bc7395206af97998f4607c439d4e95032b1a1c82f62af7115aced",
+      "oleanSHA": "71b02f856269a0877de4fe0a1df87d90cc237872d4e62b4643914d0cbab5df32",
+      "seconds": 4.27,
+      "axiomReadbacks": [
+        "'FriedlandMixedReadbacks.basisKills' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "FriedlandMixedRanks.lean",
+      "sha256": "cdac709e18ac5c56deb8c74205601b548da7830705016420fcecc75a9231b987",
+      "oleanSHA": "541e63ea244c49473e669dd581330c96ce870b657bbfc6f57965029dc69e14f6",
+      "seconds": 4.45,
+      "axiomReadbacks": [
+        "'FriedlandMixedRanks.localKernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandMixedRanks.globalKernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "MixedStarCap.lean",
+      "sha256": "68bb45f523b9020fa1c485bd7aa6129f9f2ee768c4f7b43055d9c07585f36c17",
+      "oleanSHA": "e6108261c55a76977662b9ce290241c095b209e2cba301ef925bfbca7e98d809",
+      "seconds": 4.96,
+      "axiomReadbacks": [
+        "'FriedlandMixedStar.cap_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "MixedCapData.lean",
+      "sha256": "bf104912554949d5f1433f3c93ca85a87ac525592df4976876a05b327e61b7e5",
+      "oleanSHA": "cc3922959a11fc771fd39202ca9260486e112a6b244010459eb082eefba5a6f6",
+      "seconds": 5.2,
+      "axiomReadbacks": []
+    },
+    {
+      "source": "FriedlandCapObstruction.lean",
+      "sha256": "822fe5a86879f2f7ef919252ccff43894b116f83065d4cad6de5f4230ce0879b",
+      "oleanSHA": "583a11d565f8fbcb88dca0072b9e51874cb5223eaeb5c50ec6ab422392d0451d",
+      "seconds": 6.11,
+      "axiomReadbacks": [
+        "'FriedlandCapObstruction.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandCapObstruction.no_mixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "numericReadbackSHA256": "0709493bc043d03e711351748311d3e41abd530008414b6694e3a10f2f48a76e",
+  "field": 2
+}

@@ -1,0 +1,187 @@
+{
+  "pinned": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "prerequisites": {
+    "FriedlandTwoFifthsPropagation": {
+      "sourceSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "objectSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca"
+    },
+    "FriedlandFinalArithmetic": {
+      "sourceSHA256": "b95e1cc91242ad5790a76d67228fb983205a7a7b8e24e546c11228e6277c2708",
+      "objectSHA256": "4f4f3830daedd6ff3612eb1b6b6e78c0da572af08cf26c41dab6e3cc26bf3bf7"
+    },
+    "FriedlandKnownUnbalanced": {
+      "sourceSHA256": "4ef438f2447edd612d8bd1bf0d78dfa616c72088e84f05a50eee6debcac62ca8",
+      "objectSHA256": "be43016595c762e1228be00cc73a9c2e3a413c4fc3ded4617c01c168443f17f6"
+    }
+  },
+  "modules": {
+    "RaisedRayArithmetic": {
+      "source": "RaisedRayArithmetic.lean",
+      "sourceSHA256": "9f2b826b541aa779b2d83acb727d5b4158a19aaa249f2b2edad9f1544bafd54f",
+      "objectSHA256": "cdc72a56194ae3cf8f227c38ffd656c5dbdddf2f8ce99d59463a9c0eab9a9328",
+      "seconds": 6.4,
+      "peakMiB": 5999,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaised.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.all_counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.all_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "verifiedUTC": "2026-12-03T04:15:20.608932+00:00"
+    },
+    "RaisedBandArithmetic": {
+      "source": "RaisedBandArithmetic.lean",
+      "sourceSHA256": "94e793323d88cc849b99adec3da4b7dd25966c63ad5152a658252b3498ad9761",
+      "objectSHA256": "b82156e29cb30cf58e18b3a35cdce102d5b2efe937e732a07d9c5c45a0dbb390",
+      "seconds": 5.78,
+      "peakMiB": 5944,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaised.extra_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.same_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.linear_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "verifiedUTC": "2026-12-03T04:16:23.047782+00:00"
+    },
+    "RaisedSeedCoordinates": {
+      "source": "RaisedSeedCoordinates.lean",
+      "sourceSHA256": "e9893decf454c65aafd9addbfab95f3b9f1d0df5a03f632c6adf892fa13b1c15",
+      "objectSHA256": "3379c878ccac881841df4c12c048360875aa80e9fa753a4785f8b8d6f9f1982a",
+      "seconds": 6.92,
+      "peakMiB": 6052,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaised.seed_data' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.from_seed' depends on axioms: [propext, Quot.sound]",
+        "'FriedlandRaised.partial_data' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.partial_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.last_bad_group_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "verifiedUTC": "2026-12-03T04:21:46.771456+00:00"
+    },
+    "RaisedBandProfile": {
+      "source": "RaisedBandProfile.lean",
+      "sourceSHA256": "5d8a0554556369af80cb668004eedd8b9df42b36bc310f36c04e145d13ae4b9b",
+      "objectSHA256": "8484c759d7d790aa989b94935c71ebda6a3be044444a1f7f808977d1055a78ba",
+      "seconds": 4.62,
+      "peakMiB": 5949,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaised.full_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.band_size' depends on axioms: [propext, Quot.sound]",
+        "'FriedlandRaised.stable_from' depends on axioms: [propext, Quot.sound]",
+        "'FriedlandRaised.last_band_anomaly' does not depend on any axioms"
+      ],
+      "verifiedUTC": "2026-12-03T04:28:41.584576+00:00"
+    },
+    "RaisedBandTally": {
+      "source": "RaisedBandTally.lean",
+      "sourceSHA256": "268f3d738d3d5eeaba972527e7702c1a0d9f257b1e2d02b442d93437f503a8bb",
+      "objectSHA256": "3479f041ff80db8b3bd232228c96d8f5e61f134db768a5c3df0083cd16625343",
+      "seconds": 5.03,
+      "peakMiB": 5946,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaised.initial_band_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.tally' depends on axioms: [propext]",
+        "'FriedlandRaised.largest_stable_band' does not depend on any axioms"
+      ],
+      "verifiedUTC": "2026-12-03T04:30:45.109803+00:00"
+    },
+    "RaisedUnbalanced": {
+      "source": "RaisedUnbalanced.lean",
+      "sourceSHA256": "b40ee2d496e8e7ca889986ac88cca2370bc63c38460a2d402e2bb61a77e29442",
+      "objectSHA256": "54a39fd5c059b40c42c5081fd19474fcc0d066b61329ea6fa595718e42641c34",
+      "seconds": 4.27,
+      "peakMiB": 5906,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaised.small_widths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaised.unbalanced_widths' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "verifiedUTC": "2026-12-03T04:19:34.415055+00:00"
+    }
+  },
+  "auxiliaryFiles": {
+    "README.md": "a33d2eacc58843c1cdebf66c9e7d9ee96dec7c45afed20c68457f81ab3946d23",
+    "residue-formulas.tsv": "97709c8578cf6aae2c423e2c4c8c66232b0634b5f4b9d8e7ce534aba75214005",
+    "tables.py": "96f758920f42b948070ba5277426051e87f26139d7e105987a35ad2b4fde5364",
+    "check.py": "147e16e496df2eee042ee9cf93138bdc65d54ad540f0d0760ccfe9aee3968afb"
+  },
+  "independentSweepThrough": 120119,
+  "criticalAt": 195,
+  "aboveBaselineResidues": [
+    0,
+    1,
+    2,
+    24,
+    48,
+    49,
+    72,
+    73,
+    74,
+    96,
+    97
+  ],
+  "jumpFromOldResidues": [
+    0,
+    1,
+    2,
+    23,
+    24,
+    48,
+    49,
+    70,
+    71,
+    72,
+    73,
+    74,
+    95,
+    96,
+    97
+  ],
+  "affineExceptions": [
+    0,
+    1,
+    2,
+    73,
+    74,
+    193,
+    194
+  ],
+  "oldJumpExceptions": [
+    0,
+    1,
+    2,
+    70,
+    71,
+    73,
+    74,
+    193,
+    194
+  ],
+  "maximalBandTransientCount": 114,
+  "lastPlateauAnomaly": 5317
+}

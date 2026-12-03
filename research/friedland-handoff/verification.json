@@ -1,0 +1,129 @@
+{
+  "lean": "4.33.1",
+  "originalCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "soleImport": "FormalConjectures.Arxiv.\u00ab0805.3777\u00bb.TensorRank",
+  "warningsAsErrors": true,
+  "runs": [
+    {
+      "source": "FriedlandFullIntegerCritical.lean",
+      "sourceSHA256": "8f5e5bc5b6859e34dbaf75623c8f2c5a2ebdefef53a9b15f3d1b67cd3e815be0",
+      "appendForExactAudit": "IntegerCritical.audit-tail.txt",
+      "kernel": {
+        "source": "FriedlandFullIntegerCriticalAudit.lean",
+        "sha256": "9593caaff269bb2c8a5ca90bf8273af7c050c5cf948e53fa6b55768579e983e3",
+        "bytes": 1152892,
+        "exit": 0,
+        "seconds": 211.83,
+        "peakMiB": 10427,
+        "oleanSHA256": "0eef74cc7df3c2a34765852a967fd7a194be25570b6576b6cd74707729eecfce"
+      },
+      "readbacks": [
+        "'FriedlandFullRelation.packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandStrideRescue.packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.normal_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.five_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.from_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandCyclicSquare.pure_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.every_funded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandIntegerWidths.every_critical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "UnrestrictedPureRectangleAudit.lean",
+      "sourceSHA256": "cf5b17def5e4ec804fb79e8858e4ff8e6f155d7a04107d08e9bdbcde6ca57a88",
+      "appendForExactAudit": null,
+      "kernel": {
+        "source": "UnrestrictedPureRectangleAudit.lean",
+        "sha256": "cf5b17def5e4ec804fb79e8858e4ff8e6f155d7a04107d08e9bdbcde6ca57a88",
+        "bytes": 167701,
+        "exit": 0,
+        "seconds": 30.95,
+        "peakMiB": 6258,
+        "oleanSHA256": "5db6877c1eafeadb001cd67c51f20806cda6c647ad9ac3486efed3aa042a1cdc"
+      },
+      "readbacks": [
+        "'FriedlandCyclicRectangle.all_savings' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandCyclicRectangle.unrestricted_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "FriedlandNeighborWidths.lean",
+      "sourceSHA256": "08a96f1b87f21ef6bc43f5e67cc8b3294b93cb55fc5de04846c2580877f85fbf",
+      "appendForExactAudit": null,
+      "leanMemoryMiB": 14500,
+      "kernel": {
+        "source": "FriedlandNeighborWidths.lean",
+        "sha256": "08a96f1b87f21ef6bc43f5e67cc8b3294b93cb55fc5de04846c2580877f85fbf",
+        "bytes": 1294349,
+        "exit": 0,
+        "seconds": 251.82,
+        "peakMiB": 13740,
+        "oleanSHA256": "94e3f0386e22ad94b96e2c13749675b713ffcc57e4c4a4a20155b4bf23329534"
+      },
+      "readbacks": [
+        "'FriedlandNeighborSlope.counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWidths.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWidths.count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWidths.interval_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborPackets.packet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborPackets.rank_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborRight.right_ray' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborRight.right_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborRight.right_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.forced_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.fit_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.rational_left_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborLeft.projected_left_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborEndpoints.top_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborEndpoints.left_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.critical_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.plateaus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.first_packet_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.one_slice_before_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.periodic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.first_gap_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandTwoFifths.periodic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWindow.left_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborWindow.ten_by_430' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandNeighborEndpoints.right_top' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "Friedland430.lean",
+      "sourceSHA256": "b933e2e9e9acd52ad7b26857efaa63abeff9a99a73fb67a2bf2250596a55c116",
+      "appendForExactAudit": "Rank430.audit-tail.txt",
+      "leanMemoryMiB": 14000,
+      "kernel": {
+        "source": "Friedland430CompactAudit.lean",
+        "sha256": "381997ed3f92de16f1766659fbefe621334552226f0fe9d407fccfadcdd7ae9d",
+        "bytes": 486050,
+        "exit": 0,
+        "seconds": 141.12,
+        "peakMiB": 6852,
+        "oleanSHA256": "27bd05519fd48be730d13e70aa19f00e94e5ed95c1d391e8a32f95e27a88ee17"
+      },
+      "readbacks": [
+        "'Friedland430.rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "Friedland431.lean",
+      "sourceSHA256": "4923998df1a414d450dfd200df14a90d0443e021f3d1a6803c327d8e1c334cdc",
+      "appendForExactAudit": "Rank431.audit-tail.txt",
+      "leanMemoryMiB": 14000,
+      "kernel": {
+        "source": "Friedland431CompactAudit.lean",
+        "sha256": "21eae0e31561c0490f7a2977d00d840d11c20456a3f1d42acb2c532fa8213e0c",
+        "bytes": 440795,
+        "exit": 0,
+        "seconds": 158.03,
+        "peakMiB": 6675,
+        "oleanSHA256": "56438e07df7004054cbe67ab3464b68ec7543c3d28c24d4851c3ddd4b617c360"
+      },
+      "readbacks": [
+        "'Friedland431.rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ]
+}

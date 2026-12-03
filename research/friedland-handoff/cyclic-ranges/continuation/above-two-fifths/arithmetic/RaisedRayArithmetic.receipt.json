@@ -1,0 +1,19 @@
+{
+  "source": "RaisedRayArithmetic.lean",
+  "sourceSHA256": "9f2b826b541aa779b2d83acb727d5b4158a19aaa249f2b2edad9f1544bafd54f",
+  "objectSHA256": "cdc72a56194ae3cf8f227c38ffd656c5dbdddf2f8ce99d59463a9c0eab9a9328",
+  "seconds": 6.4,
+  "peakMiB": 5999,
+  "exit": 0,
+  "lean": "4.33.1",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": [
+    "'FriedlandRaised.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.all_counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.all_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "verifiedUTC": "2026-12-03T04:15:20.608932+00:00"
+}
