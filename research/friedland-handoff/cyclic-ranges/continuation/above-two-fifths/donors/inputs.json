@@ -1,0 +1,102 @@
+{
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "previousPublicCommit": "38ae20081790ed269b8eb2b642b21db02c6eb686",
+  "basis": {
+    "FriedlandCompleteLine": {
+      "source": "a647dbee248ebbcb1602386c180980481afc7057815dbb8eeb2a5729a37ccdfd",
+      "object": "8dec3db1bcafdd09c6e5b9f0d739eedddb70f419b84d8416d58a2eb2561235ad"
+    },
+    "FriedlandMultiwayCofinite": {
+      "source": "6706b56da3707411512c573b01ae637ccd5822996ae91d876dc5a2a55ad698df",
+      "object": "f712c9f9b15a062f8a30639e7070409b45d37a46a873182b80eb19ed2166935e"
+    },
+    "OffRayGluing": {
+      "source": "06d1ce3027f54d54597b2fd510aac759be115219c25f9eddb98363ef37726ad5",
+      "object": "5e3d7c0c173e2ec519bea5f3464b043a3e99c497e0403a77961a30743334cf38"
+    }
+  },
+  "components": {
+    "RaisedRayArithmetic.lean": {
+      "sourceSHA256": "9f2b826b541aa779b2d83acb727d5b4158a19aaa249f2b2edad9f1544bafd54f",
+      "receiptSHA256": "01bac1a33f0d3fe2a4137a399420a0538da1f1a9103ad0fac26b315159dfb936"
+    },
+    "SeventyConverse.lean": {
+      "sourceSHA256": "eac3d29dc88927a5c46b248fb130f553cf87c546d88bd4060211fafc9c504647",
+      "receiptSHA256": "28e21733408e5403ea167df581bbc27880b3ba4ae5e6d4f99dce5246aa53cb81"
+    },
+    "RaisedDonorTypes.lean": {
+      "sourceSHA256": "2502650587a14888c731617b28fa385e4103765406b1e285a9f85f560220e634",
+      "receiptSHA256": "ad67caf36449a9ef0daa8839dbf8a589db27c31b67b469bb96a27eb576ae02f6"
+    },
+    "RaisedSwitchedIncidence.lean": {
+      "sourceSHA256": "b3c60f572b628297e82a5626cdaca509cff9c92c8c888f262c2ee5da7fa4ab7b",
+      "receiptSHA256": "1af89fecfc04ff030a8463f8930cf9b2e05eee51e109912edbe15cbf859068b2"
+    },
+    "RaisedPositiveSquare.lean": {
+      "sourceSHA256": "1c1f692ecdb7603a73f5c70eaaa6002ae1f9e731a3244d523c0ecc1fe594c51c",
+      "receiptSHA256": "1e9233d21cb696c2bce7cd986500ffe3fe67cde422d15eed9f1237c9ff53d3d4"
+    },
+    "RaisedPositiveCross.lean": {
+      "sourceSHA256": "0037a265eda6fefee3a0276e8908b6ca551a4528d48c55d4d3c8d34287fec158",
+      "receiptSHA256": "0b9a7e368dd70cec8607991bd3e58117febfad0ec1f4c85f04d03fdd2fe85874"
+    },
+    "RaisedPositiveDonors.lean": {
+      "sourceSHA256": "056f1a3c764d5baca2feb20aa54d7b44138c6d668c8beaf9b682571c29685793",
+      "receiptSHA256": "013bf5da74218e157b4c8d419c96615b2424082394935b019340edb3ff01d1af"
+    },
+    "RaisedDonorCone.lean": {
+      "sourceSHA256": "4a71a718a20bca2701bb834a27cedb49d9fd7927de498d6ae84c8d0242bc9442",
+      "receiptSHA256": "be4fd863a679cbebfc0e819341cf78b5ec841ab49a46d75de6f85b60d2cdb565"
+    },
+    "RaisedUnitObstruction.lean": {
+      "sourceSHA256": "f50ad47cf8301a7f6708aa771ab0d907a001798662cd28450be19beef93b29f8",
+      "receiptSHA256": "7d928c41161b89506044e3c83d1ece3431831b98827c1696cbcccbfb26c363b0"
+    },
+    "RaisedTransposeBarrier.lean": {
+      "sourceSHA256": "f889bf14a185d3e158b0e11484cb0a1c5e6c2482fd2f84c37af5d6a06a5de575",
+      "receiptSHA256": "ed8578132f66178dd2efb1bc7c46759f4ddbda0bdfc22991b4a6f5f882f5df2b"
+    },
+    "RaisedEveryOffset.lean": {
+      "sourceSHA256": "cc73f1e922c51028050a89346109937dedbd9c791bf99ca31537336fe7a90b0d",
+      "receiptSHA256": "864ddd80120cced88c4db3e78527ec480425dbff96333e2be7bc0474a5fe22a4"
+    },
+    "RaisedAnchorLift.lean": {
+      "sourceSHA256": "220258c1de4b18fd2da2f8cea634c977ea5285a7de154d84bdd1eb769b4c1976",
+      "receiptSHA256": "6b790c6460dca38227f5aaf06a8cab1014008648dceb1503595931738439db66"
+    },
+    "RaisedAnchorSelector.lean": {
+      "sourceSHA256": "3a20785d4fe3129c845038607007156d36e82d4206fd6b4b399c4df82d83cfff",
+      "receiptSHA256": "0319dc19c9dd9cae7c168090d33eb9310a8d75fb75be2dcd2d0dbd6598d8c863"
+    },
+    "RaisedAnchorPointwise.lean": {
+      "sourceSHA256": "a852959848777954e04fd0bcec13f845782b96f74fb0572427e9c7510b437899",
+      "receiptSHA256": "8d799f29b654e7323b51d1a9601036718471f73788f97c473cb95de5f868bf84"
+    },
+    "RaisedAnchorObstruction.lean": {
+      "sourceSHA256": "484f5a05de27b201a1bdce14d86b073ff60cbb2654e65d4766ef5df94982f69e",
+      "receiptSHA256": "f5be696d6a73e30b179b7c27c78a2b36406d5e83fd8fb6224be7b7efe66aaa0a"
+    },
+    "RaisedDonorCoverage.lean": {
+      "sourceSHA256": "5bcd85bc4ffbadce42e26c45a89b79c7d397bc4f5e353190738ec4ded64e1748",
+      "receiptSHA256": "d86b3d03a273c9197d82be4ac668758ddf27ae06b9b245a7331701c8871556d4"
+    }
+  },
+  "source": "FriedlandAboveDonors.lean",
+  "sha256": "96365d95dfe8fc4e0eb52d934827cf140b52fa764eee90f4688900ae88db4ef5",
+  "audited": [
+    "FriedlandRaisedDonors.switched_span",
+    "FriedlandRaisedDonors.positive_square",
+    "FriedlandRaisedDonors.positive_cross",
+    "FriedlandRaisedDonors.rank_from_list",
+    "FriedlandRaisedDonors.donor_cone",
+    "FriedlandRaisedDonors.favorable",
+    "FriedlandAnchorTable.cofinite",
+    "FriedlandAnchorTable.rank_of_ready",
+    "FriedlandRaisedDonors.cofinite_114",
+    "FriedlandRaisedDonors.below_114",
+    "FriedlandRaisedDonors.residue25_no_pure_split",
+    "FriedlandRaisedDonors.transposed_no_period",
+    "FriedlandRaisedDonors.arbitrary_raised_band",
+    "FriedlandAnchorTable.no_positive_split"
+  ]
+}

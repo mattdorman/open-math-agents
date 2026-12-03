@@ -67,6 +67,14 @@ minors are 3,383 and 1,740. An independent characteristic-two witness
 has projected packet ranks 9,875 and 9,050. The exact generic rank is
 7,077. [Width 790 mathematical argument](cyclic-ranges/continuation/certificates/width-790/PROOF.md) · [Binary certificate](cyclic-ranges/continuation/certificates/width-790/binary/README.md)
 
+## Above the Two-Fifths Line
+
+The next band has third dimension `floor(43(b+8)/5)+d`. For d=1, Lean
+proves the predicted critical rank from b=195 through 697, and for all
+b≥6,293 in 114 residue classes modulo 120. It also proves the rank on
+all eight lifts d=1 through 8 at every b≤582. A cyclic witness settles
+10 × 578 × 5,040 at rank 5,178. [Raised-line results](cyclic-ranges/continuation/above-two-fifths/README.md)
+
 ## Integer and Rational Offsets
 
 For every integer `k ≥ 1`, first side `a ≥ 3k+6` and middle side `b ≥ a`,

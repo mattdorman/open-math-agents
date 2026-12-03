@@ -1,0 +1,17 @@
+{
+  "source": "RaisedBandTally.lean",
+  "sourceSHA256": "268f3d738d3d5eeaba972527e7702c1a0d9f257b1e2d02b442d93437f503a8bb",
+  "objectSHA256": "3479f041ff80db8b3bd232228c96d8f5e61f134db768a5c3df0083cd16625343",
+  "seconds": 5.03,
+  "peakMiB": 5946,
+  "exit": 0,
+  "lean": "4.33.1",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": [
+    "'FriedlandRaised.initial_band_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.tally' depends on axioms: [propext]",
+    "'FriedlandRaised.largest_stable_band' does not depend on any axioms"
+  ],
+  "verifiedUTC": "2026-12-03T04:30:45.109803+00:00"
+}

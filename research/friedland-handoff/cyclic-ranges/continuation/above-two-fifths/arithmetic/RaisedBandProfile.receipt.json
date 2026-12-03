@@ -1,0 +1,18 @@
+{
+  "source": "RaisedBandProfile.lean",
+  "sourceSHA256": "5d8a0554556369af80cb668004eedd8b9df42b36bc310f36c04e145d13ae4b9b",
+  "objectSHA256": "8484c759d7d790aa989b94935c71ebda6a3be044444a1f7f808977d1055a78ba",
+  "seconds": 4.62,
+  "peakMiB": 5949,
+  "exit": 0,
+  "lean": "4.33.1",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": [
+    "'FriedlandRaised.full_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.band_size' depends on axioms: [propext, Quot.sound]",
+    "'FriedlandRaised.stable_from' depends on axioms: [propext, Quot.sound]",
+    "'FriedlandRaised.last_band_anomaly' does not depend on any axioms"
+  ],
+  "verifiedUTC": "2026-12-03T04:28:41.584576+00:00"
+}

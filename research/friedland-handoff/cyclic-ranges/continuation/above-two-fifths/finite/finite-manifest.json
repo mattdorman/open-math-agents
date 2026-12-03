@@ -1,0 +1,171 @@
+{
+  "lean": "4.33.1",
+  "pinned": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checkOrder": [
+    "FriedlandRaisedFiniteCore.lean",
+    "FriedlandRaisedFusion.lean",
+    "FriedlandRaisedOneFinite.lean",
+    "FriedlandRaisedBandTable.lean",
+    "FriedlandRaisedBands.lean"
+  ],
+  "files": [
+    {
+      "file": "FriedlandRaisedFiniteCore.lean",
+      "sha256": "58677257a91e959a8e6e75459070d0848ba6eb21b585237c957cc2857ab21dca",
+      "objectSHA256": "978d106f3e3f07150dfa4aa7e2e6a194df4508ce5a29d095ef830adbf2f06f20",
+      "sourceDependencies": {
+        "FriedlandTwoFifthsPropagation": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+        "FriedlandKnownUnbalanced": "be43016595c762e1228be00cc73a9c2e3a413c4fc3ded4617c01c168443f17f6"
+      },
+      "axioms": {
+        "FriedlandRaisedFinite.direct_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.small": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.heterogeneous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "FriedlandRaisedFusion.lean",
+      "sha256": "5e2f650893a864ad9d7fe33ed546a92f137646af12b4b517c0bee9b48e0a4888",
+      "objectSHA256": "b3efd79f620a9203c95aa351ceffd4981cd20dab2ae0782219b77b6d54ae6fd2",
+      "sourceDependencies": {
+        "FriedlandRaisedFiniteCore": "978d106f3e3f07150dfa4aa7e2e6a194df4508ce5a29d095ef830adbf2f06f20"
+      },
+      "axioms": {
+        "FriedlandRaisedFinite.fusion_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "FriedlandRaisedOneFinite.lean",
+      "sha256": "70f6c33eed8ce484cacdb00848435e75e3c7df6229b122d6c8b5c9c52a07d2b3",
+      "objectSHA256": "82a43bdbe3a230d814a62a0c455fbb06b73a7db777fb34d5340a6d0c239b5aae",
+      "sourceDependencies": {
+        "FriedlandRaisedFiniteCore": "978d106f3e3f07150dfa4aa7e2e6a194df4508ce5a29d095ef830adbf2f06f20",
+        "Friedland507": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382"
+      },
+      "axioms": {
+        "FriedlandRaisedFinite.one_critical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.one_all_to_577": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.first_new_price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "FriedlandRaisedBandTable.lean",
+      "sha256": "7aabfb34be2f9f79cd427ef62c21ab75e7cbe40219309350d3cf60b73ba5d35b",
+      "objectSHA256": "d3080be77e1bd5481ef80236595cd5f716abf5f547dd3174d333a1f804b1c176",
+      "sourceDependencies": {
+        "FriedlandRaisedFusion": "b3efd79f620a9203c95aa351ceffd4981cd20dab2ae0782219b77b6d54ae6fd2",
+        "Friedland464": "e60d7a5041bd069ce5eb58347a105e994a1165e51bdd616628aabe185c26ad7b",
+        "Friedland475": "b2f54f4af95da527fdf97ce53c08ae96b458d71b89e90fc0fce0c35267c4fdaa",
+        "Friedland507": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382",
+        "Friedland510": "838b6d34c7bd796a2ea81f087f528cb1ab7f5351d37562228431d30857bbcaee",
+        "Friedland511": "63b7df7ef8aeb227bb9f34bbb38e9134b949dd7d6e0aaf3fb0186155e681e08b",
+        "Friedland520": "3a3d71e4832016e9f3f805dec3e9482574da10e36e2bb6c3e998c1cf62a51b29",
+        "Friedland521": "0899cabedda472545c617e59b156f9bed9f454eff7d2989669e0eeec0a30a2b5",
+        "Friedland522": "e2169af0a42755ca9272818b891d62577dd17cc3a547306944183c3df23f1b41",
+        "Friedland523": "c4966c81ed1209580b81e4ea5112677ad28c89cc2d57a911dede06af66c6f82c",
+        "Friedland524": "afa48179b3949dbfccc13ddf264f4bfeb06ccc5fcbeb97d170b3baad551856a4"
+      },
+      "axioms": {
+        "FriedlandRaisedFinite.bands_of_first_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.first_lift_seed_table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "FriedlandRaisedBands.lean",
+      "sha256": "4476587d914af11ce5153d5c74458ec8f3137e6cbb6c63359ad1a3fa2fb58452",
+      "objectSHA256": "7be6a09a2a0fb4b15451fe7681b814d6c16d01ea069fdecdf5c43800f8a9fa27",
+      "sourceDependencies": {
+        "FriedlandRaisedBandTable": "d3080be77e1bd5481ef80236595cd5f716abf5f547dd3174d333a1f804b1c176",
+        "FriedlandRaisedOneFinite": "82a43bdbe3a230d814a62a0c455fbb06b73a7db777fb34d5340a6d0c239b5aae",
+        "Friedland578": "1fe21ed0825aec8e401eee5ee593230f4b3eca0aae0995a3e304206a82841312"
+      },
+      "axioms": {
+        "FriedlandRaisedFinite.band": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.first_lift_critical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.eight_lifts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRaisedFinite.selected_through_1199": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "firstLiftRemainingThrough1199": [
+    698,
+    745,
+    746,
+    747,
+    771,
+    819,
+    939,
+    1011,
+    1037,
+    1058,
+    1059,
+    1083,
+    1105,
+    1106,
+    1132,
+    1178,
+    1179
+  ],
+  "boundsByPositiveLift": [
+    697,
+    747,
+    582,
+    632,
+    634,
+    637,
+    759,
+    714
+  ]
+}

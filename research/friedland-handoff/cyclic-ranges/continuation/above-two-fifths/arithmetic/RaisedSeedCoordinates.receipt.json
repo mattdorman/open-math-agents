@@ -1,0 +1,19 @@
+{
+  "source": "RaisedSeedCoordinates.lean",
+  "sourceSHA256": "e9893decf454c65aafd9addbfab95f3b9f1d0df5a03f632c6adf892fa13b1c15",
+  "objectSHA256": "3379c878ccac881841df4c12c048360875aa80e9fa753a4785f8b8d6f9f1982a",
+  "seconds": 6.92,
+  "peakMiB": 6052,
+  "exit": 0,
+  "lean": "4.33.1",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": [
+    "'FriedlandRaised.seed_data' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.from_seed' depends on axioms: [propext, Quot.sound]",
+    "'FriedlandRaised.partial_data' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.partial_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaised.last_bad_group_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "verifiedUTC": "2026-12-03T04:21:46.771456+00:00"
+}
