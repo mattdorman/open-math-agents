@@ -1,0 +1,15 @@
+{
+  "source": "SeventyNecessary.lean",
+  "sourceSHA256": "bd3054bb041f819a7beb7198f83fc0d90f09ec916446fa3f8bacfb10fad254d9",
+  "objectSHA256": "31859edc7706b3d7b49660f5ea61e705ca552557ec9aa163760f36f4efc83bd2",
+  "exit": 0,
+  "seconds": 5.34,
+  "peakMiB": 5962,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": [
+    "'FriedlandSharpGluing.seventy_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSharpGluing.seventy_no_small_split' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "verifiedUTC": "2026-12-03T00:57:15.955847+00:00"
+}

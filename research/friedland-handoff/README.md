@@ -110,14 +110,16 @@ the generic rank is either the parameter count or one greater. This bound
 covers arbitrarily large widths in all 120 residues.
 [All-width theorem](cyclic-ranges/propagation/FriedlandTwoFifthsGlobalWindow.lean) · [Replay receipt](cyclic-ranges/propagation/global-window-verification.json)
 
-Multiway gluing and finite seeds give the exact generic rank for
-**116 of 120 residue classes at every critical width `b ≥ 193`**.
-The finite bridge uses the rank 9,245 endpoint at 10 × 1,032 × 8,944.
-The remaining conjecture on this line is equivalent to four explicit
-affine families. Further cyclic certificates settle the top ranks at
+Multiway gluing, finite seeds, and the two-period mixed construction give
+the exact generic rank for **117 of 120 residue classes at every critical
+width `b ≥ 193`**. The finite bridge uses the rank 9,245 endpoint at
+10 × 1,032 × 8,944. A binary tangent of rank 746 supplies the mixed cap
+that settles every critical width in residue 70. Exactness on this line
+is equivalent to the three affine families in residues **23, 71 and 95**.
+Further cyclic certificates settle the top ranks at
 widths 520–524, 670, 671, 695 and 743. At width 670 the generic rank of
 10 × 670 × 5,830 tensors is **6,002**.
-[All 116 sectors](cyclic-ranges/continuation/finite-seeds/FriedlandAllHighClasses.lean#L13) · [Four-family equivalence](cyclic-ranges/continuation/finite-seeds/FriedlandExactSectors.lean) · [Continuation proofs and replay](cyclic-ranges/continuation/OVERVIEW.md) · [Width 670 Lean theorem](cyclic-ranges/continuation/endpoints/Friedland670.lean#L4704)
+[All 117 sectors](cyclic-ranges/continuation/class-70/FriedlandSeventySolved.lean#L19) · [Three-family equivalence](cyclic-ranges/continuation/class-70/FriedlandSeventySolved.lean#L26) · [Class-70 construction and replay](cyclic-ranges/continuation/class-70/README.md) · [Width 670 Lean theorem](cyclic-ranges/continuation/endpoints/Friedland670.lean#L4704)
 
 Five independently kernel-checked endpoint proofs settle the top third
 sides at middle widths 464, 475, 507, 510 and 511. A compact C++17

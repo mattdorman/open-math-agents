@@ -1,0 +1,17 @@
+{
+  "source": "FriedlandSeventyFrontier.lean",
+  "sha256": "68bfb75cd7f4cf45574fbdfb3931db65ca06a3e3d09fabe314a34a378a1c3f88",
+  "bytes": 2426,
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 5.68,
+  "peakMiB": 5938,
+  "verifiedUTC": "2026-12-03T01:06:32.682990+00:00",
+  "oleanSHA256": "0144feb6e7348ec924aac22adc349957e592ea5212a1f20d18a386a38061d0e1",
+  "axioms": [
+    "'FriedlandSeventyFrontier.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventyFrontier.exact_elsewhere' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventyFrontier.through_790' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

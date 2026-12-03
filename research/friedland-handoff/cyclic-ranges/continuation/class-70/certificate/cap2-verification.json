@@ -1,0 +1,25 @@
+{
+  "format": [
+    10,
+    240,
+    190
+  ],
+  "ordinary": 148,
+  "alpha": 0,
+  "beta": 45,
+  "gamma": 2002,
+  "field": 2,
+  "coordinateSamples": 1920,
+  "additionalSamples": 230,
+  "commonNormalDimension": 250,
+  "ordinaryNormals": 148,
+  "ordinaryDimension": 2,
+  "betaNormals": 45,
+  "betaDimension": 10,
+  "weightedRows": 750,
+  "weightedColumns": 746,
+  "weightedRank": 746,
+  "independentSeconds": 0.593,
+  "inputSHA256": "37636d53672735606f0c60d04e1b39b6f0b265d1bc26051f87d8ec11ab2fcbd8",
+  "tableSHA256": "bf104912554949d5f1433f3c93ca85a87ac525592df4976876a05b327e61b7e5"
+}

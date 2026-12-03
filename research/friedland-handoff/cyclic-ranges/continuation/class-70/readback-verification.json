@@ -1,0 +1,117 @@
+{
+  "dataSHA256": "bf104912554949d5f1433f3c93ca85a87ac525592df4976876a05b327e61b7e5",
+  "binaryBitSourceSHA256": "68336e013647f28735edc031a48ff3ab84574bded374fd6afa530135808eb4af",
+  "field": "ZMod 2",
+  "localProducts": 174244,
+  "coordinatesPerProduct": 240,
+  "transposeEntries": 179040,
+  "foldLevels": 8,
+  "warningsAsErrors": true,
+  "workersPerReplay": 1,
+  "modules": {
+    "MixedCapParity": {
+      "source": "MixedCapParity.lean",
+      "sha256": "8f611b6f8b332148b9f24f2cd608a7b0b4d3fc9be71088714c4babace96a5fc3",
+      "exit": 0,
+      "seconds": 2.0,
+      "peakMiB": 2829,
+      "oleanSHA256": "c040e6d3a17c77642cfde0f2c0af0581b328f1d7f54076e26e0afc7d40150d85",
+      "readbacks": {
+        "dot_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MixedCapReadTools": {
+      "source": "MixedCapReadTools.lean",
+      "sha256": "5fa59b5fcfb8ffd922bde5306092256dbf7789ffb41305947d38dd4b7ab7614c",
+      "exit": 0,
+      "seconds": 4.1,
+      "peakMiB": 5861,
+      "oleanSHA256": "7b6cb2db3ba22ded8ec7001ea55e5373d5f254bc20794653943cdb73a3002ea9",
+      "readbacks": {}
+    },
+    "MixedCapSimpleReads": {
+      "source": "MixedCapSimpleReads.lean",
+      "sha256": "b05c284ab737afe942998bbe255e4e73fcf8b2cb9cacd4bd16cfece0199de99e",
+      "exit": 0,
+      "seconds": 156.88,
+      "peakMiB": 6621,
+      "oleanSHA256": "6404c98a68331b773133ebaf626c675a1dc9f33e68cd09b87cfd2ea48154b3ae",
+      "readbacks": {
+        "sampleBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "extraBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "groupBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "freeBound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "basisFree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "columnBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "weightBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "charBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "commonBound": []
+      }
+    },
+    "MixedCapLocalKills": {
+      "source": "MixedCapLocalKills.lean",
+      "sha256": "cb8393ac8328e64f57450f1c929ffb17d7d3065430d7f737560169e599e644ef",
+      "exit": 0,
+      "seconds": 72.45,
+      "peakMiB": 6172,
+      "oleanSHA256": "2d5170550ca771e2395b80ac9a3fe5cdc535a6855a86f7e740bd39d28801179a",
+      "readbacks": {
+        "basisKills": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MixedCapReadbacks": {
+      "source": "MixedCapReadbacks.lean",
+      "sha256": "58eb46ef921bc7395206af97998f4607c439d4e95032b1a1c82f62af7115aced",
+      "exit": 0,
+      "seconds": 4.27,
+      "peakMiB": 5724,
+      "oleanSHA256": "71b02f856269a0877de4fe0a1df87d90cc237872d4e62b4643914d0cbab5df32",
+      "readbacks": {
+        "basisKills": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

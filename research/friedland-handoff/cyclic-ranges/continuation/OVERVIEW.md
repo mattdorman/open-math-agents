@@ -8,11 +8,11 @@ dimension with the indicated predicted rank in the critical range.
 A finite-field tangent witness proves the generic upper bound over the
 complex numbers, and the dimension count supplies the lower bound.
 
-The verified continuous ranges reach **597 middle widths on the rounded
-line** (193–789) and **344 complete rank plateaus** (193–536). The proof
+The verified continuous ranges reach **598 middle widths on the rounded
+line** (193–790) and **344 complete rank plateaus** (193–536). The proof
 at the top of each plateau also gives the rank at every smaller ordered
 third side with the same parameter count.
-[Base interval and replay](README.md) · [Extended rounded interval](PERIOD.md) · [Full-plateau theorem](FriedlandPlateaus536.lean) · [Rounded-line theorem](FriedlandRounded789.lean)
+[Base interval and replay](README.md) · [Previous rounded interval](PERIOD.md) · [Full-plateau theorem](FriedlandPlateaus536.lean) · [Rounded-line theorem](class-70/FriedlandSeventySolved.lean#L29)
 
 The exact rank at each of the ten cyclic endpoints in this continuation
 has its own Lean proof over the shared tensor-rank foundation. The
@@ -80,12 +80,13 @@ critical width. [Multiway theorem](multiway/release/FriedlandMultiwayCofinite.le
 The finite seed proof and the 1,032 endpoint remove the large-width
 threshold. For **every critical b ≥ 193** in the same 116 residue
 classes, the rank on the rounded line equals the dimension count.
-The remaining four classes have explicit affine endpoint families.
-The obstruction lemmas identify limitations of additive gluing in
-these classes. Exactness on the entire rounded line is equivalent to
-four explicit affine families. After the width 743 proof the remaining
-parameters start at m = 7 in residue 23 and m = 6 in residues 70, 71 and 95.
-[All 116 sectors](finite-seeds/FriedlandAllHighClasses.lean#L13) · [Four-family equivalence](finite-seeds/FriedlandExactSectors.lean) · [Replay and affine families](finite-seeds/README.md) · [Off-ray gluing obstruction](obstruction/README.md)
+The two-period mixed construction also settles residue 70 throughout the
+critical range. The total is **117 classes**, and exactness on the whole
+rounded line is equivalent to three explicit affine families. The
+remaining parameters start at m = 7 in residue 23 and m = 6 in residues
+71 and 95. The obstruction lemmas identify limitations of additive
+gluing on these families.
+[All 117 sectors](class-70/FriedlandSeventySolved.lean#L19) · [Three-family equivalence](class-70/FriedlandSeventySolved.lean#L26) · [Mixed cap and replay](class-70/README.md) · [Off-ray gluing obstruction](obstruction/README.md)
 
 ## Other Rational Offsets
 
@@ -100,7 +101,9 @@ For arbitrary positive offsets a residue test determines which sufficiently
 large widths have dimension count `(a−1)b − floor(b/L)`. The test is
 periodic with period `hL`. On each passing residue the construction
 achieves that count once the stated size conditions hold. At offset 2/5
-and first side 10, the test recovers the same four exceptional classes.
+and first side 10, the arithmetic test identifies four lower-charge
+classes. The mixed construction supplies the predicted rank on one of
+them, residue 70.
 [Periodic rank criterion](rational-family/stable-release/FriedlandRationalPhases.lean#L33) · [Arithmetic and replay](rational-family/stable-release/RESULTS.txt)
 
 ## Replay
