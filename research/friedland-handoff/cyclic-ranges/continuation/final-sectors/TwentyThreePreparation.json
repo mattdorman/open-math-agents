@@ -1,0 +1,38 @@
+{
+  "source": "TwentyThreePreparation.lean",
+  "sourceSHA256": "8b418631eeeef4087fa9ddd8f73d79e237842c673f9ab920d1d4bebf6934edbd",
+  "objectSHA256": "7784d0f434632f989c7dd3cf332a73b5c1aa6f42a6cfdd443338b7d6965140d3",
+  "directDependencies": {
+    "FriedlandTwoFifthsPropagation": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca"
+  },
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 5.69,
+  "peakMiB": 5933,
+  "version": "4.33.1",
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "axioms": {
+    "FriedlandTwentyThree.starts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandTwentyThree.fill_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandTwentyThree.plateau_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandTwentyThree.finish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checkedUTC": "2026-12-03T03:03:43.571428+00:00"
+}

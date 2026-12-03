@@ -1,0 +1,155 @@
+{
+  "class": 71,
+  "format": [
+    10,
+    240,
+    191
+  ],
+  "ordinary": 149,
+  "beta": 45,
+  "gamma": 2001,
+  "localProducts": 174722,
+  "localProductLength": 240,
+  "transposeEntries": 179520,
+  "globalColumns": 748,
+  "globalRows": 750,
+  "sampleEmbedding": "Fin.castLEEmb",
+  "dataSourceSHA256": "6acb2dd76148de9a39f23cd98fd92198a6a973dc292494d541310b28762a0b84",
+  "dataObjectSHA256": "44bcc51e6c0d4c5fe456de29b85b6cc1b97e4a7d91b85a10e1881bd4e993ca44",
+  "publicDependencies": {
+    "FriedlandBinaryRows": {
+      "publicCommit": "170b08436d47febf6bc4b9d230b7e3964373c786",
+      "publicPath": "research/friedland-handoff/cyclic-ranges/continuation/class-70/FriedlandBinaryRows.lean",
+      "sourceSHA256": "68336e013647f28735edc031a48ff3ab84574bded374fd6afa530135808eb4af",
+      "objectSHA256": "14289686c72c0a7c25b42f307c7020a2327d74f8316673fc127d401cd4a7d6fb"
+    },
+    "MixedCapParity": {
+      "publicCommit": "170b08436d47febf6bc4b9d230b7e3964373c786",
+      "publicPath": "research/friedland-handoff/cyclic-ranges/continuation/class-70/MixedCapParity.lean",
+      "sourceSHA256": "8f611b6f8b332148b9f24f2cd608a7b0b4d3fc9be71088714c4babace96a5fc3",
+      "objectSHA256": "c040e6d3a17c77642cfde0f2c0af0581b328f1d7f54076e26e0afc7d40150d85"
+    },
+    "MixedCapLogic": {
+      "publicCommit": "170b08436d47febf6bc4b9d230b7e3964373c786",
+      "publicPath": "research/friedland-handoff/cyclic-ranges/continuation/class-70/MixedCapLogic.lean",
+      "sourceSHA256": "ec07e93ee3122127b3ee2457188227cb219c45038259c4842e6364811c51ddaf",
+      "objectSHA256": "48379085a52140ef502b693ba0d6f1984bc05a77c03d3e544ab7790502b4ce49"
+    }
+  },
+  "modules": {
+    "Sector71ReadTools": {
+      "source": "Sector71ReadTools.lean",
+      "sha256": "1c026805a17807ba3d7c16c39ead13dc89dd7b6d4bf0d3826d3278f6b830b8f6",
+      "exit": 0,
+      "seconds": 5.94,
+      "peakMiB": 5860,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "oleanSHA256": "eb564a747029dcb074b534a472de3255b806e4dbb35190ccacd4af0c3e75ba58",
+      "axioms": {}
+    },
+    "Sector71Logic": {
+      "source": "Sector71Logic.lean",
+      "sha256": "51c40dc5adc4c573b72e3e86b78293e7a21389cbbe7d1548497d3112890ae88a",
+      "exit": 0,
+      "seconds": 6.61,
+      "peakMiB": 5940,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "oleanSHA256": "d7baf24053f69ced3d81ccdff6c4c932a0e5f232b41b301508cb562317df36ab",
+      "axioms": {
+        "FriedlandSector71Logic.reduced": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Sector71LocalKills": {
+      "source": "Sector71LocalKills.lean",
+      "sha256": "d6f3a6a31acfab5d8da0cef9fd7b9035de57656ceb899aa72f2aa39bd1e618f2",
+      "exit": 0,
+      "seconds": 81.17,
+      "peakMiB": 6168,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "oleanSHA256": "253527f8f1438c26c62ab72336e374ed24edf336bf66cfe428f0b0641b216a64",
+      "axioms": {
+        "FriedlandSector71Readbacks.basisKills": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Sector71SimpleReads": {
+      "source": "Sector71SimpleReads.lean",
+      "sha256": "cfe3f557c0562f9f9a91b4c547ea599d7bbd6769861660dd20fe8984f4998b1d",
+      "exit": 0,
+      "seconds": 171.22,
+      "peakMiB": 6622,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "oleanSHA256": "3e28e5d866cdcc020c1ec1a193d005ad304c4ea2101a82ec491044a553ca6197",
+      "axioms": {
+        "FriedlandSector71Readbacks.sampleBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.extraBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.groupBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.freeBound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.basisFree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.columnBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.weightBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.charBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.commonBound": []
+      }
+    },
+    "Sector71Readbacks": {
+      "source": "Sector71Readbacks.lean",
+      "sha256": "9a61c29066398e8d6a08f4bbb9b8e81f15b2bed8eb7293375ab2d52dc1ed6657",
+      "exit": 0,
+      "seconds": 5.2,
+      "peakMiB": 5902,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "oleanSHA256": "0354c19cb95706d4a2e161574d01f30c4521d0a545c330f34dbb33787a7f4e43",
+      "axioms": {
+        "FriedlandSector71Readbacks.verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

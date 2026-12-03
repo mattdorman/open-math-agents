@@ -1,0 +1,15 @@
+{
+  "source": "FriedlandBelowRange.lean",
+  "sha256": "f42b3e3b248d766cdf6d3b605f1d7e1dbe669cf16d3fed199b38f2e8551e2f14",
+  "exit": 0,
+  "lean": "4.33.1",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 7.19,
+  "verifiedUTC": "2026-12-03T03:05:54.377257+00:00",
+  "axioms": [
+    "'FriedlandCompleteLine.small_middle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCompleteLine.below_critical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "3510369f2a8625bd0c74aef303847a6597a5d5fa0e5af4d91427bb765486a0f1"
+}

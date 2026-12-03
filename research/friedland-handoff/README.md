@@ -2,21 +2,23 @@
 
 Matt Dorman · 2 December 2026
 
-This handoff concerns the generic complex tensor rank of ordered formats
-(a × b × c) in Friedland’s critical range. The generic complex ranks at
-**10 × 430 × 3,766** and **10 × 431 × 3,775** are **3,852** and **3,861**,
-respectively. The general conjecture remains open.
-[Width 430 Lean proof](Friedland430.lean#L8809) · [Width 431 Lean proof](Friedland431.lean#L5936) · [Neighboring-width Lean proof](FriedlandNeighborWidths.lean)
+Lean proves the generic complex rank for every format on the fixed line
+**10 × b × floor(43(b+8)/5)**. At every critical middle width **b ≥ 193**
+the rank equals the dimension-count ceiling. The smaller unbalanced
+widths use the previously known unbalanced theorem. Friedland’s broader
+conjecture for other tensor formats remains open.
+[Full-line theorem](cyclic-ranges/continuation/final-sectors/FriedlandCompleteLine.lean#L15) · [All middle widths](cyclic-ranges/continuation/final-sectors/FriedlandAllMiddleWidths.lean) · [Proof and replay](cyclic-ranges/continuation/final-sectors/README.md)
 
 ## Two-Fifths Line
 
-Fix `a = 10` and `c = floor(43(b+8)/5)`. Lean proves the predicted rank at
-every middle width from **193 through 790**, starting with the first critical
-width. The continuous-width theorem covers 193–789, and the width 790
-certificate supplies the 598th consecutive exact rank. For **193 through 536**,
-Lean also proves the rank at the maximum eligible third side and throughout
-the corresponding plateau, covering 344 consecutive middle widths.
-[Continuous-width proof](cyclic-ranges/continuation/FriedlandRounded789.lean) · [Width 790 theorem](cyclic-ranges/continuation/endpoints/Friedland790.lean#L6575) · [Full-plateau theorem](cyclic-ranges/continuation/FriedlandPlateaus536.lean) · [Construction and replay](cyclic-ranges/continuation/OVERVIEW.md)
+Fix `a = 10` and `c = floor(43(b+8)/5)`. For every critical `b ≥ 193`,
+the rank is `ceil(10bc/(b+c+8))`. Equivalently, start at
+`9b − floor(b/24)` and subtract one when the residue of b modulo 120
+is 23, 70, 71 or 95. Adding 120 to b increases the third dimension by
+1,032 and the rank by 1,075. At lower third widths with the same count,
+the rank follows by projection. For **193 through 536**, the earlier full
+plateau theorem also covers each maximum eligible third side.
+[Closed formula](cyclic-ranges/continuation/final-sectors/FriedlandCompleteLine.lean#L20) · [Period law](cyclic-ranges/continuation/final-sectors/FriedlandCompleteLine.lean#L27) · [Full-plateau theorem](cyclic-ranges/continuation/FriedlandPlateaus536.lean)
 
 | Middle width | Third dimension | Generic complex rank |
 |---:|---:|---:|
@@ -27,6 +29,9 @@ the corresponding plateau, covering 344 consecutive middle widths.
 | 430 | 3,766 | 3,852 |
 | 431 | 3,775 | 3,861 |
 | 790 | 6,862 | 7,077 |
+| 791 | 6,871 | 7,086 |
+| 815 | 7,077 | 7,301 |
+| 863 | 7,490 | 7,731 |
 
 The neighboring-width Lean proof narrowed 10 × 430 × 3,766 to 3,852 or 3,853.
 Adding the last slice costs 448 dimensions in the parameter count and leaves
@@ -110,16 +115,15 @@ the generic rank is either the parameter count or one greater. This bound
 covers arbitrarily large widths in all 120 residues.
 [All-width theorem](cyclic-ranges/propagation/FriedlandTwoFifthsGlobalWindow.lean) · [Replay receipt](cyclic-ranges/propagation/global-window-verification.json)
 
-Multiway gluing, finite seeds, and the two-period mixed construction give
-the exact generic rank for **117 of 120 residue classes at every critical
-width `b ≥ 193`**. The finite bridge uses the rank 9,245 endpoint at
-10 × 1,032 × 8,944. A binary tangent of rank 746 supplies the mixed cap
-that settles every critical width in residue 70. Exactness on this line
-is equivalent to the three affine families in residues **23, 71 and 95**.
-Further cyclic certificates settle the top ranks at
-widths 520–524, 670, 671, 695 and 743. At width 670 the generic rank of
-10 × 670 × 5,830 tensors is **6,002**.
-[All 117 sectors](cyclic-ranges/continuation/class-70/FriedlandSeventySolved.lean#L19) · [Three-family equivalence](cyclic-ranges/continuation/class-70/FriedlandSeventySolved.lean#L26) · [Class-70 construction and replay](cyclic-ranges/continuation/class-70/README.md) · [Width 670 Lean theorem](cyclic-ranges/continuation/endpoints/Friedland670.lean#L4704)
+Multiway gluing, finite seeds, and the first two-period mixed construction
+settled 117 of the 120 residues at every critical middle width.
+The final proof promotes one existing product sample to an ordinary
+tangent point. The same common normal spaces then supply a cap for
+residues 23, 71 and 95. Two independent directions raise the binary
+weighted rank from 746 to 748 in 750 equations. Earlier finite witnesses
+include the endpoint of rank 9,245 at 10 × 1,032 × 8,944 and rank
+6,002 at 10 × 670 × 5,830.
+[Final three sectors](cyclic-ranges/continuation/final-sectors/README.md) · [Earlier 117 sectors](cyclic-ranges/continuation/class-70/FriedlandSeventySolved.lean#L19) · [Binary cap](cyclic-ranges/continuation/final-sectors/FriedlandCap71.lean#L9)
 
 Five independently kernel-checked endpoint proofs settle the top third
 sides at middle widths 464, 475, 507, 510 and 511. A compact C++17

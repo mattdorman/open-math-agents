@@ -1,0 +1,14 @@
+{
+  "source": "FriedlandThreeRemaining.lean",
+  "sha256": "1b5b1e63fea07db54679773e87a97991bf8939a6d2e2430aeff1de5d74393646",
+  "exit": 0,
+  "lean": "4.33.1",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 7.84,
+  "verifiedUTC": "2026-12-03T03:07:21.829398+00:00",
+  "axioms": [
+    "'FriedlandCompleteLine.critical_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "572025ddd38b3d5a7a215c685782f4bf340c5c38632b2410f8616d2f8a913bdd"
+}
