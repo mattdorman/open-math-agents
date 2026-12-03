@@ -30,7 +30,7 @@ def emb : I ↪ Point where
     exact_mod_cast e
 def S : Finset Point := univ.map emb
 private theorem mapped (i:I) : emb i∈S := mem_map.mpr ⟨i,mem_univ _,rfl⟩
-private theorem forms (i j k:I) : area (emb i) (emb j) (emb k)=(ar i j k:ℚ) := by
+theorem forms (i j k:I) : area (emb i) (emb j) (emb k)=(ar i j k:ℚ) := by
   change ((xx j:ℚ)-xx i)*((yy k:ℚ)-yy i)-((yy j:ℚ)-yy i)*((xx k:ℚ)-xx i)=_
   simp [ar]
 private theorem quads (i j k l:I) : four (emb i) (emb j) (emb k) (emb l)=(qr i j k l:ℚ) := by
@@ -147,10 +147,15 @@ theorem no_heptagon_at_middle (V:Finset Point) (sub:V⊆S) (size:V.card=7) (root
   exact no_anchored_labels U (mem_filter.mpr ⟨mem_univ _,root⟩) sz ((poly_iff _).mp (eq.symm ▸ poly))
 
 def actualSeven : List I := [27,26,25,24,23,22,21]
-theorem actual_heptagon : ∃ V⊆S,V.card=7 ∧ Poly V := by
-  refine ⟨actualSeven.toFinset.map emb,map_subset_map.mpr (subset_univ _),?_,(poly_iff _).mpr (of_checked (by decide +kernel))⟩
+/-- The seven specified labels give the convex heptagon in this control. -/
+theorem actual_seven_spec : actualSeven.toFinset.map emb⊆S ∧
+    (actualSeven.toFinset.map emb).card=7 ∧ Poly (actualSeven.toFinset.map emb) := by
+  refine ⟨map_subset_map.mpr (subset_univ _),?_,(poly_iff _).mpr (of_checked (by decide +kernel))⟩
   rw [card_map];decide +kernel
 
+theorem actual_heptagon : ∃ V⊆S,V.card=7 ∧ Poly V := ⟨_,actual_seven_spec⟩
+
+#print axioms actual_seven_spec
 #print axioms satisfies_nontriangular_step
 #print axioms no_heptagon_at_middle
 #print axioms actual_heptagon

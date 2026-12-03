@@ -52,9 +52,11 @@ One 33-point integer example satisfies all the nontriangular hypotheses and has 
 | One-point replacement | 180 | 43 | 648 |
 | Four-extender alternative | 100 | 0 | 544 |
 
+The unique heptagon has two vertices that form an edge of the entire 33-point hull. Each of the 26 other points forms a triangle on that **same edge** containing the other five heptagon vertices strictly inside. Thus in every subset containing the heptagon and even one more point, its only two exposed vertices remain adjacent. Deleting points to expose a diagonal of this heptagon requires deleting all 26. The triangle and visibility claims are checked in Lean. The enumeration establishes uniqueness of the heptagon. [Visibility theorem](HiddenHeptagon.lean) · [Integer audit](check_repair_intersections.py)
+
 The first example has no nonconvex four-clique. In the third, that condition supplies a heptagon despite every repair graph having clique number at most six. The first two use the public 64-point binomial configuration recorded by **animeinc** in desk note 931163. A separate dynamic program verifies that 32 is the maximum heptagon-free subset size in that 64-point configuration. [Public coordinate source](https://lefttosolve.com/api/desk/board?problem=Erdos107.erdos_107&since=931162) · [Exact controls](controls.json) · [Integer audit](check_controls.py)
 
-The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The unique-heptagon control shows that a proof restricted to heptagons through the marked corners misses a genuine case. A remaining possibility is to combine repairs at different pentagons to force a heptagon among unmarked points.
+The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The unique-heptagon control shows that a proof restricted to heptagons through the marked corners misses a genuine case. A more specific target is to recognize the five interior vertices as a convex chain between the two exposed endpoints, or to use repairs at different pentagons to force a different heptagon.
 
 ## Reproduce
 

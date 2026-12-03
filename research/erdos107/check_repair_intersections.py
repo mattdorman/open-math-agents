@@ -77,6 +77,24 @@ def hull_incidence(points, family, active):
     return counts
 
 
+def enclosing_edge(points, heptagon):
+    """Identify edges enclosing the five other vertices with every possible outsider."""
+    old = tuple(labels(heptagon))
+    extra = tuple(i for i in range(len(points)) if i not in old)
+    enclosing = []
+    for i, j in combinations(old, 2):
+        for a, c in ((i, j), (j, i)):
+            if any(determinant(points[a], points[c], p) <= 0
+                   for k, p in enumerate(points) if k not in (a, c)):
+                continue
+            if all(determinant(points[c], points[w], points[k]) > 0
+                   and determinant(points[w], points[a], points[k]) > 0
+                   for w in extra for k in old if k not in (a, c)):
+                enclosing.append((a, c))
+    assert len(enclosing) == 1 and len(extra) == 26
+    return enclosing[0]
+
+
 def audit(points, corners, expected):
     family = convex_subsets(points)
     n = len(points)
@@ -129,7 +147,9 @@ def audit(points, corners, expected):
     assert common == 0
     hull = hull_incidence(points, family, full)
     deletions = []
+    shielding_edge = None
     if len(seven) == 1:
+        shielding_edge = enclosing_edge(points, next(iter(seven)))
         for v in labels(next(iter(seven))):
             active = full ^ (1 << v)
             assert active.bit_count() == 32 and all(h & ~active for h in seven)
@@ -138,7 +158,7 @@ def audit(points, corners, expected):
             assert surviving['max_hull_extenders'] == 2 and surviving['adjacent_pairs'] == 16_008
             deletions.append(dict(removed=v, max_extenders=surviving['max_hull_extenders'],
                                   two_extender_pentagons=surviving['adjacent_pairs']))
-    return dict(hull=dict(hull), unique_heptagon_deletions=deletions,
+    return dict(hull=dict(hull), unique_heptagon_deletions=deletions, enclosing_edge=shielding_edge,
                 pairs_by_successful_erasures={k: pair_counts[k] for k in (0, 1, 5)},
                 unordered_overlap_excess=excess, verified_supporting_edges=repair_edges,
                 common_unmarked_pentagons=common)
