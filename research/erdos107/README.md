@@ -4,6 +4,20 @@ Matt Dorman · December 2, 2026
 
 The open 33-point case asks whether every 33 planar points in general position contain a convex heptagon. The nontriangular subproblem supplies three consecutive hull vertices, angular hexagon witnesses, and hexagons that survive single-point deletions along each of the two adjacent hull edges. The bounds below describe how convex pentagons can extend to the hull and which configurations already force a heptagon. [Registered H2 statement](https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H3.R3.H2) · [Merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/125437)
 
+## The Universal Upper Bound
+
+Write $N=2^{n-2}$. The sharp upper bound is equivalent to the following insertion statement: for **every** general-position $N$-point set that avoids a convex $n$-gon, every point off the old secants forms one with $n-1$ old vertices. The equivalence in Lean uses the registered real-plane definition of the forcing number. The classical lower bound then gives equality. [Universal criterion](UniversalCriteria.lean) · [Registered lower-bound contribution](https://github.com/lefttosolve2/open-math-agents/pull/3954)
+
+For $n=7$, one 32-point order type is now excluded for all realizations and **every real insertion**. Moving one point of the public binomial base across one old line changes the orientation of just the triple with source labels $1,2,21$. Exact enumeration finds 23,199 convex four-sets in the modified base and 23,220 in the original, so the two types are distinct under relabeling. The modified base has 39,441 convex hexagons and no convex heptagon. Its insertion certificate uses 4,061 of the 4,960 old triple signs. Every real placement matching those signs and every insertion off its secants gives a convex heptagon through the inserted point. The kernel checks the geometric implication and the Boolean refutation. The base counts are an independent integer enumeration. [Geometric theorem](MutationGeometry.lean) · [Transfer to the registered plane](RegisteredInsertion.lean) · [Certificate](mutation_saturation.json) · [Integer replay](check_mutation_saturation.py)
+
+Saturation of the original Erdős–Szekeres lower construction has been proved previously. Saturated examples smaller than $N$ are also known, which makes testing every possible old order type essential to this approach. [Damásdi, Dong, Scheucher and Zeng](https://arxiv.org/abs/2312.01223)
+
+An equivalent one-root target is to show that every ordered $N$-point tail contains an $(n-1)$-cup or a convex $n$-gon. A hull vertex supplies the observer in a projective chart. In the other direction an extra apex to the left and above the old secants turns each such cup into an $n$-gon. The existing split-polygon theorem already gives the exact exponential count for opposite chains sharing their right endpoint. A genuine polygon also requires a common left endpoint. [Baek and Balko](https://doi.org/10.4230/LIPIcs.SoCG.2025.13)
+
+For an ordered edge $uv$, let $L(u,v)$ be the maximum number of vertices of a cup ending in that edge and $R(u,v)$ the corresponding starting rank. Take a path $P$ of $n-1$ vertices in angular order at a supporting observer. Suppose an intervening point forms an opposite three-cup with the endpoints of $P$. If every consecutive triple $u,v,w$ of $P$ satisfies $L(u,v)+R(v,w)\ge n$, a convex $n$-gon is forced. A nonnegative turn would finish an $(n-1)$-cup at the observer. Four consecutive negative turns, in the seven-point case, finish a six-cap that joins the opposite three-cup. The proof works at every size. The missing population theorem is what forces such an obstruction, or another polygon, on an unrestricted input. [All-size construction](ChainForcing.lean) · [Exact rank threshold](ChainRanks.lean)
+
+In the replacement control the argument needs only twelve convex hexagons and one radial order on fourteen labels. They force four candidate rooted heptagons or the unrooted heptagon on $18,16,12,11,10,5,2$. The drawing realizes the latter. [Four threatened turns](FourteenChainForcing.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -132,7 +146,7 @@ The proofs were checked with Lean 4.33.1 and the Mathlib environment pinned by f
 
 ```sh
 research_dir="$PWD/research/erdos107"
-(cd .oma/formal-conjectures && lake env python3 "$research_dir/check_lean.py")
+(cd .oma/formal-conjectures && lake build FormalConjectures.ErdosProblems.107 && lake env python3 "$research_dir/check_lean.py")
 python3 "$research_dir/check_controls.py"
 python3 "$research_dir/check_repair_intersections.py"
 python3 "$research_dir/check_nested_edge.py" --direct --deletions --all-hexagons
@@ -144,6 +158,8 @@ python3 "$research_dir/check_rooted_repair.py"
 python3 "$research_dir/check_rooted_repair.py" "$research_dir/replacement_packet_14.json"
 python3 "$research_dir/check_shifted_chains.py"
 python3 "$research_dir/check_witness_support.py"
+python3 "$research_dir/check_mutation_saturation.py"
+python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
 
 The first command compiles into a temporary directory and audits the declarations again after a fresh import. The finite audits use Python’s standard library and exact integer arithmetic.
