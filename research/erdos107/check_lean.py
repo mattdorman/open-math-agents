@@ -14,6 +14,8 @@ MODULES = (
     'SharpForAllSizes',
     'ExtensionGeometry',
     'RepairDegrees',
+    'RepairIntersections',
+    'ReplacementEdge',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
