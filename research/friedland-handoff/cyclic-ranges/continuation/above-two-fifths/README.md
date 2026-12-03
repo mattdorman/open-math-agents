@@ -1,5 +1,12 @@
 # Above the Two-Fifths Tensor Line
 
+The completed proof establishes the predicted generic complex rank at
+every critical width on both raised levels, beginning at 195 for the
+first and 198 for the second. Together with the original line this gives
+a three-slice band. [Complete theorem and replay](line/README.md)
+
+## First Milestone
+
 Fix the first dimension at ten and write `T(b) = floor(43(b+8)/5)`.
 At third dimension `T(b)+1`, the first critical middle width is 195.
 For every `b ≥ 6,293`, the donor theorem proves the predicted generic
@@ -17,8 +24,8 @@ rank at every middle width from zero up to the bound in each row.
 
 | Lift d | Last middle width in the verified interval |
 |---:|---:|
-| 1 | 697 |
-| 2 | 747 |
+| 1 | All middle widths |
+| 2 | All middle widths |
 | 3 | 582 |
 | 4 | 632 |
 | 5 | 634 |

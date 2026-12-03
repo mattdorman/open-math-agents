@@ -1,0 +1,1169 @@
+{
+  "compiler": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "entry": "FriedlandThreeSliceBand.band",
+  "modules": [
+    {
+      "name": "FriedlandTwoFifthsPropagation",
+      "state": "verified cached object",
+      "objectSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca"
+    },
+    {
+      "name": "FriedlandMultiway",
+      "state": "verified cached object",
+      "objectSHA256": "03ba2bd3921a16993cdf6cb5944754d565ab56ba8ca2cfed8593774bd772e3a4"
+    },
+    {
+      "name": "RaisedResidualGeometry",
+      "state": "verified cached object",
+      "objectSHA256": "8761ef4604674a61a4b6b66aff15ba0a05cf70e2808c7ae0e9c9733ef332ec5d"
+    },
+    {
+      "name": "FriedlandFinalArithmetic",
+      "state": "verified cached object",
+      "objectSHA256": "4f4f3830daedd6ff3612eb1b6b6e78c0da572af08cf26c41dab6e3cc26bf3bf7"
+    },
+    {
+      "name": "RaisedRayArithmetic",
+      "state": "verified cached object",
+      "objectSHA256": "cdc72a56194ae3cf8f227c38ffd656c5dbdddf2f8ce99d59463a9c0eab9a9328"
+    },
+    {
+      "name": "RaisedBandArithmetic",
+      "state": "verified cached object",
+      "objectSHA256": "b82156e29cb30cf58e18b3a35cdce102d5b2efe937e732a07d9c5c45a0dbb390"
+    },
+    {
+      "name": "RaisedSeedCoordinates",
+      "state": "verified cached object",
+      "objectSHA256": "3379c878ccac881841df4c12c048360875aa80e9fa753a4785f8b8d6f9f1982a"
+    },
+    {
+      "name": "RaisedTwoSliceCoordinates",
+      "state": "verified cached object",
+      "objectSHA256": "6968282664609e8e1636559fec60173b0136cfd244ac8506705d69b719d3b32c"
+    },
+    {
+      "name": "Sector71Data",
+      "state": "verified cached object",
+      "objectSHA256": "44bcc51e6c0d4c5fe456de29b85b6cc1b97e4a7d91b85a10e1881bd4e993ca44"
+    },
+    {
+      "name": "Gap430Blocks",
+      "state": "verified cached object",
+      "objectSHA256": "a4d21c2a57bd3a45e599cca3b9620317a0a246a1d415065be1ef71fa15ae7714"
+    },
+    {
+      "name": "MixedCapKernel",
+      "state": "verified cached object",
+      "objectSHA256": "369dfee1e1ff8bd5be74b9a8fef5563765e34a9512cb92b0207399b222f16267"
+    },
+    {
+      "name": "SectorStarGeometry",
+      "state": "verified cached object",
+      "objectSHA256": "cee0388c599d6c8fc9c32c58c4051b0f64fc646d002945e8bcb73fe7589b8237"
+    },
+    {
+      "name": "FriedlandBinaryRows",
+      "state": "verified cached object",
+      "objectSHA256": "14289686c72c0a7c25b42f307c7020a2327d74f8316673fc127d401cd4a7d6fb"
+    },
+    {
+      "name": "Sector71Logic",
+      "state": "verified cached object",
+      "objectSHA256": "d7baf24053f69ced3d81ccdff6c4c932a0e5f232b41b301508cb562317df36ab"
+    },
+    {
+      "name": "Sector71ReadTools",
+      "state": "verified cached object",
+      "objectSHA256": "eb564a747029dcb074b534a472de3255b806e4dbb35190ccacd4af0c3e75ba58"
+    },
+    {
+      "name": "Sector71SimpleReads",
+      "state": "verified cached object",
+      "objectSHA256": "3e28e5d866cdcc020c1ec1a193d005ad304c4ea2101a82ec491044a553ca6197"
+    },
+    {
+      "name": "MixedCapParity",
+      "state": "verified cached object",
+      "objectSHA256": "c040e6d3a17c77642cfde0f2c0af0581b328f1d7f54076e26e0afc7d40150d85"
+    },
+    {
+      "name": "Sector71LocalKills",
+      "state": "verified cached object",
+      "objectSHA256": "253527f8f1438c26c62ab72336e374ed24edf336bf66cfe428f0b0641b216a64"
+    },
+    {
+      "name": "Sector71Readbacks",
+      "state": "verified cached object",
+      "objectSHA256": "0354c19cb95706d4a2e161574d01f30c4521d0a545c330f34dbb33787a7f4e43"
+    },
+    {
+      "name": "FriedlandPackedDefs",
+      "state": "verified cached object",
+      "objectSHA256": "d663cab704acfe10188b15af6a2629570df84cad5d0093015467d3fccadd7738"
+    },
+    {
+      "name": "Sector71PackedInverses",
+      "state": "verified cached object",
+      "objectSHA256": "0a8996f4ea4aa603f5da79dfe9eae888d34a16a5d862f6ae21b1db70eb5cbf35"
+    },
+    {
+      "name": "MixedCapData",
+      "state": "verified cached object",
+      "objectSHA256": "cc3922959a11fc771fd39202ca9260486e112a6b244010459eb082eefba5a6f6"
+    },
+    {
+      "name": "MixedCapReadTools",
+      "state": "verified cached object",
+      "objectSHA256": "7b6cb2db3ba22ded8ec7001ea55e5373d5f254bc20794653943cdb73a3002ea9"
+    },
+    {
+      "name": "Sector71PackedMatches",
+      "state": "verified cached object",
+      "objectSHA256": "ef39b5643014cb87924394ca0c8d1c8fd29a7400f40dac834acb75b039c0f867"
+    },
+    {
+      "name": "FriedlandMixedRankData",
+      "state": "verified cached object",
+      "objectSHA256": "3e6af00f3f10bddec6b69f5ceee6b9e1b5ad8bf208e03fa217f861cfc2a4acac"
+    },
+    {
+      "name": "FriedlandMixedRank00",
+      "state": "verified cached object",
+      "objectSHA256": "e43d7fb2a77991482c61e49e0e0ee8b56844417eb90c2284da0f841dbfdd9c10"
+    },
+    {
+      "name": "FriedlandMixedRank01",
+      "state": "verified cached object",
+      "objectSHA256": "f1fa857799d3942bbca9ba6081644e1664a6639a528e6b1d2a203854cb7ae338"
+    },
+    {
+      "name": "FriedlandMixedRank02",
+      "state": "verified cached object",
+      "objectSHA256": "de1d75ecc52a849276a32ea8cfa8ac32653a9989663b60edf811dd6794708a07"
+    },
+    {
+      "name": "FriedlandMixedRank03",
+      "state": "verified cached object",
+      "objectSHA256": "f965e0e37e9bcea5925a9d68774b46ce6829de54cd2a24976860d24f7e9dc7ea"
+    },
+    {
+      "name": "FriedlandMixedRank04",
+      "state": "verified cached object",
+      "objectSHA256": "73897f6981c9d57cda3a51d3b72f889bd07849b4b0c576fb7cea36d7cf02e901"
+    },
+    {
+      "name": "FriedlandMixedRank05",
+      "state": "verified cached object",
+      "objectSHA256": "68b8f8d7e73ce33489c25fc46708903763ad9e812301d375e90ed07d8138c85c"
+    },
+    {
+      "name": "FriedlandMixedRank06",
+      "state": "verified cached object",
+      "objectSHA256": "04ff47254bd2a17fc65ba910498028a14217d8bf9b9a2f4af2ef633667ad6edf"
+    },
+    {
+      "name": "FriedlandMixedRank07",
+      "state": "verified cached object",
+      "objectSHA256": "4377692f3aeb56ad1b5a3c664a46e74abbc60852e8094a4f7912fe3ea3bb7122"
+    },
+    {
+      "name": "FriedlandMixedRank08",
+      "state": "verified cached object",
+      "objectSHA256": "192428dbd4c21cb224e6592b29225be173563ec744deeddcffb7fce3222a5d46"
+    },
+    {
+      "name": "FriedlandMixedRank09",
+      "state": "verified cached object",
+      "objectSHA256": "14226ab4017bdcaa61870c021461f7398bc564f48f47bff7bb9d8aaab9fb7cad"
+    },
+    {
+      "name": "FriedlandMixedRank10",
+      "state": "verified cached object",
+      "objectSHA256": "b3d7f2f9f59b15301d3302cf208edc25f47b4eaa8d6dfd5602295e8895b3a0c7"
+    },
+    {
+      "name": "FriedlandMixedRank11",
+      "state": "verified cached object",
+      "objectSHA256": "1853c407bb65f5075a4c7b5ec5bfd23c27e883f6809f72b52844082dcc8d8a74"
+    },
+    {
+      "name": "FriedlandMixedRank12",
+      "state": "verified cached object",
+      "objectSHA256": "d6624ba3d5f0ec14508cb27fae0506ed731f229cbd9f19d6d951264e07eecafc"
+    },
+    {
+      "name": "FriedlandMixedGlobalRank",
+      "state": "verified cached object",
+      "objectSHA256": "c35ffe229e6008b56320ec1c026c7875dbc36893d8d4888bcb6e7d37d5005a46"
+    },
+    {
+      "name": "FriedlandPackedRows",
+      "state": "verified cached object",
+      "objectSHA256": "c20756867e2442a2462d170313757aea6ce22537a509bc57bd369d6fdf4e22a3"
+    },
+    {
+      "name": "FriedlandPackedDiagonal",
+      "state": "verified cached object",
+      "objectSHA256": "b564bc3b39115b7123cf27f742a55adb9520ab85d156096dd4f476a2cd3b31e1"
+    },
+    {
+      "name": "FriedlandMixedRanks",
+      "state": "verified cached object",
+      "objectSHA256": "541e63ea244c49473e669dd581330c96ce870b657bbfc6f57965029dc69e14f6"
+    },
+    {
+      "name": "FriedlandSector71Ranks",
+      "state": "verified cached object",
+      "objectSHA256": "39573e141f95d29bb65230701da294688d5bb08d1426a9deccb89b1b994baa57"
+    },
+    {
+      "name": "MixedCapBridge",
+      "state": "verified cached object",
+      "objectSHA256": "9e9fd082129022567bc24a6dfa85efe3dadafe6f9957b04c4794843486d32075"
+    },
+    {
+      "name": "SectorStarCap",
+      "state": "verified cached object",
+      "objectSHA256": "73608ea53eeee0a6529fa50f8491c867ebf6dbf9eb8e09d6f86901af282b7d27"
+    },
+    {
+      "name": "FriedlandSaturatedCap",
+      "state": "verified cached object",
+      "objectSHA256": "3bcad7942292198c4d4e075af1c119ccf0d925c4b2f29e9e4911151f11486e54"
+    },
+    {
+      "name": "RaisedBandFraction",
+      "state": "verified cached object",
+      "objectSHA256": "cb4371ca5e83125eabb2a5a3a1d4f00c1e138e0460c5d9751fb65f1805868fb1"
+    },
+    {
+      "name": "RaisedSwitchedIncidence",
+      "state": "verified cached object",
+      "objectSHA256": "856fd2779b237b0aaa2335bd45dc93f3923fa2ea8eae4260356b8f7d0790d829"
+    },
+    {
+      "name": "RaisedPositiveSquare",
+      "state": "verified cached object",
+      "objectSHA256": "5144d188cad42a4cd61b18ddab1442b0c69fb00c5efb71f7c30db13fecaf7951"
+    },
+    {
+      "name": "FriedlandRaisedFull",
+      "state": "verified cached object",
+      "objectSHA256": "b740ce6888339bc1e8e00a5fc588b80ed4a8597396ff2ffdc21a4a8a11e2b46f"
+    },
+    {
+      "name": "RaisedShortStride",
+      "state": "verified cached object",
+      "objectSHA256": "d2415431eddeb6d4bcbf54ba46952d907944445c4aee7f7bc5dbcadc5f8ab1da"
+    },
+    {
+      "name": "FriedlandPositiveSquareTwo",
+      "state": "verified cached object",
+      "objectSHA256": "1b857df8aec02b9bc739b5f8c7e03abb49b698577c5b0f425d3eb8de19a3b4e1"
+    },
+    {
+      "name": "FriedlandRaisedDouble",
+      "state": "verified cached object",
+      "objectSHA256": "ecb78fc1574ef7e85b82046c74f13d028a5bac7c2172d64b2ddbbe6920d385f8"
+    },
+    {
+      "name": "FriedlandMultiwayCofinite",
+      "state": "verified cached object",
+      "objectSHA256": "f712c9f9b15a062f8a30639e7070409b45d37a46a873182b80eb19ed2166935e"
+    },
+    {
+      "name": "RaisedDonorCone",
+      "state": "verified cached object",
+      "objectSHA256": "6d0885a6bee792633789296e97fb530dc6eb8f6d12de76a8186fc7e41868385f"
+    },
+    {
+      "name": "RaisedDonorTypes",
+      "state": "verified cached object",
+      "objectSHA256": "23d44b1168b1cb7fc469b592af10d26869503286fa337aebdfc6cce1c2e04c81"
+    },
+    {
+      "name": "RaisedPositiveCross",
+      "state": "verified cached object",
+      "objectSHA256": "6ebdeb19f91774b3214430d1b1ba013963489e09af9b98099d2fed2c1de5a199"
+    },
+    {
+      "name": "FriedlandSeventyMixed",
+      "state": "verified cached object",
+      "objectSHA256": "83661127e98ff0369fe0c0bd29d3f2882569b019ff6c910b94c12531c8eb196b"
+    },
+    {
+      "name": "FriedlandSeventyPlateau",
+      "state": "verified cached object",
+      "objectSHA256": "d88c616048cd75adeda8ef9c35569f5a4826a5098119d014690f8c51f64be702"
+    },
+    {
+      "name": "FriedlandSeedCover",
+      "state": "verified cached object",
+      "objectSHA256": "b77bfddf30e66f44d0a978c9a7b89630dfa5f1744b2528fbbe2febb9f748c137"
+    },
+    {
+      "name": "FriedlandAffineRemainder",
+      "state": "verified cached object",
+      "objectSHA256": "f266e06866db162c671f56aab289416636d1f72261f3d42226f0840586d5a6a0"
+    },
+    {
+      "name": "FriedlandCyclicBase",
+      "state": "verified cached object",
+      "objectSHA256": "75a9f07e4029350b912d1cf69948bf53f7163130d34e0f2d9919faa0ff2fe697"
+    },
+    {
+      "name": "Friedland1032",
+      "state": "verified cached object",
+      "objectSHA256": "b425c848ed083df1989a41e70e58c2a05887fb8935821551fa92446d3f8c20b8"
+    },
+    {
+      "name": "FriedlandAllHighClasses",
+      "state": "verified cached object",
+      "objectSHA256": "03b5faf2eb7dd76248187407c5b2abf7237ddb53a9ba5237d948902b6486b1e9"
+    },
+    {
+      "name": "Friedland430Wrapped",
+      "state": "verified cached object",
+      "objectSHA256": "b9763d553fc3041f8e68586496a187ac3ee23200870a3cecdf966f4a16924404"
+    },
+    {
+      "name": "Friedland431Wrapped",
+      "state": "verified cached object",
+      "objectSHA256": "c10809f3133076f757b7b6d402664db04098f6225b15354726e20971f709af5e"
+    },
+    {
+      "name": "Friedland670",
+      "state": "verified cached object",
+      "objectSHA256": "38459923981951b66c0df8fab565a3fdbbcec7b2ad78b87b2c9c30a9b0f903b2"
+    },
+    {
+      "name": "Friedland671",
+      "state": "verified cached object",
+      "objectSHA256": "fe3de761f5263ddc04ecc22031e5046a0789f00540c700d6a6e9af28c4315401"
+    },
+    {
+      "name": "Friedland695",
+      "state": "verified cached object",
+      "objectSHA256": "e870c59ae71fea52f97b8192a804b227df4987795440363b04baef846ec68cee"
+    },
+    {
+      "name": "Friedland743",
+      "state": "verified cached object",
+      "objectSHA256": "b40db6f1287afff2a09f7674e9116952f8290c3893f3225978c37043d1057a77"
+    },
+    {
+      "name": "FriedlandExactSectors",
+      "state": "verified cached object",
+      "objectSHA256": "40adaf5d50dab9d34d8489faff8cf4571bb9d35c6e435f11f93067ed813a8e23"
+    },
+    {
+      "name": "FriedlandSeventyFrontier",
+      "state": "verified cached object",
+      "objectSHA256": "0144feb6e7348ec924aac22adc349957e592ea5212a1f20d18a386a38061d0e1"
+    },
+    {
+      "name": "MixedStarGeometry",
+      "state": "verified cached object",
+      "objectSHA256": "1ce36bd74570b97dbeab747951fa952c64f7220ba3f5b284370cf852d08f1bcf"
+    },
+    {
+      "name": "MixedCapLogic",
+      "state": "verified cached object",
+      "objectSHA256": "48379085a52140ef502b693ba0d6f1984bc05a77c03d3e544ab7790502b4ce49"
+    },
+    {
+      "name": "MixedCapSimpleReads",
+      "state": "verified cached object",
+      "objectSHA256": "6404c98a68331b773133ebaf626c675a1dc9f33e68cd09b87cfd2ea48154b3ae"
+    },
+    {
+      "name": "MixedCapLocalKills",
+      "state": "verified cached object",
+      "objectSHA256": "2d5170550ca771e2395b80ac9a3fe5cdc535a6855a86f7e740bd39d28801179a"
+    },
+    {
+      "name": "MixedCapReadbacks",
+      "state": "verified cached object",
+      "objectSHA256": "71b02f856269a0877de4fe0a1df87d90cc237872d4e62b4643914d0cbab5df32"
+    },
+    {
+      "name": "MixedStarCap",
+      "state": "verified cached object",
+      "objectSHA256": "e6108261c55a76977662b9ce290241c095b209e2cba301ef925bfbca7e98d809"
+    },
+    {
+      "name": "FriedlandCapTwo",
+      "state": "verified cached object",
+      "objectSHA256": "7d34937b1f92af9cfe56107ec8181ac7891b0ad5c838d4e0ee68ee37264bedd5"
+    },
+    {
+      "name": "FriedlandSeventySolved",
+      "state": "verified cached object",
+      "objectSHA256": "9cb884685263071d914a7977d9180962953f129142f928a7ddb825d6bb21e74a"
+    },
+    {
+      "name": "FriedlandSeventyOneMixed",
+      "state": "verified cached object",
+      "objectSHA256": "bf46c37b5af3a2a193c1ea4ec8102e6b0856e1d23cdbe85189922ce9d12f1558"
+    },
+    {
+      "name": "TwentyThreePreparation",
+      "state": "verified cached object",
+      "objectSHA256": "7784d0f434632f989c7dd3cf332a73b5c1aa6f42a6cfdd443338b7d6965140d3"
+    },
+    {
+      "name": "FriedlandTwentyThreeMixed",
+      "state": "verified cached object",
+      "objectSHA256": "368a60acd979391804312c304a8b90581af92f9a234b1f719ca0535cd629cccf"
+    },
+    {
+      "name": "FriedlandNinetyFiveMixed",
+      "state": "verified cached object",
+      "objectSHA256": "33b4a879d1a876ed809293df7ac4c83a5023fa40e7fb023b1b60ece218ecee6b"
+    },
+    {
+      "name": "FriedlandThreeRemaining",
+      "state": "verified cached object",
+      "objectSHA256": "572025ddd38b3d5a7a215c685782f4bf340c5c38632b2410f8616d2f8a913bdd"
+    },
+    {
+      "name": "FriedlandCap71",
+      "state": "verified cached object",
+      "objectSHA256": "24051c939cdf33ff34f4b182d157c7909973124fb60bb1f4ae19dc5a055464df"
+    },
+    {
+      "name": "FriedlandCompleteLine",
+      "state": "verified cached object",
+      "objectSHA256": "8dec3db1bcafdd09c6e5b9f0d739eedddb70f419b84d8416d58a2eb2561235ad"
+    },
+    {
+      "name": "SeventyConverse",
+      "state": "verified cached object",
+      "objectSHA256": "7f83cbb5eb0a9d4a8d334593125accc2b95c0a2bf7a85217c093012680419b63"
+    },
+    {
+      "name": "RaisedPositiveDonors",
+      "state": "verified cached object",
+      "objectSHA256": "5965b5b4f03189440bd8c76f5d55ff43b0fef3bb97670211906ad98c2054fd88"
+    },
+    {
+      "name": "RaisedAnchorLift",
+      "state": "verified cached object",
+      "objectSHA256": "eefa5a9d1144ed0e0869d40b4c7dc392cc68a01691e9a2bf07ea1be7d53e0890"
+    },
+    {
+      "name": "RaisedAnchorSelector",
+      "state": "verified cached object",
+      "objectSHA256": "d68d2bc38d176d9e9104b74803af181231a189e84d5a23dac107565eaed326a3"
+    },
+    {
+      "name": "RaisedDonorCoverage",
+      "state": "verified cached object",
+      "objectSHA256": "c4cd43aa847a371b26c5a980ace8e25e87f1c5018658ec87c5a9db2277b6683e"
+    },
+    {
+      "name": "RaisedBandThresholds",
+      "state": "verified cached object",
+      "objectSHA256": "6065cb8303695693c152a851e47ff0bc0f89db8ac85b35ad2be9486d19b6d875"
+    },
+    {
+      "name": "FriedlandKnownUnbalanced",
+      "state": "verified cached object",
+      "objectSHA256": "be43016595c762e1228be00cc73a9c2e3a413c4fc3ded4617c01c168443f17f6"
+    },
+    {
+      "name": "FriedlandRaisedFiniteCore",
+      "state": "verified cached object",
+      "objectSHA256": "978d106f3e3f07150dfa4aa7e2e6a194df4508ce5a29d095ef830adbf2f06f20"
+    },
+    {
+      "name": "FriedlandRaisedFusion",
+      "state": "verified cached object",
+      "objectSHA256": "b3efd79f620a9203c95aa351ceffd4981cd20dab2ae0782219b77b6d54ae6fd2"
+    },
+    {
+      "name": "Friedland507",
+      "state": "verified cached object",
+      "objectSHA256": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382"
+    },
+    {
+      "name": "FriedlandRaisedOneFinite",
+      "state": "verified cached object",
+      "objectSHA256": "82a43bdbe3a230d814a62a0c455fbb06b73a7db777fb34d5340a6d0c239b5aae"
+    },
+    {
+      "name": "RaisedAnchorPointwise",
+      "state": "verified cached object",
+      "objectSHA256": "a9f5267c1ed3fdd298e9b90003fc0a1a52bf8e65a91dd65bff4080e653091e3a"
+    },
+    {
+      "name": "RaisedBackfillSources",
+      "state": "verified cached object",
+      "objectSHA256": "d297a3c7a77dcc14fe08d9838dae1446a7dc0dfcc95eb729de62a40d928e500d"
+    },
+    {
+      "name": "Friedland464",
+      "state": "verified cached object",
+      "objectSHA256": "e60d7a5041bd069ce5eb58347a105e994a1165e51bdd616628aabe185c26ad7b"
+    },
+    {
+      "name": "Friedland475",
+      "state": "verified cached object",
+      "objectSHA256": "b2f54f4af95da527fdf97ce53c08ae96b458d71b89e90fc0fce0c35267c4fdaa"
+    },
+    {
+      "name": "Friedland510",
+      "state": "verified cached object",
+      "objectSHA256": "838b6d34c7bd796a2ea81f087f528cb1ab7f5351d37562228431d30857bbcaee"
+    },
+    {
+      "name": "Friedland511",
+      "state": "verified cached object",
+      "objectSHA256": "63b7df7ef8aeb227bb9f34bbb38e9134b949dd7d6e0aaf3fb0186155e681e08b"
+    },
+    {
+      "name": "Friedland520",
+      "state": "verified cached object",
+      "objectSHA256": "3a3d71e4832016e9f3f805dec3e9482574da10e36e2bb6c3e998c1cf62a51b29"
+    },
+    {
+      "name": "Friedland521",
+      "state": "verified cached object",
+      "objectSHA256": "0899cabedda472545c617e59b156f9bed9f454eff7d2989669e0eeec0a30a2b5"
+    },
+    {
+      "name": "Friedland522",
+      "state": "verified cached object",
+      "objectSHA256": "e2169af0a42755ca9272818b891d62577dd17cc3a547306944183c3df23f1b41"
+    },
+    {
+      "name": "Friedland523",
+      "state": "verified cached object",
+      "objectSHA256": "c4966c81ed1209580b81e4ea5112677ad28c89cc2d57a911dede06af66c6f82c"
+    },
+    {
+      "name": "Friedland524",
+      "state": "verified cached object",
+      "objectSHA256": "afa48179b3949dbfccc13ddf264f4bfeb06ccc5fcbeb97d170b3baad551856a4"
+    },
+    {
+      "name": "FriedlandRaisedBandTable",
+      "state": "verified cached object",
+      "objectSHA256": "d3080be77e1bd5481ef80236595cd5f716abf5f547dd3174d333a1f804b1c176"
+    },
+    {
+      "name": "FriedlandRaisedAll114",
+      "state": "verified cached object",
+      "objectSHA256": "09f4ba1b3632000d421ed504976fe190b2b1043a0cad175938b15761e779bd8f"
+    },
+    {
+      "name": "SecondAnchorLift",
+      "state": "verified cached object",
+      "objectSHA256": "eded0b52eb413492d3aa55f956797741a986884c0314c7a38dccc764154a964e"
+    },
+    {
+      "name": "SecondSelectorCore",
+      "state": "verified cached object",
+      "objectSHA256": "a382b57105197d9b30e6d09c805558d8e7d9cd79b8ce032d629812785249ba7e"
+    },
+    {
+      "name": "SecondConditional118",
+      "state": "verified cached object",
+      "objectSHA256": "81dc5f55e637023b0da8918f88c714e87c375bdc770e4d21a1b4c717dc4caeb8"
+    },
+    {
+      "name": "FriedlandBandClosure",
+      "state": "compiled",
+      "objectSHA256": "595f972b077ca88ea7cafa3a797828ccf7a834c6f97c5571bf7680d801480f8b",
+      "sourceSHA256": "c4dfcfb11ece758e795f1b3fe05f967d4d18219cbeceb7c91a22e272cd1453b6",
+      "seconds": 17.25,
+      "axioms": {
+        "FriedlandBandClosure.first_of_packets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandBandClosure.second_of_packets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "RaisedFiniteFull",
+      "state": "verified cached object",
+      "objectSHA256": "ec4fbaf7dc4db91685b9ee3f9003eb7070843dece53c466e0452234e55715413"
+    },
+    {
+      "name": "RaisedCapPacking",
+      "state": "verified cached object",
+      "objectSHA256": "dd02da9bfeec772725e6ded2afeef70994860b0a80ee6d7837dd6b73d445ed3d"
+    },
+    {
+      "name": "RaisedCapGrid",
+      "state": "verified cached object",
+      "objectSHA256": "59a705e0d27c1749596bd4bd9aa248818737e5f4637cb577c960803b52219d2c"
+    },
+    {
+      "name": "FriedlandPositiveSquareSmall",
+      "state": "verified cached object",
+      "objectSHA256": "0268c63c057ee0616cb030b698521660a2bcae02ce0d356d5e1a8477d909a394"
+    },
+    {
+      "name": "FriedlandRaisedGrid",
+      "state": "verified cached object",
+      "objectSHA256": "aa2bc74adacefc5bf81e679160f06d47def57f8b479aa83a4c4d3b832db2f819"
+    },
+    {
+      "name": "FriedlandCorrectionCap",
+      "state": "verified cached object",
+      "objectSHA256": "75cf2caf196b42a3e5502084e45118157a9593cbf6816a1f414d5de21a7a6205"
+    },
+    {
+      "name": "FriedlandRaisedAllFull",
+      "state": "verified cached object",
+      "objectSHA256": "3b139e716787a1a4a7f123a6df8873f7d9e003d3bbe0fcc608bef51a6b4fd704"
+    },
+    {
+      "name": "RaisedFlexibleFull",
+      "state": "compiled",
+      "objectSHA256": "f842b3d98f429900a63d4493703f3bf521703bb0c3b995c03d89d5c67ab3da28",
+      "sourceSHA256": "b0f3ef63b35c9a7f8cc4f1a36812bf3fb2c624ba222ceb9de60a5ac3ca9fda72",
+      "seconds": 16.43,
+      "axioms": {
+        "FriedlandFinitePacking.all_six": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "RaisedAnalyticFixtures",
+      "state": "verified cached object",
+      "objectSHA256": "257594f6272f36ba8e5bbee82f74482704a2e2befb70ef171c7abdda4886f3c0"
+    },
+    {
+      "name": "RaisedTwoWitnesses",
+      "state": "compiled",
+      "objectSHA256": "5f838d0318d50626609aade226c87d3e39f4e7d5f11a1199db980652c728c6d7",
+      "sourceSHA256": "42a44eeda335e60b72de2bb809d1d8cb744adadc2241de665e0f3e1b667f6066",
+      "seconds": 4.54,
+      "axioms": {
+        "FriedlandMixedSplit.two_witnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "RaisedFourAnalytic",
+      "state": "compiled",
+      "objectSHA256": "359918abd01466a215c2a2565b80f06c2dbbd3ec101301260feb338e2013b6d9",
+      "sourceSHA256": "14248a0f29992d74c9d598b0b53e23bd820ca847c9ccb838ad49f2036b0cee55",
+      "seconds": 4.63,
+      "axioms": {
+        "FriedlandMixedSplit.all_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandPacketData",
+      "state": "verified cached object",
+      "objectSHA256": "984577ce83c73658d25e736b1ee1b6bb35327cddb27ce2bf3ce8c69db7a0c2ef"
+    },
+    {
+      "name": "RaisedFiniteCapJ7",
+      "state": "verified cached object",
+      "objectSHA256": "cd061b8e63356c115b7c06ffebeee8eaa005e67d3b2c641381eddfb9e48cfa0f"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1",
+      "state": "verified cached object",
+      "objectSHA256": "b857b1ebaff9775ad731091ce7f3840b18ba18ccf959f64954ad34e841d8ee52"
+    },
+    {
+      "name": "RaisedFiniteCapJ7Master",
+      "state": "verified cached object",
+      "objectSHA256": "894750b701e7af4b49ac288f1ba58891c7c8860a7271b7beff196a9ac1e492f8"
+    },
+    {
+      "name": "FriedlandSectorReflected",
+      "state": "verified cached object",
+      "objectSHA256": "de9965320f79022c176d9bddd32e5a3cbd2208855837a9ac56f80e750f6ee951"
+    },
+    {
+      "name": "FriedlandFixtureBlocks",
+      "state": "verified cached object",
+      "objectSHA256": "d871e47578381b1114e1cff9ecf2955dd42b2dbec57d7a473193e1cf0c5f6643"
+    },
+    {
+      "name": "FriedlandPacketPrefix",
+      "state": "verified cached object",
+      "objectSHA256": "90392b8fa196b6ec0334636fc37a38bb910b4a730f689f43ac3d10db062a6f94"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Weights",
+      "state": "verified cached object",
+      "objectSHA256": "451d5db52993d105bf4132a321fe481e2c446e75b389074f80e17923c9b8fada"
+    },
+    {
+      "name": "RaisedFiniteCapJ7MasterMeta",
+      "state": "verified cached object",
+      "objectSHA256": "384c3c23b6d959ce183e8d23684d548d98c62e27b4bc0a29d2cd9f0bf4d8f811"
+    },
+    {
+      "name": "FriedlandPackedProducts",
+      "state": "verified cached object",
+      "objectSHA256": "b42d4667e61ec7dfd10e79b305fa5535d970bfd6a6b16792258adc81d058abbc"
+    },
+    {
+      "name": "RaisedFiniteCapJ7PackedDots",
+      "state": "verified cached object",
+      "objectSHA256": "82d2f692156dea7d281cf0f5a1f77c057068ca796dc28663438ef557fded2494"
+    },
+    {
+      "name": "FriedlandWordTranspose",
+      "state": "verified cached object",
+      "objectSHA256": "a7a7f29e07e64c7165136ee8572eff4027764bdadae04ba7a8b3dba751720127"
+    },
+    {
+      "name": "RaisedFiniteCapJ7PackedColumns",
+      "state": "verified cached object",
+      "objectSHA256": "c2080735c729b62d21939992fc761fc91938549f083342d39697a1d9694b0a92"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Reads",
+      "state": "verified cached object",
+      "objectSHA256": "5678e3208117aaec1393ec5e4bcbf38c7661193afa554b29ca5210af9ba7a468"
+    },
+    {
+      "name": "FriedlandCapPackedDefs",
+      "state": "verified cached object",
+      "objectSHA256": "997d9102e9d01cf38d99b82bfe71326c8b3523ed18cdea5bb810ba44bbc470f4"
+    },
+    {
+      "name": "FriedlandCapPackedSound",
+      "state": "verified cached object",
+      "objectSHA256": "961c7f81e5cd89f79ffde201ee836a37ee57cbbbc06f1a13da80f681bfc933cb"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals0",
+      "state": "verified cached object",
+      "objectSHA256": "dd3b65c2b7872a0780e1330d22dc01669a5e80636449375f4ac0cd826aa3a4a0"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals8",
+      "state": "verified cached object",
+      "objectSHA256": "f5fed58678dd9db9ab22bae25b0199705f0c236ddcdea7a7eda0883ff0f5a8bf"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals16",
+      "state": "verified cached object",
+      "objectSHA256": "f2a7948cf1d1c135e183590b03754ba0882a9ba65f8f8fced435d12c92369705"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals24",
+      "state": "verified cached object",
+      "objectSHA256": "2bdf5be0f3c54cac2bc1d50f5995e50e0ab037953847573233cd6167f888eeab"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals32",
+      "state": "verified cached object",
+      "objectSHA256": "35a26fe4cf3ce5fa3bd83afed169b259d0859447830bb7af3c582a9d3dcc13c5"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals40",
+      "state": "verified cached object",
+      "objectSHA256": "dad82b8a2a6794e1fe3d399563bd56517ed8a28a4dda44251ca1b03ea65e823c"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals48",
+      "state": "verified cached object",
+      "objectSHA256": "df98754c9d046cb607f8ea15ab323fe93933ff91439fe994f6ad8c016730f69f"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals56",
+      "state": "verified cached object",
+      "objectSHA256": "b7af3d011e901529ccfaacedc6ed401d53d3b13536650c23674a580a5bb66585"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals64",
+      "state": "verified cached object",
+      "objectSHA256": "52a857c7e188526e9a2d4d9c1247fa2df25199cd952dfda81ca4a1742b617446"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals72",
+      "state": "verified cached object",
+      "objectSHA256": "a76920be03c1bb4334d4fefab118696953876a31a4d5e06d04e364d7108bda52"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals80",
+      "state": "verified cached object",
+      "objectSHA256": "4b01a0a4788d4a1118094e8a16f9f91e7129e2e71dc7201caef2fba25b701196"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals88",
+      "state": "verified cached object",
+      "objectSHA256": "0008fd227cbba04e9f602bd06f905366cc41ff5a70a5c6ceb88875ce49d7ff3e"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals96",
+      "state": "verified cached object",
+      "objectSHA256": "995f991cda371e3d5132989ec530709b1697e2bcc8be96fe6d50a1630e26260f"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals104",
+      "state": "verified cached object",
+      "objectSHA256": "4606c50927c8f39d1339fd879798508d7d18170d514962768d504246b46dcbb4"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals112",
+      "state": "verified cached object",
+      "objectSHA256": "34fcc523f4b614a1e8ba953c13959eb3189a7f0ed9f6ce11152bd151981725f4"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals120",
+      "state": "verified cached object",
+      "objectSHA256": "be7424173e5dddd78b63260190da74197810cb5d21834f1ebf2944e724afbf29"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals128",
+      "state": "verified cached object",
+      "objectSHA256": "1d95e0cf1f4f9a1c8f465245c78ca18935b03e3ef9ca02cb05879b81b344d550"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals136",
+      "state": "verified cached object",
+      "objectSHA256": "029b2f4af1648c801570d75b78200fa63c1340c6c79a555e21c7d589fe94fa37"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals144",
+      "state": "verified cached object",
+      "objectSHA256": "ed2cb06aba632b4edd7e9aee2be5745dab479953477f30b360f5b2844c120fe5"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals",
+      "state": "verified cached object",
+      "objectSHA256": "3e95a19e0a02e464a0029b4a39b596e29654e9e859cfb3d1d913bb84c78c4b9e"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Rows",
+      "state": "verified cached object",
+      "objectSHA256": "05fbb44ece0e97ec0845978fff0918db5e97db891ec1395b956f7b751503f8fa"
+    },
+    {
+      "name": "FriedlandPackedTiles",
+      "state": "verified cached object",
+      "objectSHA256": "39aca165f6904aba7771c039c9261f577f017568ea6335a131de13232583f377"
+    },
+    {
+      "name": "FriedlandPackedRanges",
+      "state": "verified cached object",
+      "objectSHA256": "961287d9725bbd74d5ca0085d098a4281142ff25dd00854483fa174bb51d41cd"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1PhysicalRows",
+      "state": "verified cached object",
+      "objectSHA256": "848504cc06f9e2d9a978ba1e1319e9007636c0ebb8bba08417134d49e1ea10bf"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles0",
+      "state": "verified cached object",
+      "objectSHA256": "ebdb50ce8ba0fd8847c308a51f8b653e84844d6e8425033ea81e64ed3455b619"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles256",
+      "state": "verified cached object",
+      "objectSHA256": "d43f71f0d4689ff3edb5ff1470a19823d5a2229745ba061fd7e4520f49eab02f"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles512",
+      "state": "verified cached object",
+      "objectSHA256": "4f150399f2e6bd006119e5aaee90e47d7d012b62367dce89bb8bb2cf7c9eaedc"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles768",
+      "state": "verified cached object",
+      "objectSHA256": "1afe93612c557fabe9a039e66c40cb59a77182477f477c8e3aea3e7be90f3c44"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1024",
+      "state": "verified cached object",
+      "objectSHA256": "79f3ea906687ae1eb22c644f299999a950d08d4c462856f335086e1e75ff670d"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1280",
+      "state": "verified cached object",
+      "objectSHA256": "b70a64fd163123b2b2740dc9d62c7f7121322f31edc5aafc9e0ccd5b0fd414b7"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1536",
+      "state": "verified cached object",
+      "objectSHA256": "26790905936586ebb9ccf600ffd7425f82845e19e03c3d0eb606bb3d64b541cc"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1792",
+      "state": "verified cached object",
+      "objectSHA256": "a1e142322d50a73d1877c54491708a3bc04b5d06b5b54bcee65f2345459d1753"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles2048",
+      "state": "verified cached object",
+      "objectSHA256": "77fa5f1722bb24629767565c04360b052538dca31e0998a90023ced1a2f61656"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Global",
+      "state": "verified cached object",
+      "objectSHA256": "8094aeebb80cb5af17988bc19f638904cd0d65aaea296f5c9b3b63a32dd4794b"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Ranks",
+      "state": "compiled",
+      "objectSHA256": "ee48b10dc3e8d175e0ee76bf56ee5c00a1045e8e29ee2a79d7275906039990dc",
+      "sourceSHA256": "c255a19f04454ab31a5b626dedb833af19cca7bdea6cbadb948e42117b25f2b5",
+      "seconds": 4.04,
+      "axioms": {
+        "RaisedFiniteCapJ7A1Ranks.localKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RaisedFiniteCapJ7A1Ranks.globalKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandPacketLogic",
+      "state": "verified cached object",
+      "objectSHA256": "ea9d7f12fb1e6baea0b5a005b54127557dbfa3c8576feab20eeb04661f8b52d5"
+    },
+    {
+      "name": "FriedlandFiniteJ7A1Cap",
+      "state": "compiled",
+      "objectSHA256": "d83fe42c479b1dacf2b10e897a21f41f71dda7659c8b493590e0fd4a766e40ad",
+      "sourceSHA256": "418d1d98791cc917620c4f243721690d5afb5f415b9fb9ea2f77b7fdfa692c27",
+      "seconds": 4.05,
+      "axioms": {
+        "FriedlandFiniteJ7A1Cap.verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "RaisedFiniteCapD2J7",
+      "state": "verified cached object",
+      "objectSHA256": "13ab30d578139edc8b7be9705981a64494d9ca42bb5426a7552f1e1b0241580e"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1",
+      "state": "verified cached object",
+      "objectSHA256": "abc4e9c6bf7875edc9ae43d4259296832238035242fc9f2fe6486ff7a01f5c78"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Products",
+      "state": "verified cached object",
+      "objectSHA256": "4f497d5a667bf94786c457cdac3e1fc99e635c1536399882767e85bbb79fec40"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Meta",
+      "state": "verified cached object",
+      "objectSHA256": "76c414d6e32547cc0cd70d5c1766b6016624c430934ba9a353325b7dfb481667"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1PackedColumns",
+      "state": "verified cached object",
+      "objectSHA256": "6aa313cc8f376f33a7d36f797067057df22066b6a32022d3a7d159f606766c7e"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1FastReads",
+      "state": "verified cached object",
+      "objectSHA256": "b9786808aed5aab90b96b5dd3b3d651c3c2130c58c354c491c5d73bc113c4c2a"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals0",
+      "state": "verified cached object",
+      "objectSHA256": "0c85e1114c5ae16b7f827b783e5b5e0d41a00ff67af97e333ba61f17deed80b3"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals8",
+      "state": "verified cached object",
+      "objectSHA256": "23d11172af86783f001736df35b40aa9df33a69d9bb7496b8b1cdb9a237f2f38"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals16",
+      "state": "verified cached object",
+      "objectSHA256": "9e29aac4b87837a52b100c5c5e5e735a5184abb5694827142ef154112b20849a"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals24",
+      "state": "verified cached object",
+      "objectSHA256": "7e23f5796c1cd1ebb55b9d11e29694e0a1d5e6c62f98140526237820d55524d6"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals32",
+      "state": "verified cached object",
+      "objectSHA256": "286e2054c4f4de009d6e6c213c1b89660d9e5c4c778c0ed936cbfd2ba8ac525d"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals40",
+      "state": "verified cached object",
+      "objectSHA256": "6ddb030064a0fe359faaf353caf7d597636ebaa0f49897e542fcab380a9d561b"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals48",
+      "state": "verified cached object",
+      "objectSHA256": "6cb921a21f1157d125d55e17039a7e0f1721295457ada41c272ba43c0782b2a7"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals56",
+      "state": "verified cached object",
+      "objectSHA256": "d10f4588dac34f77f74574ddee4f56262feada4827a33e2e474bdcd6b564b459"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals64",
+      "state": "verified cached object",
+      "objectSHA256": "c15926fa2ce7a18644e50c539425b861827f4d212289ae9fb545aefa147ce32b"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals72",
+      "state": "verified cached object",
+      "objectSHA256": "ec26e538422fb677aa6dbe2b7372b37991ded8befb26e964a6154a1a09b162ed"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals",
+      "state": "verified cached object",
+      "objectSHA256": "6cc73f560529385f44a926b8822d7dd034e512baeb4a0f02ea9dc6e71c0ebc4c"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Rows",
+      "state": "verified cached object",
+      "objectSHA256": "7fbe7a05442603e9c2eac9b8c3db949ef92e0521500809ced582445ca4e15928"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1PhysicalRows",
+      "state": "verified cached object",
+      "objectSHA256": "4262b3c0b19d12520ced0cfe1f1423d3552e6d2f09ccd3dcfad0cf3e2213beee"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles0",
+      "state": "verified cached object",
+      "objectSHA256": "ecfee84b214b70423f37bc9c38dc87ad736f191f45df2454f94c352d4dec2597"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles256",
+      "state": "verified cached object",
+      "objectSHA256": "5ade1f45bd15794996e3678a51a82505912c1b60276bec00728d8decd2d8698b"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles512",
+      "state": "verified cached object",
+      "objectSHA256": "8f7598b0f7f929c9b98153243cdcc7b30ae1bbdeaeb87459fcfb405d990a3516"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles768",
+      "state": "verified cached object",
+      "objectSHA256": "5674f814602310bef54651842fafe55cec673a96eee379c1d87fd06e67e47b40"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles1024",
+      "state": "verified cached object",
+      "objectSHA256": "9afdf4ba2babac74bf7ae166f3b6e6729674020b82444d9b16c9a005c78c06c9"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Global",
+      "state": "verified cached object",
+      "objectSHA256": "217f376eb83f0a7fb603bc63d86efeb5fdc44d59dd741d10d7266eab74160b9b"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Ranks",
+      "state": "compiled",
+      "objectSHA256": "4ae01cf02cd0afdd45bc4587cba509da598dfbf483ea1293edc573e16d6c0a74",
+      "sourceSHA256": "db72ffa94bb632310763902cd2ced3b43db6b847fa0138f8a57786ad3d96b3e1",
+      "seconds": 3.98,
+      "axioms": {
+        "RaisedFiniteCapD2J7A1Ranks.localKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RaisedFiniteCapD2J7A1Ranks.globalKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandFiniteD2J7A1Cap",
+      "state": "compiled",
+      "objectSHA256": "70f03a8f2816368fd87076f6031f8bb5b549cb98af6e76042302d0301c341dd3",
+      "sourceSHA256": "556cd109393dc26d3b03a3a32f2596fc7c2d1f2f3c402646bbe9e8af89175999",
+      "seconds": 4.22,
+      "axioms": {
+        "FriedlandFiniteD2J7A1Cap.verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "RaisedTwoSliceUnbalanced",
+      "state": "verified cached object",
+      "objectSHA256": "0755930930ef4d484e96399382913264ded02495c949a8bae22a1ea7b585025f"
+    },
+    {
+      "name": "FriedlandThreeSliceBand",
+      "state": "compiled",
+      "objectSHA256": "887c8be8361276b9486f7d3f8094607187dad12c24a2977098d056e4545002e7",
+      "sourceSHA256": "381fdce6f690662fbd63463a819987b0da8fc397ed8d5fc9782a902da3c71fe2",
+      "seconds": 4.36,
+      "axioms": {
+        "FriedlandThreeSliceBand.packets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThreeSliceBand.first": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThreeSliceBand.second": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThreeSliceBand.band": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThreeSliceBand.all_raised_widths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "compiled": 9,
+  "cached": 199,
+  "elapsedSeconds": 64.06,
+  "sourceManifestSHA256": "6d921695f2228bd84a81818edfd3467d979949df997155bfe99264a3b0963115",
+  "driverSHA256": "acbf214b1fdd2d5fb8aa935d4899d0bbcdc9a645fed917a7eb67ecf1d33d04f0",
+  "allObjectsMatched": true
+}

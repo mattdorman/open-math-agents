@@ -1,6 +1,11 @@
 # Friedland tensor rank handoff
 
-Matt Dorman · 2 December 2026
+Matt Dorman · 3 December 2026
+
+The proof now covers a three-slice band. For
+`T(b) = floor(43(b+8)/5)`, each of `T(b)`, `T(b)+1` and `T(b)+2`
+has the dimension-count generic rank throughout its critical range.
+[Three-slice theorem and replay](cyclic-ranges/continuation/above-two-fifths/line/README.md)
 
 Lean proves the generic complex rank for every format on the fixed line
 **10 × b × floor(43(b+8)/5)**. At every critical middle width **b ≥ 193**

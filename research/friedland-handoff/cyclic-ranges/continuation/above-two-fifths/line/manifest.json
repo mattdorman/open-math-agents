@@ -1,0 +1,3111 @@
+{
+  "entry": "FriedlandThreeSliceBand.band",
+  "priorCommit": "69b084b3ec7af6f14de3880c74917b8d5717fb8a",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "archive": "finite-rank-sources.tar.gz",
+  "archiveSHA256": "67ad6d5519775674f2883f28f3114cf17e2b55ce2a54283ebc35d51ecfe9387c",
+  "modules": [
+    {
+      "name": "FriedlandTwoFifthsPropagation",
+      "sourceSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "objectSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+      "bytes": 1306746,
+      "imports": [],
+      "audits": [
+        "FriedlandPeriod120.price",
+        "FriedlandPeriod120.rank",
+        "FriedlandPeriod120.one_below",
+        "FriedlandPeriod120.four_residual",
+        "FriedlandPeriod120.partition"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/propagation/FriedlandTwoFifthsPropagation.lean"
+    },
+    {
+      "name": "FriedlandMultiway",
+      "sourceSHA256": "d5e4ba9409178c7ef7881704d36168a8c9e004c9dcb7cade72e6e264bdf0b62f",
+      "objectSHA256": "03ba2bd3921a16993cdf6cb5944754d565ab56ba8ca2cfed8593774bd772e3a4",
+      "bytes": 5689,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandMultiway.max_credit",
+        "FriedlandMultiway.transfer"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/multiway/release/FriedlandMultiway.lean"
+    },
+    {
+      "name": "RaisedResidualGeometry",
+      "sourceSHA256": "4877b97b4b24e9219098ac6133d72e69e8c3dcb844ab762a587b3bf72d354ce0",
+      "objectSHA256": "8761ef4604674a61a4b6b66aff15ba0a05cf70e2808c7ae0e9c9733ef332ec5d",
+      "bytes": 6966,
+      "imports": [
+        "FriedlandMultiway"
+      ],
+      "audits": [
+        "FriedlandRaisedResidual.seed",
+        "FriedlandRaisedResidual.right",
+        "FriedlandRaisedResidual.step",
+        "FriedlandRaisedResidual.assemble"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedResidualGeometry.lean"
+    },
+    {
+      "name": "FriedlandFinalArithmetic",
+      "sourceSHA256": "b95e1cc91242ad5790a76d67228fb983205a7a7b8e24e546c11228e6277c2708",
+      "objectSHA256": "4f4f3830daedd6ff3612eb1b6b6e78c0da572af08cf26c41dab6e3cc26bf3bf7",
+      "bytes": 1895,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandCompleteLine.count_eq",
+        "FriedlandCompleteLine.count_period"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandFinalArithmetic.lean"
+    },
+    {
+      "name": "RaisedRayArithmetic",
+      "sourceSHA256": "9f2b826b541aa779b2d83acb727d5b4158a19aaa249f2b2edad9f1544bafd54f",
+      "objectSHA256": "cdc72a56194ae3cf8f227c38ffd656c5dbdddf2f8ce99d59463a9c0eab9a9328",
+      "bytes": 6683,
+      "imports": [
+        "FriedlandFinalArithmetic"
+      ],
+      "audits": [
+        "FriedlandRaised.critical_iff",
+        "FriedlandRaised.all_counts",
+        "FriedlandRaised.all_jumps",
+        "FriedlandRaised.period",
+        "FriedlandRaised.coordinates"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/arithmetic/RaisedRayArithmetic.lean"
+    },
+    {
+      "name": "RaisedBandArithmetic",
+      "sourceSHA256": "94e793323d88cc849b99adec3da4b7dd25966c63ad5152a658252b3498ad9761",
+      "objectSHA256": "b82156e29cb30cf58e18b3a35cdce102d5b2efe937e732a07d9c5c45a0dbb390",
+      "bytes": 5879,
+      "imports": [
+        "RaisedRayArithmetic"
+      ],
+      "audits": [
+        "FriedlandRaised.extra_budget",
+        "FriedlandRaised.same_band",
+        "FriedlandRaised.all_shifts",
+        "FriedlandRaised.linear_threshold"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/arithmetic/RaisedBandArithmetic.lean"
+    },
+    {
+      "name": "RaisedSeedCoordinates",
+      "sourceSHA256": "e9893decf454c65aafd9addbfab95f3b9f1d0df5a03f632c6adf892fa13b1c15",
+      "objectSHA256": "3379c878ccac881841df4c12c048360875aa80e9fa753a4785f8b8d6f9f1982a",
+      "bytes": 6042,
+      "imports": [
+        "RaisedBandArithmetic"
+      ],
+      "audits": [
+        "FriedlandRaised.seed_data",
+        "FriedlandRaised.from_seed",
+        "FriedlandRaised.partial_data",
+        "FriedlandRaised.partial_tail",
+        "FriedlandRaised.last_bad_group_count"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/arithmetic/RaisedSeedCoordinates.lean"
+    },
+    {
+      "name": "RaisedTwoSliceCoordinates",
+      "sourceSHA256": "2f745c90ebb781b6366438f3656321de755a2deac0eda9b28612914125f08a58",
+      "objectSHA256": "6968282664609e8e1636559fec60173b0136cfd244ac8506705d69b719d3b32c",
+      "bytes": 12391,
+      "imports": [
+        "RaisedSeedCoordinates"
+      ],
+      "audits": [
+        "FriedlandRaisedTwo.all_counts_two",
+        "FriedlandRaisedTwo.price_eq",
+        "FriedlandRaisedTwo.coordinates",
+        "FriedlandRaisedTwo.partial_balance",
+        "FriedlandRaisedTwo.partial_budget",
+        "FriedlandRaisedTwo.shift_two",
+        "FriedlandRaisedTwo.initial_height",
+        "FriedlandRaisedTwo.predecessor",
+        "FriedlandRaisedTwo.second_tally"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/arithmetic/RaisedTwoSliceCoordinates.lean"
+    },
+    {
+      "name": "Sector71Data",
+      "sourceSHA256": "6acb2dd76148de9a39f23cd98fd92198a6a973dc292494d541310b28762a0b84",
+      "objectSHA256": "44bcc51e6c0d4c5fe456de29b85b6cc1b97e4a7d91b85a10e1881bd4e993ca44",
+      "bytes": 144267,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71Data.lean"
+    },
+    {
+      "name": "Gap430Blocks",
+      "sourceSHA256": "de16bb87fa4ff59e2b8a8032ada4506acda4956e647585ca29c833de37d782cc",
+      "objectSHA256": "a4d21c2a57bd3a45e599cca3b9620317a0a246a1d415065be1ef71fa15ae7714",
+      "bytes": 6470,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandGap430.packet_lift",
+        "FriedlandGap430.rank_of_packet"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/Gap430Blocks.lean"
+    },
+    {
+      "name": "MixedCapKernel",
+      "sourceSHA256": "8374571c4cb6c9c62d3add301de6b4be8454a6b6147a1cbec29c1d7beb6a0904",
+      "objectSHA256": "369dfee1e1ff8bd5be74b9a8fef5563765e34a9512cb92b0207399b222f16267",
+      "bytes": 747,
+      "imports": [
+        "Gap430Blocks"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapKernel.lean"
+    },
+    {
+      "name": "SectorStarGeometry",
+      "sourceSHA256": "b03741b46dda13c3d21a39b21c058ca944a13b4c51acb1753369c0b17548ed7c",
+      "objectSHA256": "cee0388c599d6c8fc9c32c58c4051b0f64fc646d002945e8bcb73fe7589b8237",
+      "bytes": 4978,
+      "imports": [
+        "MixedCapKernel"
+      ],
+      "audits": [
+        "FriedlandSectorStar.of_reduced"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/SectorStarGeometry.lean"
+    },
+    {
+      "name": "FriedlandBinaryRows",
+      "sourceSHA256": "68336e013647f28735edc031a48ff3ab84574bded374fd6afa530135808eb4af",
+      "objectSHA256": "14289686c72c0a7c25b42f307c7020a2327d74f8316673fc127d401cd4a7d6fb",
+      "bytes": 4327,
+      "imports": [],
+      "audits": [
+        "FriedlandBinaryRows.rowZero"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandBinaryRows.lean"
+    },
+    {
+      "name": "Sector71Logic",
+      "sourceSHA256": "51c40dc5adc4c573b72e3e86b78293e7a21389cbbe7d1548497d3112890ae88a",
+      "objectSHA256": "d7baf24053f69ced3d81ccdff6c4c932a0e5f232b41b301508cb562317df36ab",
+      "bytes": 14148,
+      "imports": [
+        "Sector71Data",
+        "SectorStarGeometry",
+        "FriedlandBinaryRows"
+      ],
+      "audits": [
+        "FriedlandSector71Logic.reduced"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71Logic.lean"
+    },
+    {
+      "name": "Sector71ReadTools",
+      "sourceSHA256": "1c026805a17807ba3d7c16c39ead13dc89dd7b6d4bf0d3826d3278f6b830b8f6",
+      "objectSHA256": "eb564a747029dcb074b534a472de3255b806e4dbb35190ccacd4af0c3e75ba58",
+      "bytes": 676,
+      "imports": [
+        "Sector71Data",
+        "FriedlandBinaryRows"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71ReadTools.lean"
+    },
+    {
+      "name": "Sector71SimpleReads",
+      "sourceSHA256": "cfe3f557c0562f9f9a91b4c547ea599d7bbd6769861660dd20fe8984f4998b1d",
+      "objectSHA256": "3e28e5d866cdcc020c1ec1a193d005ad304c4ea2101a82ec491044a553ca6197",
+      "bytes": 35473,
+      "imports": [
+        "Sector71ReadTools"
+      ],
+      "audits": [
+        "FriedlandSector71Readbacks.sampleBits",
+        "FriedlandSector71Readbacks.extraBits",
+        "FriedlandSector71Readbacks.groupBits",
+        "FriedlandSector71Readbacks.freeBound",
+        "FriedlandSector71Readbacks.basisFree",
+        "FriedlandSector71Readbacks.columnBits",
+        "FriedlandSector71Readbacks.weightBits",
+        "FriedlandSector71Readbacks.charBits",
+        "FriedlandSector71Readbacks.commonBound"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71SimpleReads.lean"
+    },
+    {
+      "name": "MixedCapParity",
+      "sourceSHA256": "8f611b6f8b332148b9f24f2cd608a7b0b4d3fc9be71088714c4babace96a5fc3",
+      "objectSHA256": "c040e6d3a17c77642cfde0f2c0af0581b328f1d7f54076e26e0afc7d40150d85",
+      "bytes": 2544,
+      "imports": [
+        "FriedlandBinaryRows"
+      ],
+      "audits": [
+        "FriedlandMixedReadbacks.dot_sound"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapParity.lean"
+    },
+    {
+      "name": "Sector71LocalKills",
+      "sourceSHA256": "d6f3a6a31acfab5d8da0cef9fd7b9035de57656ceb899aa72f2aa39bd1e618f2",
+      "objectSHA256": "253527f8f1438c26c62ab72336e374ed24edf336bf66cfe428f0b0641b216a64",
+      "bytes": 18947,
+      "imports": [
+        "Sector71ReadTools",
+        "MixedCapParity"
+      ],
+      "audits": [
+        "FriedlandSector71Readbacks.basisKills"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71LocalKills.lean"
+    },
+    {
+      "name": "Sector71Readbacks",
+      "sourceSHA256": "9a61c29066398e8d6a08f4bbb9b8e81f15b2bed8eb7293375ab2d52dc1ed6657",
+      "objectSHA256": "0354c19cb95706d4a2e161574d01f30c4521d0a545c330f34dbb33787a7f4e43",
+      "bytes": 446,
+      "imports": [
+        "Sector71Logic",
+        "Sector71SimpleReads",
+        "Sector71LocalKills"
+      ],
+      "audits": [
+        "FriedlandSector71Readbacks.verified"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71Readbacks.lean"
+    },
+    {
+      "name": "FriedlandPackedDefs",
+      "sourceSHA256": "e1ddf66a9e59130d57c58b76e116b77737f85dfc919e13f25b776a31179ae34b",
+      "objectSHA256": "d663cab704acfe10188b15af6a2629570df84cad5d0093015467d3fccadd7738",
+      "bytes": 560,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandPackedDefs.lean"
+    },
+    {
+      "name": "Sector71PackedInverses",
+      "sourceSHA256": "bdd901bffec66db510e0a72c7d2f74ec346819edc89bdd611f907e1b25545f4e",
+      "objectSHA256": "0a8996f4ea4aa603f5da79dfe9eae888d34a16a5d862f6ae21b1db70eb5cbf35",
+      "bytes": 136247,
+      "imports": [
+        "FriedlandPackedDefs",
+        "Sector71Data"
+      ],
+      "audits": [
+        "FriedlandSector71Packed.freshPacked",
+        "FriedlandSector71Packed.globalPacked"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71PackedInverses.lean"
+    },
+    {
+      "name": "MixedCapData",
+      "sourceSHA256": "bf104912554949d5f1433f3c93ca85a87ac525592df4976876a05b327e61b7e5",
+      "objectSHA256": "cc3922959a11fc771fd39202ca9260486e112a6b244010459eb082eefba5a6f6",
+      "bytes": 144073,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapData.lean"
+    },
+    {
+      "name": "MixedCapReadTools",
+      "sourceSHA256": "5fa59b5fcfb8ffd922bde5306092256dbf7789ffb41305947d38dd4b7ab7614c",
+      "objectSHA256": "7b6cb2db3ba22ded8ec7001ea55e5373d5f254bc20794653943cdb73a3002ea9",
+      "bytes": 667,
+      "imports": [
+        "MixedCapData",
+        "FriedlandBinaryRows"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapReadTools.lean"
+    },
+    {
+      "name": "Sector71PackedMatches",
+      "sourceSHA256": "bf85f5d866ed3b6410625bdbc1f27b9c2a836c0e63712bd936f6d9be1e6050d9",
+      "objectSHA256": "ef39b5643014cb87924394ca0c8d1c8fd29a7400f40dac834acb75b039c0f867",
+      "bytes": 2894,
+      "imports": [
+        "MixedCapData",
+        "Sector71Data",
+        "MixedCapReadTools"
+      ],
+      "audits": [
+        "FriedlandSector71Packed.oldRows"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/Sector71PackedMatches.lean"
+    },
+    {
+      "name": "FriedlandMixedRankData",
+      "sourceSHA256": "e0d9d6a229a316bb79e49f8cc79402e28ec6932e42d79d4e84f51200a5c719f7",
+      "objectSHA256": "3e6af00f3f10bddec6b69f5ceee6b9e1b5ad8bf208e03fa217f861cfc2a4acac",
+      "bytes": 2077,
+      "imports": [
+        "FriedlandPackedDefs",
+        "MixedCapData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRankData.lean"
+    },
+    {
+      "name": "FriedlandMixedRank00",
+      "sourceSHA256": "82503a3b404102a62f21527902bf149584f9bd2ae4ff0b6188e4cc3606a959eb",
+      "objectSHA256": "e43d7fb2a77991482c61e49e0e0ee8b56844417eb90c2284da0f841dbfdd9c10",
+      "bytes": 259267,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank00.lean"
+    },
+    {
+      "name": "FriedlandMixedRank01",
+      "sourceSHA256": "472f680dbb2f34eac9163bfd762ac2b459350ff8580a75131245e720e243302e",
+      "objectSHA256": "f1fa857799d3942bbca9ba6081644e1664a6639a528e6b1d2a203854cb7ae338",
+      "bytes": 259706,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank01.lean"
+    },
+    {
+      "name": "FriedlandMixedRank02",
+      "sourceSHA256": "ec4fec3945ce13766b4dc88d0ddd6c5e8033ea8c424f1867bdc2084510dcc4e0",
+      "objectSHA256": "de1d75ecc52a849276a32ea8cfa8ac32653a9989663b60edf811dd6794708a07",
+      "bytes": 259794,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank02.lean"
+    },
+    {
+      "name": "FriedlandMixedRank03",
+      "sourceSHA256": "e55a978cd28288729126cb0580da3a7e0de3ce25c35e3fb3650551ed700c43e6",
+      "objectSHA256": "f965e0e37e9bcea5925a9d68774b46ce6829de54cd2a24976860d24f7e9dc7ea",
+      "bytes": 259657,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank03.lean"
+    },
+    {
+      "name": "FriedlandMixedRank04",
+      "sourceSHA256": "1a8299ee7e3ad2a6a0323faa0212b065092b9a9dd742e9b67f3b78111c4436c1",
+      "objectSHA256": "73897f6981c9d57cda3a51d3b72f889bd07849b4b0c576fb7cea36d7cf02e901",
+      "bytes": 259686,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank04.lean"
+    },
+    {
+      "name": "FriedlandMixedRank05",
+      "sourceSHA256": "579ca8329174e55d67ef7306491f4ad287a95cdcca059f63f93bbcd7044ac5c7",
+      "objectSHA256": "68b8f8d7e73ce33489c25fc46708903763ad9e812301d375e90ed07d8138c85c",
+      "bytes": 259767,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank05.lean"
+    },
+    {
+      "name": "FriedlandMixedRank06",
+      "sourceSHA256": "e698df6dd77dfc2a60ce0d42aa8503c8627464df4fdbf7dc915984ba37726d08",
+      "objectSHA256": "04ff47254bd2a17fc65ba910498028a14217d8bf9b9a2f4af2ef633667ad6edf",
+      "bytes": 260182,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank06.lean"
+    },
+    {
+      "name": "FriedlandMixedRank07",
+      "sourceSHA256": "32f1f9c81227578f34e61ed18404c87a96b9e2faba263451e0a294f9e978e29d",
+      "objectSHA256": "4377692f3aeb56ad1b5a3c664a46e74abbc60852e8094a4f7912fe3ea3bb7122",
+      "bytes": 260399,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank07.lean"
+    },
+    {
+      "name": "FriedlandMixedRank08",
+      "sourceSHA256": "4ceea03a21f9c744b2dd1bdb8b20cb01dc8a3b6627a3bef8f36cd645e73a1d2f",
+      "objectSHA256": "192428dbd4c21cb224e6592b29225be173563ec744deeddcffb7fce3222a5d46",
+      "bytes": 260282,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank08.lean"
+    },
+    {
+      "name": "FriedlandMixedRank09",
+      "sourceSHA256": "88db25b4f73499ee2254cf283e8e4cfc19ba7792080c56051aa3d68b58bb4074",
+      "objectSHA256": "14226ab4017bdcaa61870c021461f7398bc564f48f47bff7bb9d8aaab9fb7cad",
+      "bytes": 255531,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank09.lean"
+    },
+    {
+      "name": "FriedlandMixedRank10",
+      "sourceSHA256": "890540bcd56037dbb9635629ec1dbb844a52539e9b5332edbfc85db8d48ea2f6",
+      "objectSHA256": "b3d7f2f9f59b15301d3302cf208edc25f47b4eaa8d6dfd5602295e8895b3a0c7",
+      "bytes": 253520,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank10.lean"
+    },
+    {
+      "name": "FriedlandMixedRank11",
+      "sourceSHA256": "3a3eff59dd14c28159655b85bd031dfd1c3faab59dfd7bf9c961be5b1b8294e4",
+      "objectSHA256": "1853c407bb65f5075a4c7b5ec5bfd23c27e883f6809f72b52844082dcc8d8a74",
+      "bytes": 253622,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank11.lean"
+    },
+    {
+      "name": "FriedlandMixedRank12",
+      "sourceSHA256": "b7e555e499e55e18ad46d69ce3b0da238b586a7a687d7607fff59a4ca29783e3",
+      "objectSHA256": "d6624ba3d5f0ec14508cb27fae0506ed731f229cbd9f19d6d951264e07eecafc",
+      "bytes": 16104,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRank12.lean"
+    },
+    {
+      "name": "FriedlandMixedGlobalRank",
+      "sourceSHA256": "ef9de8b9fda12b3fafb76b372d0df54a7f0e486c3b9510dd929ab067992d6c99",
+      "objectSHA256": "c35ffe229e6008b56320ec1c026c7875dbc36893d8d4888bcb6e7d37d5005a46",
+      "bytes": 116876,
+      "imports": [
+        "FriedlandMixedRankData"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedGlobalRank.lean"
+    },
+    {
+      "name": "FriedlandPackedRows",
+      "sourceSHA256": "baac4a367062c6a15a45b807a08924f871ff41d0ff2b4f0ee28c4cfc814b99f3",
+      "objectSHA256": "c20756867e2442a2462d170313757aea6ce22537a509bc57bd369d6fdf4e22a3",
+      "bytes": 6590,
+      "imports": [
+        "FriedlandBinaryRows",
+        "FriedlandPackedDefs"
+      ],
+      "audits": [
+        "FriedlandPackedRows.selector_digit",
+        "FriedlandPackedRows.component_zero",
+        "FriedlandPackedRows.kernel_of_packed"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandPackedRows.lean"
+    },
+    {
+      "name": "FriedlandPackedDiagonal",
+      "sourceSHA256": "c58b1719b2318d88c2f90815d66ea6302692ea88f68f33930b01b6033bdd01e5",
+      "objectSHA256": "b564bc3b39115b7123cf27f742a55adb9520ab85d156096dd4f476a2cd3b31e1",
+      "bytes": 2551,
+      "imports": [
+        "FriedlandPackedRows"
+      ],
+      "audits": [
+        "FriedlandPackedRows.diagonal_digit",
+        "FriedlandPackedRows.kernel_of_diagonal"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandPackedDiagonal.lean"
+    },
+    {
+      "name": "FriedlandMixedRanks",
+      "sourceSHA256": "cdac709e18ac5c56deb8c74205601b548da7830705016420fcecc75a9231b987",
+      "objectSHA256": "541e63ea244c49473e669dd581330c96ce870b657bbfc6f57965029dc69e14f6",
+      "bytes": 5297,
+      "imports": [
+        "FriedlandMixedRank00",
+        "FriedlandMixedRank01",
+        "FriedlandMixedRank02",
+        "FriedlandMixedRank03",
+        "FriedlandMixedRank04",
+        "FriedlandMixedRank05",
+        "FriedlandMixedRank06",
+        "FriedlandMixedRank07",
+        "FriedlandMixedRank08",
+        "FriedlandMixedRank09",
+        "FriedlandMixedRank10",
+        "FriedlandMixedRank11",
+        "FriedlandMixedRank12",
+        "FriedlandMixedGlobalRank",
+        "FriedlandPackedDiagonal"
+      ],
+      "audits": [
+        "FriedlandMixedRanks.localKernel",
+        "FriedlandMixedRanks.globalKernel"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandMixedRanks.lean"
+    },
+    {
+      "name": "FriedlandSector71Ranks",
+      "sourceSHA256": "748625f639a837f4beb51cdf8272a5b02cc48e0d50623a20b658fb5e5594555d",
+      "objectSHA256": "39573e141f95d29bb65230701da294688d5bb08d1426a9deccb89b1b994baa57",
+      "bytes": 1862,
+      "imports": [
+        "Sector71PackedInverses",
+        "Sector71PackedMatches",
+        "FriedlandMixedRanks",
+        "FriedlandPackedDiagonal"
+      ],
+      "audits": [
+        "FriedlandSector71Ranks.localKernel",
+        "FriedlandSector71Ranks.globalKernel"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandSector71Ranks.lean"
+    },
+    {
+      "name": "MixedCapBridge",
+      "sourceSHA256": "00912a4dd06afc7d3533ff28d672e9983ec4e7d653e91cedc52f91afed9964c2",
+      "objectSHA256": "9e9fd082129022567bc24a6dfa85efe3dadafe6f9957b04c4794843486d32075",
+      "bytes": 5723,
+      "imports": [
+        "MixedCapKernel"
+      ],
+      "audits": [
+        "FriedlandMixedCap.aug_of_binary",
+        "FriedlandMixedCap.of_binary_kernel",
+        "FriedlandMixedCap.cap_two"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapBridge.lean"
+    },
+    {
+      "name": "SectorStarCap",
+      "sourceSHA256": "4688f880ec19bea221a05d0f0b78ed93eab05a45f8b4d843afdca211215c9e92",
+      "objectSHA256": "73608ea53eeee0a6529fa50f8491c867ebf6dbf9eb8e09d6f86901af282b7d27",
+      "bytes": 1523,
+      "imports": [
+        "SectorStarGeometry",
+        "MixedCapBridge"
+      ],
+      "audits": [
+        "FriedlandSectorStar.cap_of_reduced",
+        "FriedlandSectorStar.class71"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/SectorStarCap.lean"
+    },
+    {
+      "name": "FriedlandSaturatedCap",
+      "sourceSHA256": "a663019d28365f100cc5783b002ea1ae6c392f8920d0fed8f91c05dc0f39e9e6",
+      "objectSHA256": "3bcad7942292198c4d4e075af1c119ccf0d925c4b2f29e9e4911151f11486e54",
+      "bytes": 5439,
+      "imports": [
+        "Sector71Readbacks",
+        "FriedlandSector71Ranks",
+        "SectorStarCap"
+      ],
+      "audits": [
+        "FriedlandSaturatedCap.restrict_packet",
+        "FriedlandSaturatedCap.unit_packet",
+        "FriedlandSaturatedCap.verified"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandSaturatedCap.lean"
+    },
+    {
+      "name": "RaisedBandFraction",
+      "sourceSHA256": "3db8c4be67f29bf340b02998f21330cbb0076f8ff26f504ec9d8207af5f68d1b",
+      "objectSHA256": "cb4371ca5e83125eabb2a5a3a1d4f00c1e138e0460c5d9751fb65f1805868fb1",
+      "bytes": 4041,
+      "imports": [
+        "RaisedResidualGeometry",
+        "RaisedTwoSliceCoordinates",
+        "FriedlandSaturatedCap"
+      ],
+      "audits": [
+        "FriedlandRaisedBand.fraction",
+        "FriedlandRaisedBand.rank_of_full"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedBandFraction.lean"
+    },
+    {
+      "name": "RaisedSwitchedIncidence",
+      "sourceSHA256": "b3c60f572b628297e82a5626cdaca509cff9c92c8c888f262c2ee5da7fa4ab7b",
+      "objectSHA256": "856fd2779b237b0aaa2335bd45dc93f3923fa2ea8eae4260356b8f7d0790d829",
+      "bytes": 6145,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.switched_span"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedSwitchedIncidence.lean"
+    },
+    {
+      "name": "RaisedPositiveSquare",
+      "sourceSHA256": "1c1f692ecdb7603a73f5c70eaaa6002ae1f9e731a3244d523c0ecc1fe594c51c",
+      "objectSHA256": "5144d188cad42a4cd61b18ddab1442b0c69fb00c5efb71f7c30db13fecaf7951",
+      "bytes": 7783,
+      "imports": [
+        "RaisedSwitchedIncidence"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.positive_square"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedPositiveSquare.lean"
+    },
+    {
+      "name": "FriedlandRaisedFull",
+      "sourceSHA256": "659303eec14e2ffcc976e125b2bd71831d82f8e3a3a7775038d5d774fc8284ea",
+      "objectSHA256": "b740ce6888339bc1e8e00a5fc588b80ed4a8597396ff2ffdc21a4a8a11e2b46f",
+      "bytes": 10105,
+      "imports": [
+        "RaisedPositiveSquare"
+      ],
+      "audits": [
+        "FriedlandRaisedFull.special",
+        "FriedlandRaisedFull.grid",
+        "FriedlandRaisedFull.full_packet",
+        "FriedlandRaisedFull.full_packet_194_even",
+        "FriedlandRaisedFull.full_packet_195"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandRaisedFull.lean"
+    },
+    {
+      "name": "RaisedShortStride",
+      "sourceSHA256": "49cb8893fd52a2892aa53d7ed070d37f488871b462b85371a28e3a73f7083b92",
+      "objectSHA256": "d2415431eddeb6d4bcbf54ba46952d907944445c4aee7f7bc5dbcadc5f8ab1da",
+      "bytes": 3702,
+      "imports": [
+        "FriedlandRaisedFull"
+      ],
+      "audits": [
+        "FriedlandRaisedFull.change_stride",
+        "FriedlandRaisedFull.short_stride"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedShortStride.lean"
+    },
+    {
+      "name": "FriedlandPositiveSquareTwo",
+      "sourceSHA256": "3ce3d4e190c80e9aae16e86146c37fa47b68e840991008ba8c2b0f99bcf13e59",
+      "objectSHA256": "1b857df8aec02b9bc739b5f8c7e03abb49b698577c5b0f425d3eb8de19a3b4e1",
+      "bytes": 9635,
+      "imports": [
+        "RaisedSwitchedIncidence"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.positive_square2"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandPositiveSquareTwo.lean"
+    },
+    {
+      "name": "FriedlandRaisedDouble",
+      "sourceSHA256": "37a00582408f926ea192f84a9cfd6e91ee6bf6663ba255e7fd84095b03142686",
+      "objectSHA256": "ecb78fc1574ef7e85b82046c74f13d028a5bac7c2172d64b2ddbbe6920d385f8",
+      "bytes": 7258,
+      "imports": [
+        "FriedlandRaisedFull",
+        "FriedlandPositiveSquareTwo"
+      ],
+      "audits": [
+        "FriedlandRaisedDouble.three_special",
+        "FriedlandRaisedDouble.odd_grid",
+        "FriedlandRaisedDouble.full_packet_194"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandRaisedDouble.lean"
+    },
+    {
+      "name": "FriedlandMultiwayCofinite",
+      "sourceSHA256": "6706b56da3707411512c573b01ae637ccd5822996ae91d876dc5a2a55ad698df",
+      "objectSHA256": "f712c9f9b15a062f8a30639e7070409b45d37a46a873182b80eb19ed2166935e",
+      "bytes": 6936,
+      "imports": [
+        "FriedlandMultiway"
+      ],
+      "audits": [
+        "FriedlandMultiway.seed_at",
+        "FriedlandMultiway.cofinite_steps",
+        "FriedlandMultiway.rank_by_width",
+        "FriedlandMultiway.all_fifty",
+        "FriedlandMultiway.solved_classes"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/multiway/release/FriedlandMultiwayCofinite.lean"
+    },
+    {
+      "name": "RaisedDonorCone",
+      "sourceSHA256": "4a71a718a20bca2701bb834a27cedb49d9fd7927de498d6ae84c8d0242bc9442",
+      "objectSHA256": "6d0885a6bee792633789296e97fb530dc6eb8f6d12de76a8186fc7e41868385f",
+      "bytes": 8865,
+      "imports": [
+        "FriedlandMultiwayCofinite",
+        "RaisedRayArithmetic"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.donor_cone",
+        "FriedlandRaisedDonors.favorable",
+        "FriedlandRaisedDonors.good_count"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedDonorCone.lean"
+    },
+    {
+      "name": "RaisedDonorTypes",
+      "sourceSHA256": "2502650587a14888c731617b28fa385e4103765406b1e285a9f85f560220e634",
+      "objectSHA256": "23d44b1168b1cb7fc469b592af10d26869503286fa337aebdfc6cce1c2e04c81",
+      "bytes": 497,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [],
+      "surface": "release",
+      "path": "modules/RaisedDonorTypes.lean"
+    },
+    {
+      "name": "RaisedPositiveCross",
+      "sourceSHA256": "0037a265eda6fefee3a0276e8908b6ca551a4528d48c55d4d3c8d34287fec158",
+      "objectSHA256": "6ebdeb19f91774b3214430d1b1ba013963489e09af9b98099d2fed2c1de5a199",
+      "bytes": 3912,
+      "imports": [
+        "RaisedPositiveSquare",
+        "RaisedDonorTypes"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.unit_cross",
+        "FriedlandRaisedDonors.positive_cross",
+        "FriedlandRaisedDonors.cross_of_fits"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedPositiveCross.lean"
+    },
+    {
+      "name": "FriedlandSeventyMixed",
+      "sourceSHA256": "ace23848baa8cdfc5ecabefea4de42f1745fd9597dcb67a293d89ad658c29c3b",
+      "objectSHA256": "83661127e98ff0369fe0c0bd29d3f2882569b019ff6c910b94c12531c8eb196b",
+      "bytes": 8340,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandSeventyMixed.double_cross",
+        "FriedlandSeventyMixed.full_packet",
+        "FriedlandSeventyMixed.step",
+        "FriedlandSeventyMixed.all_class70"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandSeventyMixed.lean"
+    },
+    {
+      "name": "FriedlandSeventyPlateau",
+      "sourceSHA256": "83c5a2e0efbf7e36c6aae40fdbf03b2e448efc4fafb56d34ddba74462bb6325c",
+      "objectSHA256": "d88c616048cd75adeda8ef9c35569f5a4826a5098119d014690f8c51f64be702",
+      "bytes": 3488,
+      "imports": [
+        "FriedlandSeventyMixed"
+      ],
+      "audits": [
+        "FriedlandSeventyMixed.plateau_count",
+        "FriedlandSeventyMixed.plateau"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandSeventyPlateau.lean"
+    },
+    {
+      "name": "FriedlandSeedCover",
+      "sourceSHA256": "ce4e1570417be17383ebd81d66fbfb8f8e625d8a79e515ad54ea77a836864b58",
+      "objectSHA256": "b77bfddf30e66f44d0a978c9a7b89630dfa5f1744b2528fbbe2febb9f748c137",
+      "bytes": 7186,
+      "imports": [
+        "FriedlandMultiwayCofinite"
+      ],
+      "audits": [
+        "FriedlandSeedCover.below_1200",
+        "FriedlandSeedCover.exact_except"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/finite-seeds/FriedlandSeedCover.lean"
+    },
+    {
+      "name": "FriedlandAffineRemainder",
+      "sourceSHA256": "34369da6617188c0da26bda2c6e539eee6c3ede904529b737cc9758e4c7911cd",
+      "objectSHA256": "f266e06866db162c671f56aab289416636d1f72261f3d42226f0840586d5a6a0",
+      "bytes": 4800,
+      "imports": [
+        "FriedlandSeedCover"
+      ],
+      "audits": [
+        "FriedlandAffineRemainder.high_classes_of_center",
+        "FriedlandAffineRemainder.remaining_iff_of_centers"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/finite-seeds/FriedlandAffineRemainder.lean"
+    },
+    {
+      "name": "FriedlandCyclicBase",
+      "sourceSHA256": "64076d34e7481ef57f151f3aca51a776f4e354097accca532ac480f1a927460e",
+      "objectSHA256": "75a9f07e4029350b912d1cf69948bf53f7163130d34e0f2d9919faa0ff2fe697",
+      "bytes": 127326,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/FriedlandCyclicBase.lean"
+    },
+    {
+      "name": "Friedland1032",
+      "sourceSHA256": "72ae219a9c0724d6e6fd9663937cb8e4725e640173c87dcaa24227e2a76106e2",
+      "objectSHA256": "b425c848ed083df1989a41e70e58c2a05887fb8935821551fa92446d3f8c20b8",
+      "bytes": 1094122,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland1032.lean"
+    },
+    {
+      "name": "FriedlandAllHighClasses",
+      "sourceSHA256": "0eed66c32ac27930cddc58fac0c1cc7adda0fc38fd8901d5d2d92018682a7766",
+      "objectSHA256": "03b5faf2eb7dd76248187407c5b2abf7237ddb53a9ba5237d948902b6486b1e9",
+      "bytes": 815,
+      "imports": [
+        "FriedlandAffineRemainder",
+        "Friedland1032"
+      ],
+      "audits": [
+        "FriedlandExactSectors.all_nonnegative"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/finite-seeds/FriedlandAllHighClasses.lean"
+    },
+    {
+      "name": "Friedland430Wrapped",
+      "sourceSHA256": "10e73c4c0eaae2237c798852fd3c411b9c26ccba1316d40e6781dcb5d7b0b684",
+      "objectSHA256": "b9763d553fc3041f8e68586496a187ac3ee23200870a3cecdf966f4a16924404",
+      "bytes": 486090,
+      "imports": [],
+      "audits": [
+        "Case430.Friedland430.rank"
+      ],
+      "surface": "wrapped",
+      "path": "Friedland430.lean",
+      "namespace": "Case430",
+      "inputSHA256": "b933e2e9e9acd52ad7b26857efaa63abeff9a99a73fb67a2bf2250596a55c116"
+    },
+    {
+      "name": "Friedland431Wrapped",
+      "sourceSHA256": "30719abcfbbd8b02b5fd0e661c6dcc166c750d4a3897b1e073412aed2a763cd6",
+      "objectSHA256": "c10809f3133076f757b7b6d402664db04098f6225b15354726e20971f709af5e",
+      "bytes": 440835,
+      "imports": [],
+      "audits": [
+        "Case431.Friedland431.rank"
+      ],
+      "surface": "wrapped",
+      "path": "Friedland431.lean",
+      "namespace": "Case431",
+      "inputSHA256": "4923998df1a414d450dfd200df14a90d0443e021f3d1a6803c327d8e1c334cdc"
+    },
+    {
+      "name": "Friedland670",
+      "sourceSHA256": "6747e115342e71059092704db2098074017e50b8b1fab65e5e3dc0013a47b7d9",
+      "objectSHA256": "38459923981951b66c0df8fab565a3fdbbcec7b2ad78b87b2c9c30a9b0f903b2",
+      "bytes": 686618,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland670.lean"
+    },
+    {
+      "name": "Friedland671",
+      "sourceSHA256": "6d80e8e3a23ab7ca0de9947e526295a0fa6ea7f635e33de8782753dd114cefe6",
+      "objectSHA256": "fe3de761f5263ddc04ecc22031e5046a0789f00540c700d6a6e9af28c4315401",
+      "bytes": 2047746,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland671.lean"
+    },
+    {
+      "name": "Friedland695",
+      "sourceSHA256": "2b66e599594b5d2ccecf80ab4e68e21f78ab48cd4d2bb475377398eda1585d4a",
+      "objectSHA256": "e870c59ae71fea52f97b8192a804b227df4987795440363b04baef846ec68cee",
+      "bytes": 428455,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland695.lean"
+    },
+    {
+      "name": "Friedland743",
+      "sourceSHA256": "d8ce2d79d1109ee957b8696ff6d13ab2e81d185b3325055954aa092c67285837",
+      "objectSHA256": "b40db6f1287afff2a09f7674e9116952f8290c3893f3225978c37043d1057a77",
+      "bytes": 591200,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland743.lean"
+    },
+    {
+      "name": "FriedlandExactSectors",
+      "sourceSHA256": "0f9cec4efe7322fd2b23bbf3edfd6a93db1df3e9bb1113fd89249c079ccd7d33",
+      "objectSHA256": "40adaf5d50dab9d34d8489faff8cf4571bb9d35c6e435f11f93067ed813a8e23",
+      "bytes": 2013,
+      "imports": [
+        "FriedlandAllHighClasses",
+        "Friedland430Wrapped",
+        "Friedland431Wrapped",
+        "Friedland670",
+        "Friedland671",
+        "Friedland695",
+        "Friedland743"
+      ],
+      "audits": [
+        "FriedlandExactSectors.all_nonnegative",
+        "FriedlandExactSectors.four_families",
+        "FriedlandExactSectors.final_frontier"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/finite-seeds/FriedlandExactSectors.lean"
+    },
+    {
+      "name": "FriedlandSeventyFrontier",
+      "sourceSHA256": "68bfb75cd7f4cf45574fbdfb3931db65ca06a3e3d09fabe314a34a378a1c3f88",
+      "objectSHA256": "0144feb6e7348ec924aac22adc349957e592ea5212a1f20d18a386a38061d0e1",
+      "bytes": 2426,
+      "imports": [
+        "FriedlandSeventyPlateau",
+        "FriedlandExactSectors"
+      ],
+      "audits": [
+        "FriedlandSeventyFrontier.equivalence",
+        "FriedlandSeventyFrontier.exact_elsewhere",
+        "FriedlandSeventyFrontier.through_790"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandSeventyFrontier.lean"
+    },
+    {
+      "name": "MixedStarGeometry",
+      "sourceSHA256": "a8d8cd82ae44e293134920074ce495788ae98212f04d08891f8aa689c78c34be",
+      "objectSHA256": "1ce36bd74570b97dbeab747951fa952c64f7220ba3f5b284370cf852d08f1bcf",
+      "bytes": 4787,
+      "imports": [
+        "MixedCapKernel"
+      ],
+      "audits": [
+        "FriedlandMixedStar.of_reduced"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedStarGeometry.lean"
+    },
+    {
+      "name": "MixedCapLogic",
+      "sourceSHA256": "ec07e93ee3122127b3ee2457188227cb219c45038259c4842e6364811c51ddaf",
+      "objectSHA256": "48379085a52140ef502b693ba0d6f1984bc05a77c03d3e544ab7790502b4ce49",
+      "bytes": 13668,
+      "imports": [
+        "MixedCapData",
+        "MixedStarGeometry",
+        "FriedlandBinaryRows"
+      ],
+      "audits": [
+        "FriedlandMixedLogic.reduced"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapLogic.lean"
+    },
+    {
+      "name": "MixedCapSimpleReads",
+      "sourceSHA256": "b05c284ab737afe942998bbe255e4e73fcf8b2cb9cacd4bd16cfece0199de99e",
+      "objectSHA256": "6404c98a68331b773133ebaf626c675a1dc9f33e68cd09b87cfd2ea48154b3ae",
+      "bytes": 35437,
+      "imports": [
+        "MixedCapReadTools"
+      ],
+      "audits": [
+        "FriedlandMixedReadbacks.sampleBits",
+        "FriedlandMixedReadbacks.extraBits",
+        "FriedlandMixedReadbacks.groupBits",
+        "FriedlandMixedReadbacks.freeBound",
+        "FriedlandMixedReadbacks.basisFree",
+        "FriedlandMixedReadbacks.columnBits",
+        "FriedlandMixedReadbacks.weightBits",
+        "FriedlandMixedReadbacks.charBits",
+        "FriedlandMixedReadbacks.commonBound"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapSimpleReads.lean"
+    },
+    {
+      "name": "MixedCapLocalKills",
+      "sourceSHA256": "cb8393ac8328e64f57450f1c929ffb17d7d3065430d7f737560169e599e644ef",
+      "objectSHA256": "2d5170550ca771e2395b80ac9a3fe5cdc535a6855a86f7e740bd39d28801179a",
+      "bytes": 18671,
+      "imports": [
+        "MixedCapReadTools",
+        "MixedCapParity"
+      ],
+      "audits": [
+        "FriedlandMixedReadbacks.basisKills"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapLocalKills.lean"
+    },
+    {
+      "name": "MixedCapReadbacks",
+      "sourceSHA256": "58eb46ef921bc7395206af97998f4607c439d4e95032b1a1c82f62af7115aced",
+      "objectSHA256": "71b02f856269a0877de4fe0a1df87d90cc237872d4e62b4643914d0cbab5df32",
+      "bytes": 191,
+      "imports": [
+        "MixedCapSimpleReads",
+        "MixedCapLocalKills"
+      ],
+      "audits": [
+        "FriedlandMixedReadbacks.basisKills"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedCapReadbacks.lean"
+    },
+    {
+      "name": "MixedStarCap",
+      "sourceSHA256": "68bb45f523b9020fa1c485bd7aa6129f9f2ee768c4f7b43055d9c07585f36c17",
+      "objectSHA256": "e6108261c55a76977662b9ce290241c095b209e2cba301ef925bfbca7e98d809",
+      "bytes": 866,
+      "imports": [
+        "MixedStarGeometry",
+        "MixedCapBridge"
+      ],
+      "audits": [
+        "FriedlandMixedStar.cap_of_reduced"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/MixedStarCap.lean"
+    },
+    {
+      "name": "FriedlandCapTwo",
+      "sourceSHA256": "6f23932e6abd819b33bb147ee8b618381bbcc1450f11f69926408ceeaa3bd4d6",
+      "objectSHA256": "7d34937b1f92af9cfe56107ec8181ac7891b0ad5c838d4e0ee68ee37264bedd5",
+      "bytes": 944,
+      "imports": [
+        "MixedCapLogic",
+        "MixedCapReadbacks",
+        "FriedlandMixedRanks",
+        "MixedStarCap"
+      ],
+      "audits": [
+        "FriedlandCapTwo.verified"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandCapTwo.lean"
+    },
+    {
+      "name": "FriedlandSeventySolved",
+      "sourceSHA256": "65d8a2e50ab287d2ab6bb74cadd6ce7f9f8169356801ef768c4be078fa0fd16e",
+      "objectSHA256": "9cb884685263071d914a7977d9180962953f129142f928a7ddb825d6bb21e74a",
+      "bytes": 1666,
+      "imports": [
+        "FriedlandSeventyFrontier",
+        "FriedlandCapTwo"
+      ],
+      "audits": [
+        "FriedlandSeventySolved.rank",
+        "FriedlandSeventySolved.plateau",
+        "FriedlandSeventySolved.exact_117_classes",
+        "FriedlandSeventySolved.remaining_iff",
+        "FriedlandSeventySolved.rounded_193_790"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/class-70/FriedlandSeventySolved.lean"
+    },
+    {
+      "name": "FriedlandSeventyOneMixed",
+      "sourceSHA256": "966d982cf9ec859d9d6719186852b65d631ec092fab891b8a720e5eefbe3d629",
+      "objectSHA256": "bf46c37b5af3a2a193c1ea4ec8102e6b0856e1d23cdbe85189922ce9d12f1558",
+      "bytes": 9256,
+      "imports": [
+        "FriedlandSeventyMixed"
+      ],
+      "audits": [
+        "FriedlandSeventyOneMixed.full_packet_h",
+        "FriedlandSeventyOneMixed.mixed_step",
+        "FriedlandSeventyOneMixed.partial_of_cap",
+        "FriedlandSeventyOneMixed.all_class71"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandSeventyOneMixed.lean"
+    },
+    {
+      "name": "TwentyThreePreparation",
+      "sourceSHA256": "8b418631eeeef4087fa9ddd8f73d79e237842c673f9ab920d1d4bebf6934edbd",
+      "objectSHA256": "7784d0f434632f989c7dd3cf332a73b5c1aa6f42a6cfdd443338b7d6965140d3",
+      "bytes": 5061,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandTwentyThree.starts",
+        "FriedlandTwentyThree.fill_right",
+        "FriedlandTwentyThree.plateau_count",
+        "FriedlandTwentyThree.finish"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/TwentyThreePreparation.lean"
+    },
+    {
+      "name": "FriedlandTwentyThreeMixed",
+      "sourceSHA256": "f34b2669f0850e4e70ff34423c72fdaf7fddc0ddf4d3e9842d4c2d125105add5",
+      "objectSHA256": "368a60acd979391804312c304a8b90581af92f9a234b1f719ca0535cd629cccf",
+      "bytes": 3308,
+      "imports": [
+        "TwentyThreePreparation",
+        "FriedlandSeventyOneMixed"
+      ],
+      "audits": [
+        "FriedlandTwentyThree.step",
+        "FriedlandTwentyThree.partial_of_cap",
+        "FriedlandTwentyThree.all_ranks",
+        "FriedlandTwentyThree.plateau",
+        "FriedlandTwentyThree.all_class23"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandTwentyThreeMixed.lean"
+    },
+    {
+      "name": "FriedlandNinetyFiveMixed",
+      "sourceSHA256": "b2d22e5a51c684dfa0341bc9141a1baf171d2289e5432bdae05d2a1deb4c222d",
+      "objectSHA256": "33b4a879d1a876ed809293df7ac4c83a5023fa40e7fb023b1b60ece218ecee6b",
+      "bytes": 5059,
+      "imports": [
+        "FriedlandSeventyOneMixed"
+      ],
+      "audits": [
+        "FriedlandNinetyFiveMixed.extended_right",
+        "FriedlandNinetyFiveMixed.step",
+        "FriedlandNinetyFiveMixed.top_room",
+        "FriedlandNinetyFiveMixed.all_class95"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandNinetyFiveMixed.lean"
+    },
+    {
+      "name": "FriedlandThreeRemaining",
+      "sourceSHA256": "1b5b1e63fea07db54679773e87a97991bf8939a6d2e2430aeff1de5d74393646",
+      "objectSHA256": "572025ddd38b3d5a7a215c685782f4bf340c5c38632b2410f8616d2f8a913bdd",
+      "bytes": 975,
+      "imports": [
+        "FriedlandSeventySolved",
+        "FriedlandSeventyOneMixed",
+        "FriedlandTwentyThreeMixed",
+        "FriedlandNinetyFiveMixed"
+      ],
+      "audits": [
+        "FriedlandCompleteLine.critical_of_cap"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandThreeRemaining.lean"
+    },
+    {
+      "name": "FriedlandCap71",
+      "sourceSHA256": "df62e7eac5ae0d73101f72ab4dd78cb2373c183f8035445435d3797cc60cdb39",
+      "objectSHA256": "24051c939cdf33ff34f4b182d157c7909973124fb60bb1f4ae19dc5a055464df",
+      "bytes": 514,
+      "imports": [
+        "SectorStarCap",
+        "Sector71Readbacks",
+        "FriedlandSector71Ranks"
+      ],
+      "audits": [
+        "FriedlandCap71.verified"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandCap71.lean"
+    },
+    {
+      "name": "FriedlandCompleteLine",
+      "sourceSHA256": "a647dbee248ebbcb1602386c180980481afc7057815dbb8eeb2a5729a37ccdfd",
+      "objectSHA256": "8dec3db1bcafdd09c6e5b9f0d739eedddb70f419b84d8416d58a2eb2561235ad",
+      "bytes": 1966,
+      "imports": [
+        "FriedlandThreeRemaining",
+        "FriedlandCap71",
+        "FriedlandFinalArithmetic"
+      ],
+      "audits": [
+        "FriedlandCompleteLine.critical",
+        "FriedlandCompleteLine.explicit_rank",
+        "FriedlandCompleteLine.period",
+        "FriedlandCompleteLine.project"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/final-sectors/FriedlandCompleteLine.lean"
+    },
+    {
+      "name": "SeventyConverse",
+      "sourceSHA256": "eac3d29dc88927a5c46b248fb130f553cf87c546d88bd4060211fafc9c504647",
+      "objectSHA256": "7f83cbb5eb0a9d4a8d334593125accc2b95c0a2bf7a85217c093012680419b63",
+      "bytes": 13254,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandSeventyConverse.CriticalHigher.GenericTangent.of_generic"
+      ],
+      "surface": "release",
+      "path": "modules/SeventyConverse.lean"
+    },
+    {
+      "name": "RaisedPositiveDonors",
+      "sourceSHA256": "056f1a3c764d5baca2feb20aa54d7b44138c6d668c8beaf9b682571c29685793",
+      "objectSHA256": "5965b5b4f03189440bd8c76f5d55ff43b0fef3bb97670211906ad98c2054fd88",
+      "bytes": 3979,
+      "imports": [
+        "RaisedPositiveCross",
+        "RaisedRayArithmetic",
+        "FriedlandCompleteLine",
+        "SeventyConverse"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.list_span",
+        "FriedlandRaisedDonors.rank_from_list",
+        "FriedlandRaisedDonors.rank_from_pair"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedPositiveDonors.lean"
+    },
+    {
+      "name": "RaisedAnchorLift",
+      "sourceSHA256": "220258c1de4b18fd2da2f8cea634c977ea5285a7de154d84bdd1eb769b4c1976",
+      "objectSHA256": "eefa5a9d1144ed0e0869d40b4c7dc392cc68a01691e9a2bf07ea1be7d53e0890",
+      "bytes": 5961,
+      "imports": [
+        "RaisedPositiveDonors"
+      ],
+      "audits": [
+        "FriedlandAnchorTable.of_seed"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedAnchorLift.lean"
+    },
+    {
+      "name": "RaisedAnchorSelector",
+      "sourceSHA256": "3a20785d4fe3129c845038607007156d36e82d4206fd6b4b399c4df82d83cfff",
+      "objectSHA256": "d68d2bc38d176d9e9104b74803af181231a189e84d5a23dac107565eaed326a3",
+      "bytes": 5647,
+      "imports": [
+        "RaisedAnchorLift"
+      ],
+      "audits": [
+        "FriedlandAnchorTable.cofinite",
+        "FriedlandAnchorTable.census"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedAnchorSelector.lean"
+    },
+    {
+      "name": "RaisedDonorCoverage",
+      "sourceSHA256": "5bcd85bc4ffbadce42e26c45a89b79c7d397bc4f5e353190738ec4ded64e1748",
+      "objectSHA256": "c4cd43aa847a371b26c5a980ace8e25e87f1c5018658ec87c5a9db2277b6683e",
+      "bytes": 2156,
+      "imports": [
+        "RaisedDonorCone",
+        "RaisedAnchorSelector"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.phase",
+        "FriedlandRaisedDonors.cofinite_114",
+        "FriedlandRaisedDonors.below_114",
+        "FriedlandRaisedDonors.total_classes"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedDonorCoverage.lean"
+    },
+    {
+      "name": "RaisedBandThresholds",
+      "sourceSHA256": "1644649bd314422d8f4c7ecb00af04ee503fc3e4b968849d79929bb528e1544d",
+      "objectSHA256": "6065cb8303695693c152a851e47ff0bc0f89db8ac85b35ad2be9486d19b6d875",
+      "bytes": 3202,
+      "imports": [
+        "RaisedBandFraction",
+        "RaisedShortStride",
+        "FriedlandRaisedDouble",
+        "RaisedDonorCoverage"
+      ],
+      "audits": [
+        "FriedlandRaisedBand.hard_intercepts",
+        "FriedlandRaisedBand.height_172",
+        "FriedlandRaisedBand.through_4344",
+        "FriedlandRaisedBand.eventual_of_correction"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedBandThresholds.lean"
+    },
+    {
+      "name": "FriedlandKnownUnbalanced",
+      "sourceSHA256": "4ef438f2447edd612d8bd1bf0d78dfa616c72088e84f05a50eee6debcac62ca8",
+      "objectSHA256": "be43016595c762e1228be00cc73a9c2e3a413c4fc3ded4617c01c168443f17f6",
+      "bytes": 39701,
+      "imports": [],
+      "audits": [],
+      "surface": "canonical",
+      "path": "proofs/Arxiv.0805.3777.isGenericRank_of_gt_critical.lean",
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "7348487b2003144d31b916568e865e5c0d6fa0d8"
+    },
+    {
+      "name": "FriedlandRaisedFiniteCore",
+      "sourceSHA256": "58677257a91e959a8e6e75459070d0848ba6eb21b585237c957cc2857ab21dca",
+      "objectSHA256": "978d106f3e3f07150dfa4aa7e2e6a194df4508ce5a29d095ef830adbf2f06f20",
+      "bytes": 5841,
+      "imports": [
+        "FriedlandTwoFifthsPropagation",
+        "FriedlandKnownUnbalanced"
+      ],
+      "audits": [
+        "FriedlandRaisedFinite.direct_witness",
+        "FriedlandRaisedFinite.small",
+        "FriedlandRaisedFinite.heterogeneous"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/finite/FriedlandRaisedFiniteCore.lean"
+    },
+    {
+      "name": "FriedlandRaisedFusion",
+      "sourceSHA256": "5e2f650893a864ad9d7fe33ed546a92f137646af12b4b517c0bee9b48e0a4888",
+      "objectSHA256": "b3efd79f620a9203c95aa351ceffd4981cd20dab2ae0782219b77b6d54ae6fd2",
+      "bytes": 2276,
+      "imports": [
+        "FriedlandRaisedFiniteCore"
+      ],
+      "audits": [
+        "FriedlandRaisedFinite.fusion_rank"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/finite/FriedlandRaisedFusion.lean"
+    },
+    {
+      "name": "Friedland507",
+      "sourceSHA256": "3488dd2dbf783e8bc2da18174ff910511eb5a8964e7e242964db567244798da1",
+      "objectSHA256": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382",
+      "bytes": 426998,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/endpoints/Friedland507.lean"
+    },
+    {
+      "name": "FriedlandRaisedOneFinite",
+      "sourceSHA256": "70f6c33eed8ce484cacdb00848435e75e3c7df6229b122d6c8b5c9c52a07d2b3",
+      "objectSHA256": "82a43bdbe3a230d814a62a0c455fbb06b73a7db777fb34d5340a6d0c239b5aae",
+      "bytes": 2390,
+      "imports": [
+        "FriedlandRaisedFiniteCore",
+        "Friedland507"
+      ],
+      "audits": [
+        "FriedlandRaisedFinite.one_critical",
+        "FriedlandRaisedFinite.one_all_to_577",
+        "FriedlandRaisedFinite.first_new_price"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/finite/FriedlandRaisedOneFinite.lean"
+    },
+    {
+      "name": "RaisedAnchorPointwise",
+      "sourceSHA256": "a852959848777954e04fd0bcec13f845782b96f74fb0572427e9c7510b437899",
+      "objectSHA256": "a9f5267c1ed3fdd298e9b90003fc0a1a52bf8e65a91dd65bff4080e653091e3a",
+      "bytes": 1720,
+      "imports": [
+        "RaisedAnchorSelector"
+      ],
+      "audits": [
+        "FriedlandAnchorTable.rank_of_ready"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedAnchorPointwise.lean"
+    },
+    {
+      "name": "RaisedBackfillSources",
+      "sourceSHA256": "074569e7f0f6dc705fcdcc1f51226743c498290e1903b267d566757d1bbc136c",
+      "objectSHA256": "d297a3c7a77dcc14fe08d9838dae1446a7dc0dfcc95eb729de62a40d928e500d",
+      "bytes": 3535,
+      "imports": [
+        "FriedlandRaisedFusion",
+        "FriedlandRaisedOneFinite",
+        "RaisedDonorCoverage",
+        "RaisedAnchorPointwise"
+      ],
+      "audits": [
+        "FriedlandRaisedBackfill.from_sources"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedBackfillSources.lean"
+    },
+    {
+      "name": "Friedland464",
+      "sourceSHA256": "fc11c7248cf2006a840ddbcadf4bb607797c357659db5c74bc7372a79fda11a9",
+      "objectSHA256": "e60d7a5041bd069ce5eb58347a105e994a1165e51bdd616628aabe185c26ad7b",
+      "bytes": 395669,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/endpoints/Friedland464.lean"
+    },
+    {
+      "name": "Friedland475",
+      "sourceSHA256": "c2a3ad9f28ff8430d4a632b2021b05ca9964034b50a6f0722458717607dd932a",
+      "objectSHA256": "b2f54f4af95da527fdf97ce53c08ae96b458d71b89e90fc0fce0c35267c4fdaa",
+      "bytes": 392321,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/endpoints/Friedland475.lean"
+    },
+    {
+      "name": "Friedland510",
+      "sourceSHA256": "879939c2f0dfe90c82fa245191019c5ce9b6c9887167ba5b3f9a5eee791b2ad3",
+      "objectSHA256": "838b6d34c7bd796a2ea81f087f528cb1ab7f5351d37562228431d30857bbcaee",
+      "bytes": 449344,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/endpoints/Friedland510.lean"
+    },
+    {
+      "name": "Friedland511",
+      "sourceSHA256": "dbe7982b274115c1675589ede921245b757f5901a66bdac6a500d95f421d3db4",
+      "objectSHA256": "63b7df7ef8aeb227bb9f34bbb38e9134b949dd7d6e0aaf3fb0186155e681e08b",
+      "bytes": 469850,
+      "imports": [],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/endpoints/Friedland511.lean"
+    },
+    {
+      "name": "Friedland520",
+      "sourceSHA256": "7f907a5ac928a962004cb1ae9d3619dc073ca4667d4ab61a80335663bddc3581",
+      "objectSHA256": "3a3d71e4832016e9f3f805dec3e9482574da10e36e2bb6c3e998c1cf62a51b29",
+      "bytes": 297413,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland520.lean"
+    },
+    {
+      "name": "Friedland521",
+      "sourceSHA256": "f69a2dcf901d7f6835994202651fa5d610817c5aed458460c68d773e78340f91",
+      "objectSHA256": "0899cabedda472545c617e59b156f9bed9f454eff7d2989669e0eeec0a30a2b5",
+      "bytes": 419904,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland521.lean"
+    },
+    {
+      "name": "Friedland522",
+      "sourceSHA256": "857dd188ddb67aa1f728306b00b52ab8b2d69ef4b04553697c5a7e4123d2008b",
+      "objectSHA256": "e2169af0a42755ca9272818b891d62577dd17cc3a547306944183c3df23f1b41",
+      "bytes": 490090,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland522.lean"
+    },
+    {
+      "name": "Friedland523",
+      "sourceSHA256": "5b72dcb51ccd9d0dfe3fd6e5a6c4a299017269b322c24142a323f363e3b30ece",
+      "objectSHA256": "c4966c81ed1209580b81e4ea5112677ad28c89cc2d57a911dede06af66c6f82c",
+      "bytes": 516865,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland523.lean"
+    },
+    {
+      "name": "Friedland524",
+      "sourceSHA256": "bb9feb4da69f9a38a55ea6b946dce9be6a018215d37f46c04f8dbeb1edd10502",
+      "objectSHA256": "afa48179b3949dbfccc13ddf264f4bfeb06ccc5fcbeb97d170b3baad551856a4",
+      "bytes": 547716,
+      "imports": [
+        "FriedlandCyclicBase"
+      ],
+      "audits": [],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/endpoints/Friedland524.lean"
+    },
+    {
+      "name": "FriedlandRaisedBandTable",
+      "sourceSHA256": "7aabfb34be2f9f79cd427ef62c21ab75e7cbe40219309350d3cf60b73ba5d35b",
+      "objectSHA256": "d3080be77e1bd5481ef80236595cd5f716abf5f547dd3174d333a1f804b1c176",
+      "bytes": 10204,
+      "imports": [
+        "FriedlandRaisedFusion",
+        "Friedland464",
+        "Friedland475",
+        "Friedland507",
+        "Friedland510",
+        "Friedland511",
+        "Friedland520",
+        "Friedland521",
+        "Friedland522",
+        "Friedland523",
+        "Friedland524"
+      ],
+      "audits": [
+        "FriedlandRaisedFinite.bands_of_first_gap",
+        "FriedlandRaisedFinite.first_lift_seed_table"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/finite/FriedlandRaisedBandTable.lean"
+    },
+    {
+      "name": "FriedlandRaisedAll114",
+      "sourceSHA256": "de6aded43acba43ca2eb81191503220e3bccc7302755c491d3c35d94ed6eef07",
+      "objectSHA256": "09f4ba1b3632000d421ed504976fe190b2b1043a0cad175938b15761e779bd8f",
+      "bytes": 23524,
+      "imports": [
+        "RaisedBackfillSources",
+        "FriedlandRaisedBandTable"
+      ],
+      "audits": [
+        "FriedlandRaisedBackfill.all_114",
+        "FriedlandRaisedBackfill.all_middle",
+        "FriedlandRaisedBackfill.analytic578",
+        "FriedlandRaisedBackfill.early99"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandRaisedAll114.lean"
+    },
+    {
+      "name": "SecondAnchorLift",
+      "sourceSHA256": "4cb83e344d548492273f4b13f4ff2543d2d497dd8a02843b4f689e12b5a4b707",
+      "objectSHA256": "eded0b52eb413492d3aa55f956797741a986884c0314c7a38dccc764154a964e",
+      "bytes": 9086,
+      "imports": [
+        "RaisedPositiveDonors",
+        "RaisedAnchorLift"
+      ],
+      "audits": [
+        "FriedlandSecondAnchors.exact_second",
+        "FriedlandSecondAnchors.of_seed"
+      ],
+      "surface": "release",
+      "path": "modules/SecondAnchorLift.lean"
+    },
+    {
+      "name": "SecondSelectorCore",
+      "sourceSHA256": "c443dff2db09b003ed394ab1adc559e251d03e27867a2fccf43911a73eb9d0b3",
+      "objectSHA256": "a382b57105197d9b30e6d09c805558d8e7d9cd79b8ce032d629812785249ba7e",
+      "bytes": 2582,
+      "imports": [
+        "SecondAnchorLift"
+      ],
+      "audits": [
+        "FriedlandSecondAnchors.of_plan"
+      ],
+      "surface": "release",
+      "path": "modules/SecondSelectorCore.lean"
+    },
+    {
+      "name": "SecondConditional118",
+      "sourceSHA256": "96da727d144f754d20ae8b11d6281ea78dd495ceebd3e76f675be026c279f5dc",
+      "objectSHA256": "81dc5f55e637023b0da8918f88c714e87c375bdc770e4d21a1b4c717dc4caeb8",
+      "bytes": 6971,
+      "imports": [
+        "SecondSelectorCore"
+      ],
+      "audits": [
+        "FriedlandSecondAnchors.RaisedTable.cofinite_118",
+        "FriedlandSecondAnchors.RaisedTable.classes"
+      ],
+      "surface": "release",
+      "path": "modules/SecondConditional118.lean"
+    },
+    {
+      "name": "FriedlandBandClosure",
+      "sourceSHA256": "c4dfcfb11ece758e795f1b3fe05f967d4d18219cbeceb7c91a22e272cd1453b6",
+      "objectSHA256": "595f972b077ca88ea7cafa3a797828ccf7a834c6f97c5571bf7680d801480f8b",
+      "bytes": 2116,
+      "imports": [
+        "RaisedBandThresholds",
+        "FriedlandRaisedAll114",
+        "SecondConditional118"
+      ],
+      "audits": [
+        "FriedlandBandClosure.first_of_packets",
+        "FriedlandBandClosure.second_of_packets"
+      ],
+      "surface": "release",
+      "path": "FriedlandBandClosure.lean"
+    },
+    {
+      "name": "RaisedFiniteFull",
+      "sourceSHA256": "01c24b408cdf4efbeedb60c626252c71b290983440e6cfdb5cacd2ecf29bbd28",
+      "objectSHA256": "ec4fbaf7dc4db91685b9ee3f9003eb7070843dece53c466e0452234e55715413",
+      "bytes": 3839,
+      "imports": [
+        "FriedlandRaisedFull"
+      ],
+      "audits": [
+        "FriedlandRaisedFull.scalar_squares",
+        "FriedlandRaisedFull.balanced"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedFiniteFull.lean"
+    },
+    {
+      "name": "RaisedCapPacking",
+      "sourceSHA256": "f4f3c96687d129f4f7fc0302243e60b07f4109f994e8b2e86f1c922137d3cc64",
+      "objectSHA256": "dd02da9bfeec772725e6ded2afeef70994860b0a80ee6d7837dd6b73d445ed3d",
+      "bytes": 7519,
+      "imports": [
+        "RaisedFiniteFull"
+      ],
+      "audits": [
+        "FriedlandFinitePacking.full_of_piece",
+        "FriedlandFinitePacking.packed_row"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedCapPacking.lean"
+    },
+    {
+      "name": "RaisedCapGrid",
+      "sourceSHA256": "736bb5562bf0f34aa9ab72ce1e0036828086fcc879238f6a857566f1d3c16836",
+      "objectSHA256": "59a705e0d27c1749596bd4bd9aa248818737e5f4637cb577c960803b52219d2c",
+      "bytes": 4768,
+      "imports": [
+        "RaisedCapPacking",
+        "RaisedShortStride",
+        "FriedlandRaisedDouble"
+      ],
+      "audits": [
+        "FriedlandFinitePacking.all_193",
+        "FriedlandFinitePacking.all_194_even",
+        "FriedlandFinitePacking.all_195"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedCapGrid.lean"
+    },
+    {
+      "name": "FriedlandPositiveSquareSmall",
+      "sourceSHA256": "5a92bb0e6ef42d5d732e0d311f4cfcfe7cf5777c26b0dc93e0eadf945787d252",
+      "objectSHA256": "0268c63c057ee0616cb030b698521660a2bcae02ce0d356d5e1a8477d909a394",
+      "bytes": 12216,
+      "imports": [
+        "RaisedSwitchedIncidence"
+      ],
+      "audits": [
+        "FriedlandRaisedDonors.positive_square_small"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandPositiveSquareSmall.lean"
+    },
+    {
+      "name": "FriedlandRaisedGrid",
+      "sourceSHA256": "8dd1879f87d674bc17a6884d7496141cecb1d14b7483108e8e92ccdde4626403",
+      "objectSHA256": "aa2bc74adacefc5bf81e679160f06d47def57f8b479aa83a4c4d3b832db2f819",
+      "bytes": 10113,
+      "imports": [
+        "FriedlandRaisedFull",
+        "FriedlandPositiveSquareSmall"
+      ],
+      "audits": [
+        "FriedlandRaisedGrid.special",
+        "FriedlandRaisedGrid.grid"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandRaisedGrid.lean"
+    },
+    {
+      "name": "FriedlandCorrectionCap",
+      "sourceSHA256": "24fbacd2756a80d0fa00ba8b67dbe278828797b774fa9ab928e68e5229206cca",
+      "objectSHA256": "75cf2caf196b42a3e5502084e45118157a9593cbf6816a1f414d5de21a7a6205",
+      "bytes": 3795,
+      "imports": [
+        "FriedlandTwoFifthsPropagation"
+      ],
+      "audits": [
+        "FriedlandCorrectionCap.one_relation",
+        "FriedlandCorrectionCap.verified",
+        "FriedlandCorrectionCap.plus_four",
+        "FriedlandCorrectionCap.coreCap"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandCorrectionCap.lean"
+    },
+    {
+      "name": "FriedlandRaisedAllFull",
+      "sourceSHA256": "c009bf60219979b83b1f81a30c0418d3063322364977974967f026da286b1712",
+      "objectSHA256": "3b139e716787a1a4a7f123a6df8873f7d9e003d3bbe0fcc608bef51a6b4fd704",
+      "bytes": 3968,
+      "imports": [
+        "FriedlandRaisedGrid",
+        "FriedlandRaisedDouble",
+        "FriedlandCorrectionCap"
+      ],
+      "audits": [
+        "FriedlandRaisedAllFull.full194",
+        "FriedlandRaisedAllFull.full196",
+        "FriedlandRaisedAllFull.full197",
+        "FriedlandRaisedAllFull.full198",
+        "FriedlandRaisedAllFull.all_six"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandRaisedAllFull.lean"
+    },
+    {
+      "name": "RaisedFlexibleFull",
+      "sourceSHA256": "b0f3ef63b35c9a7f8cc4f1a36812bf3fb2c624ba222ceb9de60a5ac3ca9fda72",
+      "objectSHA256": "f842b3d98f429900a63d4493703f3bf521703bb0c3b995c03d89d5c67ab3da28",
+      "bytes": 11345,
+      "imports": [
+        "RaisedCapGrid",
+        "FriedlandRaisedAllFull"
+      ],
+      "audits": [
+        "FriedlandFinitePacking.all_six"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedFlexibleFull.lean"
+    },
+    {
+      "name": "RaisedAnalyticFixtures",
+      "sourceSHA256": "c7916231792e4bb4ae5c56d0d4fc5d01507ed6fbb83449fb979d6b14e2fbc785",
+      "objectSHA256": "257594f6272f36ba8e5bbee82f74482704a2e2befb70ef171c7abdda4886f3c0",
+      "bytes": 5410,
+      "imports": [
+        "RaisedCapPacking"
+      ],
+      "audits": [
+        "FriedlandMixedSplit.two_rectangles",
+        "FriedlandMixedSplit.all_one",
+        "FriedlandMixedSplit.all_two"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedAnalyticFixtures.lean"
+    },
+    {
+      "name": "RaisedTwoWitnesses",
+      "sourceSHA256": "42a44eeda335e60b72de2bb809d1d8cb744adadc2241de665e0f3e1b667f6066",
+      "objectSHA256": "5f838d0318d50626609aade226c87d3e39f4e7d5f11a1199db980652c728c6d7",
+      "bytes": 1948,
+      "imports": [
+        "RaisedAnalyticFixtures"
+      ],
+      "audits": [
+        "FriedlandMixedSplit.two_witnesses"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedTwoWitnesses.lean"
+    },
+    {
+      "name": "RaisedFourAnalytic",
+      "sourceSHA256": "14248a0f29992d74c9d598b0b53e23bd820ca847c9ccb838ad49f2036b0cee55",
+      "objectSHA256": "359918abd01466a215c2a2565b80f06c2dbbd3ec101301260feb338e2013b6d9",
+      "bytes": 2887,
+      "imports": [
+        "RaisedTwoWitnesses"
+      ],
+      "audits": [
+        "FriedlandMixedSplit.all_four"
+      ],
+      "surface": "release",
+      "path": "modules/RaisedFourAnalytic.lean"
+    },
+    {
+      "name": "FriedlandPacketData",
+      "sourceSHA256": "a64438230de97d482e31734c9244203f9593d38e88b3690d78ae9e92ceaf6bba",
+      "objectSHA256": "984577ce83c73658d25e736b1ee1b6bb35327cddb27ce2bf3ce8c69db7a0c2ef",
+      "bytes": 3983,
+      "imports": [
+        "FriedlandBinaryRows",
+        "SectorStarGeometry"
+      ],
+      "audits": [],
+      "surface": "release",
+      "path": "modules/FriedlandPacketData.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7",
+      "sourceSHA256": "e8e4406258c8016f6de6f8e0cd3c003e547130ea99747f9cb27a62d09be43de6",
+      "objectSHA256": "cd061b8e63356c115b7c06ffebeee8eaa005e67d3b2c641381eddfb9e48cfa0f",
+      "bytes": 616792,
+      "imports": [
+        "FriedlandPacketData"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1",
+      "sourceSHA256": "667c0c58c6beb68e005f832e666eafe1fbaa2adbf96a1d8186acebcaf1dcae14",
+      "objectSHA256": "b857b1ebaff9775ad731091ce7f3840b18ba18ccf959f64954ad34e841d8ee52",
+      "bytes": 6055,
+      "imports": [
+        "RaisedFiniteCapJ7"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7Master",
+      "sourceSHA256": "7025e40991e586efd89dc4f550619b2fed02ae0de29d1e327f4de70e8e2f5631",
+      "objectSHA256": "894750b701e7af4b49ac288f1ba58891c7c8860a7271b7beff196a9ac1e492f8",
+      "bytes": 869,
+      "imports": [
+        "RaisedFiniteCapJ7"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7Master.lean"
+    },
+    {
+      "name": "FriedlandSectorReflected",
+      "sourceSHA256": "5ed56ae103d26513bb90ea626719c5d7923ba3b27a61b7a3d6c98448a283bb81",
+      "objectSHA256": "de9965320f79022c176d9bddd32e5a3cbd2208855837a9ac56f80e750f6ee951",
+      "bytes": 5647,
+      "imports": [
+        "FriedlandPacketData",
+        "FriedlandBinaryRows"
+      ],
+      "audits": [
+        "FriedlandSectorReflected.of_checks"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandSectorReflected.lean"
+    },
+    {
+      "name": "FriedlandFixtureBlocks",
+      "sourceSHA256": "728c03a9ea0f288c3ff28533bf85b04aa784b8b2e0bec28df1b481030a8c251c",
+      "objectSHA256": "d871e47578381b1114e1cff9ecf2955dd42b2dbec57d7a473193e1cf0c5f6643",
+      "bytes": 743,
+      "imports": [
+        "FriedlandSectorReflected"
+      ],
+      "audits": [],
+      "surface": "release",
+      "path": "modules/FriedlandFixtureBlocks.lean"
+    },
+    {
+      "name": "FriedlandPacketPrefix",
+      "sourceSHA256": "9de8714a77da1992555fc4cb7ffa2240f1513163a9aa9e0442593fd587090942",
+      "objectSHA256": "90392b8fa196b6ec0334636fc37a38bb910b4a730f689f43ac3d10db062a6f94",
+      "bytes": 7818,
+      "imports": [
+        "FriedlandSectorReflected"
+      ],
+      "audits": [
+        "FriedlandPacketPrefix.of_master"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandPacketPrefix.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Weights",
+      "sourceSHA256": "5ec58c3890b4e59fd20b44c5a5b605a494448f0775a6f128c0fc501f2ef2e624",
+      "objectSHA256": "451d5db52993d105bf4132a321fe481e2c446e75b389074f80e17923c9b8fada",
+      "bytes": 2776,
+      "imports": [
+        "RaisedFiniteCapJ7A1",
+        "RaisedFiniteCapJ7Master",
+        "FriedlandFixtureBlocks",
+        "FriedlandPacketPrefix"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1.from_master"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Weights.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7MasterMeta",
+      "sourceSHA256": "e334eb6fcc51ee868df84fd4017496410bd161a613205181ef7f3c05fe366e7e",
+      "objectSHA256": "384c3c23b6d959ce183e8d23684d548d98c62e27b4bc0a29d2cd9f0bf4d8f811",
+      "bytes": 13774,
+      "imports": [
+        "RaisedFiniteCapJ7Master",
+        "FriedlandFixtureBlocks"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7Master.from_products"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7MasterMeta.lean"
+    },
+    {
+      "name": "FriedlandPackedProducts",
+      "sourceSHA256": "ef9a018f391ea1644792606724589842a8926510565ef84c6f8d782265a34970",
+      "objectSHA256": "b42d4667e61ec7dfd10e79b305fa5535d970bfd6a6b16792258adc81d058abbc",
+      "bytes": 6836,
+      "imports": [
+        "FriedlandFixtureBlocks",
+        "FriedlandPackedRows"
+      ],
+      "audits": [
+        "FriedlandPacketProducts.local_dots"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandPackedProducts.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7PackedDots",
+      "sourceSHA256": "f9ea31b79672496dd18bceda8860ef7bdadd0acae5d92ff4e5213e8cba9e51a9",
+      "objectSHA256": "82d2f692156dea7d281cf0f5a1f77c057068ca796dc28663438ef557fded2494",
+      "bytes": 99180,
+      "imports": [
+        "RaisedFiniteCapJ7Master",
+        "FriedlandPackedProducts"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7Master.dots"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7PackedDots.lean"
+    },
+    {
+      "name": "FriedlandWordTranspose",
+      "sourceSHA256": "095b82c18815268a6e9568dff9a07054c1e13282d79516943855a93b9291bf9f",
+      "objectSHA256": "a7a7f29e07e64c7165136ee8572eff4027764bdadae04ba7a8b3dba751720127",
+      "bytes": 3986,
+      "imports": [
+        "FriedlandSectorReflected"
+      ],
+      "audits": [
+        "FriedlandWordTranspose.columns"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandWordTranspose.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7PackedColumns",
+      "sourceSHA256": "ffcb489012ace233f90a8e47d82f9b96864557b44627c723edc043a8aba9113d",
+      "objectSHA256": "c2080735c729b62d21939992fc761fc91938549f083342d39697a1d9694b0a92",
+      "bytes": 256219,
+      "imports": [
+        "RaisedFiniteCapJ7Master",
+        "FriedlandWordTranspose",
+        "FriedlandFixtureBlocks"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7Master.columns"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7PackedColumns.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Reads",
+      "sourceSHA256": "12cb0744a3dccb99fbff2f8d85c93a6b0c908e71084dcebfcdc78f269cc7d8ec",
+      "objectSHA256": "5678e3208117aaec1393ec5e4bcbf38c7661193afa554b29ca5210af9ba7a468",
+      "bytes": 566,
+      "imports": [
+        "RaisedFiniteCapJ7A1Weights",
+        "RaisedFiniteCapJ7MasterMeta",
+        "RaisedFiniteCapJ7PackedDots",
+        "RaisedFiniteCapJ7PackedColumns"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1.readbacks"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Reads.lean"
+    },
+    {
+      "name": "FriedlandCapPackedDefs",
+      "sourceSHA256": "a25941dc000b77346ccde534d0310cdcf6f2a92f58d5f874845fc7d07c97dc5c",
+      "objectSHA256": "997d9102e9d01cf38d99b82bfe71326c8b3523ed18cdea5bb810ba44bbc470f4",
+      "bytes": 985,
+      "imports": [
+        "FriedlandPackedDefs"
+      ],
+      "audits": [],
+      "surface": "release",
+      "path": "modules/FriedlandCapPackedDefs.lean"
+    },
+    {
+      "name": "FriedlandCapPackedSound",
+      "sourceSHA256": "91bbab4e2b9611811bd150bb1764b93c39bb80e02c19057e63306e44ce4f9d98",
+      "objectSHA256": "961c7f81e5cd89f79ffde201ee836a37ee57cbbbc06f1a13da80f681bfc933cb",
+      "bytes": 1770,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "FriedlandPackedDiagonal"
+      ],
+      "audits": [
+        "FriedlandCapPacked.kill",
+        "FriedlandCapPacked.kill_at",
+        "FriedlandCapPacked.transfer"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandCapPackedSound.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals0",
+      "sourceSHA256": "e2022d80902003ca33552c174d33009fee682b8bf86ffc57c3118a09db7440b3",
+      "objectSHA256": "dd3b65c2b7872a0780e1330d22dc01669a5e80636449375f4ac0cd826aa3a4a0",
+      "bytes": 273372,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals0.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals8",
+      "sourceSHA256": "54b3d090b4b56c23f8c2dc28931527a5431bc5bd907d62828fc1a926716bed20",
+      "objectSHA256": "f5fed58678dd9db9ab22bae25b0199705f0c236ddcdea7a7eda0883ff0f5a8bf",
+      "bytes": 272476,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals8.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals16",
+      "sourceSHA256": "cde5b4550b31388a1237a5ad162eb32a8db3d66d4cf19ea870f6032617453e79",
+      "objectSHA256": "f2a7948cf1d1c135e183590b03754ba0882a9ba65f8f8fced435d12c92369705",
+      "bytes": 271924,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals16.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals24",
+      "sourceSHA256": "ffd9954da1e49ff9ec512c3fd232dfb5ac67c7515b5466a24c4516ca88a91648",
+      "objectSHA256": "2bdf5be0f3c54cac2bc1d50f5995e50e0ab037953847573233cd6167f888eeab",
+      "bytes": 272277,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals24.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals32",
+      "sourceSHA256": "25e8c3c84947c700ca83f0554c0b8d1dafb6bb454fc1163521135e2aafb6ed3b",
+      "objectSHA256": "35a26fe4cf3ce5fa3bd83afed169b259d0859447830bb7af3c582a9d3dcc13c5",
+      "bytes": 271807,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals32.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals40",
+      "sourceSHA256": "bf9976b95886ea7426b5b4814b845cf659ea5b77abdd137498d3352af08967ca",
+      "objectSHA256": "dad82b8a2a6794e1fe3d399563bd56517ed8a28a4dda44251ca1b03ea65e823c",
+      "bytes": 272237,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals40.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals48",
+      "sourceSHA256": "51930d762c1e38346cdbefc42db53a478feb761ca220de25536c9b8d85fbd8f7",
+      "objectSHA256": "df98754c9d046cb607f8ea15ab323fe93933ff91439fe994f6ad8c016730f69f",
+      "bytes": 271543,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals48.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals56",
+      "sourceSHA256": "00fa50e18986fbd31f864684f095895a97f47fc61df71ae64efcea9309d13498",
+      "objectSHA256": "b7af3d011e901529ccfaacedc6ed401d53d3b13536650c23674a580a5bb66585",
+      "bytes": 272171,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals56.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals64",
+      "sourceSHA256": "0f63c48ad2e6dfce132c4b22dedfee66dd926ea050db6848604c3df3e84985d2",
+      "objectSHA256": "52a857c7e188526e9a2d4d9c1247fa2df25199cd952dfda81ca4a1742b617446",
+      "bytes": 271834,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals64.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals72",
+      "sourceSHA256": "61472686113d3df403d228220e9e97d8a084f668c8c1aa852ff6b6128e90aa82",
+      "objectSHA256": "a76920be03c1bb4334d4fefab118696953876a31a4d5e06d04e364d7108bda52",
+      "bytes": 271567,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals72.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals80",
+      "sourceSHA256": "507f053151653ea9c37b9acedc2f8f05a774a2bb308a4426d838c7d96ce2a59f",
+      "objectSHA256": "4b01a0a4788d4a1118094e8a16f9f91e7129e2e71dc7201caef2fba25b701196",
+      "bytes": 271665,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals80.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals88",
+      "sourceSHA256": "135fe601ff09c3ce10792d58a5e0e0437139b856cfafe3d9961883ed8dfa032b",
+      "objectSHA256": "0008fd227cbba04e9f602bd06f905366cc41ff5a70a5c6ceb88875ce49d7ff3e",
+      "bytes": 272008,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals88.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals96",
+      "sourceSHA256": "f8ac456a3e0d8047833b9d6540c8250441b45185bedf582c602fe83bdd5a4ad9",
+      "objectSHA256": "995f991cda371e3d5132989ec530709b1697e2bcc8be96fe6d50a1630e26260f",
+      "bytes": 271765,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals96.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals104",
+      "sourceSHA256": "93eff09045a6d2384181126932c633af78ff3141863b2e23852b0260877a2706",
+      "objectSHA256": "4606c50927c8f39d1339fd879798508d7d18170d514962768d504246b46dcbb4",
+      "bytes": 272358,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals104.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals112",
+      "sourceSHA256": "80cade84cb537a2d7488d796d8d8806f75fb42be569a844ad45d7aa03c32f7e0",
+      "objectSHA256": "34fcc523f4b614a1e8ba953c13959eb3189a7f0ed9f6ce11152bd151981725f4",
+      "bytes": 272149,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals112.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals120",
+      "sourceSHA256": "14960555a0e7e39e02b7786bbc025dae905cfcbd2960b5484c7029d7145b7381",
+      "objectSHA256": "be7424173e5dddd78b63260190da74197810cb5d21834f1ebf2944e724afbf29",
+      "bytes": 272019,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals120.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals128",
+      "sourceSHA256": "4aed3e5e084d4b571f7532e9f112acbc1ed001befaa39ef7213d88670d833c9c",
+      "objectSHA256": "1d95e0cf1f4f9a1c8f465245c78ca18935b03e3ef9ca02cb05879b81b344d550",
+      "bytes": 272918,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals128.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals136",
+      "sourceSHA256": "255b8723004587e0bc81e4065352f7e2912cd5fc60483ea62ae5ca2dfe757a59",
+      "objectSHA256": "029b2f4af1648c801570d75b78200fa63c1340c6c79a555e21c7d589fe94fa37",
+      "bytes": 272887,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals136.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals144",
+      "sourceSHA256": "dbb53f71acc65093e6a08265346b2a89ec31f196b7919a57e9146cefdf8b8772",
+      "objectSHA256": "ed2cb06aba632b4edd7e9aee2be5745dab479953477f30b360f5b2844c120fe5",
+      "bytes": 272444,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapJ7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals144.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Locals",
+      "sourceSHA256": "346f08e96a580b01729f75d951e96ba88e3b2aecc055ab6f915704329d6b1f0f",
+      "objectSHA256": "3e95a19e0a02e464a0029b4a39b596e29654e9e859cfb3d1d913bb84c78c4b9e",
+      "bytes": 8543,
+      "imports": [
+        "FriedlandCapPackedSound",
+        "RaisedFiniteCapJ7A1Locals0",
+        "RaisedFiniteCapJ7A1Locals8",
+        "RaisedFiniteCapJ7A1Locals16",
+        "RaisedFiniteCapJ7A1Locals24",
+        "RaisedFiniteCapJ7A1Locals32",
+        "RaisedFiniteCapJ7A1Locals40",
+        "RaisedFiniteCapJ7A1Locals48",
+        "RaisedFiniteCapJ7A1Locals56",
+        "RaisedFiniteCapJ7A1Locals64",
+        "RaisedFiniteCapJ7A1Locals72",
+        "RaisedFiniteCapJ7A1Locals80",
+        "RaisedFiniteCapJ7A1Locals88",
+        "RaisedFiniteCapJ7A1Locals96",
+        "RaisedFiniteCapJ7A1Locals104",
+        "RaisedFiniteCapJ7A1Locals112",
+        "RaisedFiniteCapJ7A1Locals120",
+        "RaisedFiniteCapJ7A1Locals128",
+        "RaisedFiniteCapJ7A1Locals136",
+        "RaisedFiniteCapJ7A1Locals144"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1LocalProofs.localKernel"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Locals.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Rows",
+      "sourceSHA256": "2b47c6a072433f46829d37b98faa3f9e26196406bf4278c66ba8a73fcc2ac86c",
+      "objectSHA256": "05fbb44ece0e97ec0845978fff0918db5e97db891ec1395b956f7b751503f8fa",
+      "bytes": 1267708,
+      "imports": [
+        "FriedlandCapPackedDefs"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Rows.lean"
+    },
+    {
+      "name": "FriedlandPackedTiles",
+      "sourceSHA256": "426137ab907d52a1af30bdb30f52c8b8fec4b67233583bb6a678f0d5e9a43f1b",
+      "objectSHA256": "39aca165f6904aba7771c039c9261f577f017568ea6335a131de13232583f377",
+      "bytes": 703,
+      "imports": [
+        "FriedlandCapPackedDefs"
+      ],
+      "audits": [
+        "FriedlandCapPacked.append_val"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandPackedTiles.lean"
+    },
+    {
+      "name": "FriedlandPackedRanges",
+      "sourceSHA256": "29343a1e0e04789526319ab581f1f6eeab2f9295bd750ee152e2b2c87a55c14c",
+      "objectSHA256": "961287d9725bbd74d5ca0085d098a4281142ff25dd00854483fa174bb51d41cd",
+      "bytes": 644,
+      "imports": [
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "FriedlandCapPacked.range_add"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandPackedRanges.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1PhysicalRows",
+      "sourceSHA256": "1feda7d3a31bb497bce229cea06923f7651bf9e9613318f87521e29e3d575e83",
+      "objectSHA256": "848504cc06f9e2d9a978ba1e1319e9007636c0ebb8bba08417134d49e1ea10bf",
+      "bytes": 14804,
+      "imports": [
+        "RaisedFiniteCapJ7A1",
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedRanges"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.globalRows"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1PhysicalRows.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles0",
+      "sourceSHA256": "0a41b2e8a803da8a10e42b7648c562004a91203b15665f508471602675dc9e99",
+      "objectSHA256": "ebdb50ce8ba0fd8847c308a51f8b653e84844d6e8425033ea81e64ed3455b619",
+      "bytes": 1767593,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p0"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles0.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles256",
+      "sourceSHA256": "62b4e07c8994f64b70704bbabc50f6b8d8a526cff94945a5cfcfb5fcd8786b27",
+      "objectSHA256": "d43f71f0d4689ff3edb5ff1470a19823d5a2229745ba061fd7e4520f49eab02f",
+      "bytes": 1768401,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p256"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles256.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles512",
+      "sourceSHA256": "09c9b9805cfb09bf908becfaa9e61ccda7ad5d3c7850bbacef3a5cbff766d124",
+      "objectSHA256": "4f150399f2e6bd006119e5aaee90e47d7d012b62367dce89bb8bb2cf7c9eaedc",
+      "bytes": 1768408,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p512"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles512.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles768",
+      "sourceSHA256": "68732274fec19ba56c8ac3491bd70eed3907a0f5932383879712869bf4baf583",
+      "objectSHA256": "1afe93612c557fabe9a039e66c40cb59a77182477f477c8e3aea3e7be90f3c44",
+      "bytes": 1768401,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p768"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles768.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1024",
+      "sourceSHA256": "f933c8859a652a48a9ed259fd903db901ca713786a358c57b1c684092b741b31",
+      "objectSHA256": "79f3ea906687ae1eb22c644f299999a950d08d4c462856f335086e1e75ff670d",
+      "bytes": 1769246,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p1024"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles1024.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1280",
+      "sourceSHA256": "bd6f57b857e0e399162d5e49e5f9c973d071f77a7f5905110980ff30850510dc",
+      "objectSHA256": "b70a64fd163123b2b2740dc9d62c7f7121322f31edc5aafc9e0ccd5b0fd414b7",
+      "bytes": 1769244,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p1280"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles1280.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1536",
+      "sourceSHA256": "632a8d6775c69a87e58b24d08383ec5c0a6dc1e4407a73529cfd0e61daf8292f",
+      "objectSHA256": "26790905936586ebb9ccf600ffd7425f82845e19e03c3d0eb606bb3d64b541cc",
+      "bytes": 1769256,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p1536"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles1536.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles1792",
+      "sourceSHA256": "40a97804c9c57ea5b536251d3629f3ab3b600a256028e43eb25edf50fb595eac",
+      "objectSHA256": "a1e142322d50a73d1877c54491708a3bc04b5d06b5b54bcee65f2345459d1753",
+      "bytes": 1769245,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p1792"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles1792.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Tiles2048",
+      "sourceSHA256": "7bb7fa28efbd5b47d89c29b9239ec49713eda7d08d5b2d7a90c376d557bb74a4",
+      "objectSHA256": "77fa5f1722bb24629767565c04360b052538dca31e0998a90023ced1a2f61656",
+      "bytes": 1444375,
+      "imports": [
+        "RaisedFiniteCapJ7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.p2048"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Tiles2048.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Global",
+      "sourceSHA256": "01ef8365c4cfbd8dfbf7fb098e9da20b6ce4d3b2288a9b19a24bfddb7d0de23d",
+      "objectSHA256": "8094aeebb80cb5af17988bc19f638904cd0d65aaea296f5c9b3b63a32dd4794b",
+      "bytes": 3823,
+      "imports": [
+        "FriedlandCapPackedSound",
+        "RaisedFiniteCapJ7A1PhysicalRows",
+        "RaisedFiniteCapJ7A1Tiles0",
+        "RaisedFiniteCapJ7A1Tiles256",
+        "RaisedFiniteCapJ7A1Tiles512",
+        "RaisedFiniteCapJ7A1Tiles768",
+        "RaisedFiniteCapJ7A1Tiles1024",
+        "RaisedFiniteCapJ7A1Tiles1280",
+        "RaisedFiniteCapJ7A1Tiles1536",
+        "RaisedFiniteCapJ7A1Tiles1792",
+        "RaisedFiniteCapJ7A1Tiles2048"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Tiles.globalKernel"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Global.lean"
+    },
+    {
+      "name": "RaisedFiniteCapJ7A1Ranks",
+      "sourceSHA256": "c255a19f04454ab31a5b626dedb833af19cca7bdea6cbadb948e42117b25f2b5",
+      "objectSHA256": "ee48b10dc3e8d175e0ee76bf56ee5c00a1045e8e29ee2a79d7275906039990dc",
+      "bytes": 609,
+      "imports": [
+        "RaisedFiniteCapJ7A1Locals",
+        "RaisedFiniteCapJ7A1Global"
+      ],
+      "audits": [
+        "RaisedFiniteCapJ7A1Ranks.localKernel",
+        "RaisedFiniteCapJ7A1Ranks.globalKernel"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapJ7A1Ranks.lean"
+    },
+    {
+      "name": "FriedlandPacketLogic",
+      "sourceSHA256": "aebd64f7402b3dc60bcd9e201f82798eac11b8f4fba626d84c254dfc392be526",
+      "objectSHA256": "ea9d7f12fb1e6baea0b5a005b54127557dbfa3c8576feab20eeb04661f8b52d5",
+      "bytes": 12349,
+      "imports": [
+        "FriedlandPacketData",
+        "SectorStarCap"
+      ],
+      "audits": [
+        "FriedlandPacketChart.verified",
+        "FriedlandPacketChart.cap"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandPacketLogic.lean"
+    },
+    {
+      "name": "FriedlandFiniteJ7A1Cap",
+      "sourceSHA256": "418d1d98791cc917620c4f243721690d5afb5f415b9fb9ea2f77b7fdfa692c27",
+      "objectSHA256": "d83fe42c479b1dacf2b10e897a21f41f71dda7659c8b493590e0fd4a766e40ad",
+      "bytes": 554,
+      "imports": [
+        "RaisedFiniteCapJ7A1Reads",
+        "RaisedFiniteCapJ7A1Ranks",
+        "FriedlandPacketLogic"
+      ],
+      "audits": [
+        "FriedlandFiniteJ7A1Cap.verified"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandFiniteJ7A1Cap.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7",
+      "sourceSHA256": "ac07e5e150edfef0d33cdd3742041cc0fb158586a5505f9287877ebbf34d2406",
+      "objectSHA256": "13ab30d578139edc8b7be9705981a64494d9ca42bb5426a7552f1e1b0241580e",
+      "bytes": 619998,
+      "imports": [
+        "FriedlandPacketData"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1",
+      "sourceSHA256": "e6e3cc6187b74846d330e97d31e6d1da2b0156213d49c454c5c86e9125da3b9e",
+      "objectSHA256": "abc4e9c6bf7875edc9ae43d4259296832238035242fc9f2fe6486ff7a01f5c78",
+      "bytes": 2868,
+      "imports": [
+        "RaisedFiniteCapD2J7"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Products",
+      "sourceSHA256": "12be94b37ba485f41b4de675e3dcaffa0d8b45494d8b4d625e8f34eb71e64ddb",
+      "objectSHA256": "4f497d5a667bf94786c457cdac3e1fc99e635c1536399882767e85bbb79fec40",
+      "bytes": 95963,
+      "imports": [
+        "RaisedFiniteCapD2J7A1",
+        "FriedlandPackedProducts"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1.dots"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Products.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Meta",
+      "sourceSHA256": "c6cdaa33894285295c163edd81397fceedb5bba2a196c73e490c4f2a0f899382",
+      "objectSHA256": "76c414d6e32547cc0cd70d5c1766b6016624c430934ba9a353325b7dfb481667",
+      "bytes": 9432,
+      "imports": [
+        "RaisedFiniteCapD2J7A1",
+        "FriedlandFixtureBlocks"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1.from_products"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Meta.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1PackedColumns",
+      "sourceSHA256": "4cb5e4e36f23d074ec455df5031b7e7e87cdc74c51fe9b4919269203a12a0180",
+      "objectSHA256": "6aa313cc8f376f33a7d36f797067057df22066b6a32022d3a7d159f606766c7e",
+      "bytes": 135640,
+      "imports": [
+        "RaisedFiniteCapD2J7A1",
+        "FriedlandWordTranspose",
+        "FriedlandFixtureBlocks"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1.columns"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1PackedColumns.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1FastReads",
+      "sourceSHA256": "7c439414527b4b0d558f1cab39aa6d2fac8fe2e5edd0f794431ad0b58cc0a63f",
+      "objectSHA256": "b9786808aed5aab90b96b5dd3b3d651c3c2130c58c354c491c5d73bc113c4c2a",
+      "bytes": 395,
+      "imports": [
+        "RaisedFiniteCapD2J7A1Products",
+        "RaisedFiniteCapD2J7A1Meta",
+        "RaisedFiniteCapD2J7A1PackedColumns"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1.fastReadbacks"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1FastReads.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals0",
+      "sourceSHA256": "fd45eb4e18a5aceba7700a48f44cbe43f797fbd761118e575e6ad31473589220",
+      "objectSHA256": "0c85e1114c5ae16b7f827b783e5b5e0d41a00ff67af97e333ba61f17deed80b3",
+      "bytes": 275028,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals0.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals8",
+      "sourceSHA256": "8cb82fe864a8a674f3dedd32455014fc78610847420666b77d5acaf933e65516",
+      "objectSHA256": "23d11172af86783f001736df35b40aa9df33a69d9bb7496b8b1cdb9a237f2f38",
+      "bytes": 273394,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals8.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals16",
+      "sourceSHA256": "17e67bf16d3a8bf0725c560fee1683af1def064f71fc731126a86eb89f0627e5",
+      "objectSHA256": "9e29aac4b87837a52b100c5c5e5e735a5184abb5694827142ef154112b20849a",
+      "bytes": 272992,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals16.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals24",
+      "sourceSHA256": "a1782f7187fe9ea97074e72677dbe0cabd96561ccf82a42b1d31bd611c291192",
+      "objectSHA256": "7e23f5796c1cd1ebb55b9d11e29694e0a1d5e6c62f98140526237820d55524d6",
+      "bytes": 273138,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals24.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals32",
+      "sourceSHA256": "0f794d4290c66b298169efc5137b4fa824ede067fb473bca8c70ebecf7690f1e",
+      "objectSHA256": "286e2054c4f4de009d6e6c213c1b89660d9e5c4c778c0ed936cbfd2ba8ac525d",
+      "bytes": 273613,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals32.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals40",
+      "sourceSHA256": "da0f22c5c6ae88cda152b78ede504e08889aa4d57e601db4c8a46376a1678c25",
+      "objectSHA256": "6ddb030064a0fe359faaf353caf7d597636ebaa0f49897e542fcab380a9d561b",
+      "bytes": 273490,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals40.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals48",
+      "sourceSHA256": "e785b5964dba7e95c8c434279d0925a4794b34b598ced06f11e216490be2e8c9",
+      "objectSHA256": "6cb921a21f1157d125d55e17039a7e0f1721295457ada41c272ba43c0782b2a7",
+      "bytes": 273415,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals48.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals56",
+      "sourceSHA256": "1721abbb9cf0a9463c3c6a6959a3ceabd04063f232515937ed90a8a8b6cd4f49",
+      "objectSHA256": "d10f4588dac34f77f74574ddee4f56262feada4827a33e2e474bdcd6b564b459",
+      "bytes": 272998,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals56.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals64",
+      "sourceSHA256": "e25ff46fb39a0410254b4677411bfde70cdb654c97cf96386496bc62b98b45ef",
+      "objectSHA256": "c15926fa2ce7a18644e50c539425b861827f4d212289ae9fb545aefa147ce32b",
+      "bytes": 273131,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals64.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals72",
+      "sourceSHA256": "5fe689ccab8bb8d0e76e83afb31ef36e2786c1f3559d54fb1b94133016828452",
+      "objectSHA256": "ec26e538422fb677aa6dbe2b7372b37991ded8befb26e964a6154a1a09b162ed",
+      "bytes": 171147,
+      "imports": [
+        "FriedlandCapPackedDefs",
+        "RaisedFiniteCapD2J7A1"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals72.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Locals",
+      "sourceSHA256": "276ac4bdc7b41edb278d5554f94d58f40eee7da3102a1b5a66b45a19075b29b4",
+      "objectSHA256": "6cc73f560529385f44a926b8822d7dd034e512baeb4a0f02ea9dc6e71c0ebc4c",
+      "bytes": 4753,
+      "imports": [
+        "FriedlandCapPackedSound",
+        "RaisedFiniteCapD2J7A1Locals0",
+        "RaisedFiniteCapD2J7A1Locals8",
+        "RaisedFiniteCapD2J7A1Locals16",
+        "RaisedFiniteCapD2J7A1Locals24",
+        "RaisedFiniteCapD2J7A1Locals32",
+        "RaisedFiniteCapD2J7A1Locals40",
+        "RaisedFiniteCapD2J7A1Locals48",
+        "RaisedFiniteCapD2J7A1Locals56",
+        "RaisedFiniteCapD2J7A1Locals64",
+        "RaisedFiniteCapD2J7A1Locals72"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1LocalProofs.localKernel"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Locals.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Rows",
+      "sourceSHA256": "fc75d0d66bce0b1c38b7a2cbb082ac7e20c7217c44a7c27b5f095825be489b1b",
+      "objectSHA256": "7fbe7a05442603e9c2eac9b8c3db949ef92e0521500809ced582445ca4e15928",
+      "bytes": 326388,
+      "imports": [
+        "FriedlandCapPackedDefs"
+      ],
+      "audits": [],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Rows.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1PhysicalRows",
+      "sourceSHA256": "15c1766ce6b24048112bd551a477cd63f89eb8269f34e6772d151942c982a824",
+      "objectSHA256": "4262b3c0b19d12520ced0cfe1f1423d3552e6d2f09ccd3dcfad0cf3e2213beee",
+      "bytes": 7776,
+      "imports": [
+        "RaisedFiniteCapD2J7A1",
+        "RaisedFiniteCapD2J7A1Rows",
+        "FriedlandPackedRanges"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Tiles.globalRows"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1PhysicalRows.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles0",
+      "sourceSHA256": "454096afe88c58d6a8ebcd26af820258d0af4ca9d0e2411eff526288c5f07e85",
+      "objectSHA256": "ecfee84b214b70423f37bc9c38dc87ad736f191f45df2454f94c352d4dec2597",
+      "bytes": 452338,
+      "imports": [
+        "RaisedFiniteCapD2J7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Tiles.p0"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Tiles0.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles256",
+      "sourceSHA256": "3562afa2c4e59b9c5945b3a1d767c003fdac871a77c05e4a5ea1aa26e7f35299",
+      "objectSHA256": "5ade1f45bd15794996e3678a51a82505912c1b60276bec00728d8decd2d8698b",
+      "bytes": 452745,
+      "imports": [
+        "RaisedFiniteCapD2J7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Tiles.p256"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Tiles256.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles512",
+      "sourceSHA256": "c22583ea00cffec817134f47f1de4221dd1332625fe7912604e6ff88e956716f",
+      "objectSHA256": "8f7598b0f7f929c9b98153243cdcc7b30ae1bbdeaeb87459fcfb405d990a3516",
+      "bytes": 452750,
+      "imports": [
+        "RaisedFiniteCapD2J7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Tiles.p512"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Tiles512.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles768",
+      "sourceSHA256": "81a323c7aaddc92ba11c29e9ff53b50c57ed690eb4206b87e8a8721a0297954d",
+      "objectSHA256": "5674f814602310bef54651842fafe55cec673a96eee379c1d87fd06e67e47b40",
+      "bytes": 452748,
+      "imports": [
+        "RaisedFiniteCapD2J7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Tiles.p768"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Tiles768.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Tiles1024",
+      "sourceSHA256": "6d9c449ea4a1772bf8114430b48b6c86775c481653dba7cd10e908ae866c786c",
+      "objectSHA256": "9afdf4ba2babac74bf7ae166f3b6e6729674020b82444d9b16c9a005c78c06c9",
+      "bytes": 191356,
+      "imports": [
+        "RaisedFiniteCapD2J7A1Rows",
+        "FriedlandPackedTiles"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Tiles.p1024"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Tiles1024.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Global",
+      "sourceSHA256": "cefd7eb21ced3ad425af8792a496811b7aa5721b57684433f8df7fb5b17ba0a4",
+      "objectSHA256": "217f376eb83f0a7fb603bc63d86efeb5fdc44d59dd741d10d7266eab74160b9b",
+      "bytes": 2304,
+      "imports": [
+        "FriedlandCapPackedSound",
+        "RaisedFiniteCapD2J7A1PhysicalRows",
+        "RaisedFiniteCapD2J7A1Tiles0",
+        "RaisedFiniteCapD2J7A1Tiles256",
+        "RaisedFiniteCapD2J7A1Tiles512",
+        "RaisedFiniteCapD2J7A1Tiles768",
+        "RaisedFiniteCapD2J7A1Tiles1024"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Tiles.globalKernel"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Global.lean"
+    },
+    {
+      "name": "RaisedFiniteCapD2J7A1Ranks",
+      "sourceSHA256": "db72ffa94bb632310763902cd2ced3b43db6b847fa0138f8a57786ad3d96b3e1",
+      "objectSHA256": "4ae01cf02cd0afdd45bc4587cba509da598dfbf483ea1293edc573e16d6c0a74",
+      "bytes": 629,
+      "imports": [
+        "RaisedFiniteCapD2J7A1Locals",
+        "RaisedFiniteCapD2J7A1Global"
+      ],
+      "audits": [
+        "RaisedFiniteCapD2J7A1Ranks.localKernel",
+        "RaisedFiniteCapD2J7A1Ranks.globalKernel"
+      ],
+      "surface": "certificate",
+      "member": "RaisedFiniteCapD2J7A1Ranks.lean"
+    },
+    {
+      "name": "FriedlandFiniteD2J7A1Cap",
+      "sourceSHA256": "556cd109393dc26d3b03a3a32f2596fc7c2d1f2f3c402646bbe9e8af89175999",
+      "objectSHA256": "70f03a8f2816368fd87076f6031f8bb5b549cb98af6e76042302d0301c341dd3",
+      "bytes": 598,
+      "imports": [
+        "RaisedCapPacking",
+        "FriedlandPacketLogic",
+        "RaisedFiniteCapD2J7A1FastReads",
+        "RaisedFiniteCapD2J7A1Ranks"
+      ],
+      "audits": [
+        "FriedlandFiniteD2J7A1Cap.verified"
+      ],
+      "surface": "release",
+      "path": "modules/FriedlandFiniteD2J7A1Cap.lean"
+    },
+    {
+      "name": "RaisedTwoSliceUnbalanced",
+      "sourceSHA256": "c1a3e287e07a3cbb3c53f90506775d41f82ec89cb87c8e79138e7747e64a3c29",
+      "objectSHA256": "0755930930ef4d484e96399382913264ded02495c949a8bae22a1ea7b585025f",
+      "bytes": 1836,
+      "imports": [
+        "RaisedTwoSliceCoordinates",
+        "FriedlandKnownUnbalanced"
+      ],
+      "audits": [
+        "FriedlandRaisedTwo.flat_cut",
+        "FriedlandRaisedTwo.unbalanced",
+        "FriedlandRaisedTwo.all_widths_of_critical"
+      ],
+      "surface": "handoff",
+      "path": "cyclic-ranges/continuation/above-two-fifths/arithmetic/RaisedTwoSliceUnbalanced.lean"
+    },
+    {
+      "name": "FriedlandThreeSliceBand",
+      "sourceSHA256": "381fdce6f690662fbd63463a819987b0da8fc397ed8d5fc9782a902da3c71fe2",
+      "objectSHA256": "887c8be8361276b9486f7d3f8094607187dad12c24a2977098d056e4545002e7",
+      "bytes": 3087,
+      "imports": [
+        "FriedlandBandClosure",
+        "RaisedFlexibleFull",
+        "RaisedFourAnalytic",
+        "FriedlandFiniteJ7A1Cap",
+        "FriedlandFiniteD2J7A1Cap",
+        "RaisedTwoSliceUnbalanced"
+      ],
+      "audits": [
+        "FriedlandThreeSliceBand.packets",
+        "FriedlandThreeSliceBand.first",
+        "FriedlandThreeSliceBand.second",
+        "FriedlandThreeSliceBand.band",
+        "FriedlandThreeSliceBand.all_raised_widths"
+      ],
+      "surface": "release",
+      "path": "FriedlandThreeSliceBand.lean"
+    }
+  ]
+}
