@@ -11,11 +11,12 @@ respectively. The general conjecture remains open.
 ## Two-Fifths Line
 
 Fix `a = 10` and `c = floor(43(b+8)/5)`. Lean proves the predicted rank at
-every middle width from **193 through 789**, starting with the first critical
-width. These are 597 consecutive exact ranks. For **193 through 536**,
+every middle width from **193 through 790**, starting with the first critical
+width. The continuous-width theorem covers 193–789, and the width 790
+certificate supplies the 598th consecutive exact rank. For **193 through 536**,
 Lean also proves the rank at the maximum eligible third side and throughout
 the corresponding plateau, covering 344 consecutive middle widths.
-[Continuous-width proof](cyclic-ranges/continuation/FriedlandRounded789.lean) · [Full-plateau theorem](cyclic-ranges/continuation/FriedlandPlateaus536.lean) · [Construction and replay](cyclic-ranges/continuation/OVERVIEW.md)
+[Continuous-width proof](cyclic-ranges/continuation/FriedlandRounded789.lean) · [Width 790 theorem](cyclic-ranges/continuation/endpoints/Friedland790.lean#L6575) · [Full-plateau theorem](cyclic-ranges/continuation/FriedlandPlateaus536.lean) · [Construction and replay](cyclic-ranges/continuation/OVERVIEW.md)
 
 | Middle width | Third dimension | Generic complex rank |
 |---:|---:|---:|
@@ -25,6 +26,7 @@ the corresponding plateau, covering 344 consecutive middle widths.
 | 430 | 3,765 | 3,852 |
 | 430 | 3,766 | 3,852 |
 | 431 | 3,775 | 3,861 |
+| 790 | 6,862 | 7,077 |
 
 The neighboring-width Lean proof narrowed 10 × 430 × 3,766 to 3,852 or 3,853.
 Adding the last slice costs 448 dimensions in the parameter count and leaves
@@ -53,6 +55,12 @@ witness over the field of order 7,723 yields a coupled system of rank
 The final block uses a 50 × 50 minor of 3,069. These nonzero residues
 certify the upper bound over the complex numbers. The lower bound follows
 from the parameter count. [Mathematical argument](rank-3861/PROOF.md) · [C++17 verifier](rank-3861/verify_gap431.cpp)
+
+For 10 × 790 × 6,862, the cyclic construction over the field of order
+28,309 gives a coupled normal system of rank 176,925. Its two shared
+minors are 3,383 and 1,740. An independent characteristic-two witness
+has projected packet ranks 9,875 and 9,050. The exact generic rank is
+7,077. [Width 790 mathematical argument](cyclic-ranges/continuation/certificates/width-790/PROOF.md) · [Binary certificate](cyclic-ranges/continuation/certificates/width-790/binary/README.md)
 
 ## Integer and Rational Offsets
 

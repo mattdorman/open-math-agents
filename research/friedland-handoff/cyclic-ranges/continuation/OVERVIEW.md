@@ -57,6 +57,16 @@ the field of order 73,961. A separate construction over the binary field
 gives a 7,525 × 7,525 determinant of one. The dimension count is exact,
 with no spare parameter. [Cyclic proof](certificates/seed-1032/PROOF.md) · [Binary proof](certificates/seed-1032/binary/README.md)
 
+## The Next Endpoint
+
+At **10 × 790 × 6,862**, Lean verifies generic rank **7,077**. This
+adds the middle width immediately beyond the interval through 789.
+The cyclic verifier over the field of order 28,309 reconstructs the
+point configuration from 274 bytes. Its two shared minors are 3,383
+and 1,740. The independent binary verifier obtains full column ranks
+9,875 and 9,050 for the two packet shapes.
+[Lean theorem](endpoints/Friedland790.lean#L6575) · [Cyclic proof and replay](certificates/width-790/PROOF.md) · [Binary proof and replay](certificates/width-790/binary/README.md)
+
 ## Exact Residue Classes at Every Critical Width
 
 Write `v(b) = 9b − floor(b/24)`. For every `b ≥ 1200` outside the
@@ -106,6 +116,15 @@ c++ -O2 -std=c++17 certificates/rounded-endpoints/verify_endpoints.cpp -o /tmp/f
 /tmp/friedland-endpoints < certificates/width-743/certificates-743.txt
 /tmp/friedland-endpoints < certificates/seed-1032/certificates-1032.txt
 python3 -B certificates/rounded-endpoints/repair/verify_repair.py certificates/rounded-endpoints/verify_endpoints.cpp
+/tmp/friedland-endpoints < certificates/width-790/certificates-790.txt
+```
+
+The individual width-790 endpoint and its shared foundation can be
+replayed from this directory with a built checkout of the pinned
+formal-conjectures project and Lean 4.33.1 on the path.
+
+```sh
+python3 -B endpoints/replay_endpoint.py /path/to/formal-conjectures 790
 ```
 
 To check the multiway theorem, use a built formal-conjectures checkout at

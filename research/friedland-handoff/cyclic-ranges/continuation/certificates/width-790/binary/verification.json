@@ -1,0 +1,36 @@
+{
+  "format": [
+    10,
+    790,
+    6862
+  ],
+  "genericRank": 7077,
+  "prime": 2,
+  "coordinateSamples": 6320,
+  "extraSamples": 757,
+  "commonNormalDimension": 823,
+  "localNormals": 412,
+  "equationsPerNormal": 765,
+  "normalDimension": 25,
+  "packets": [
+    {
+      "relationRows": 12,
+      "active": 395,
+      "copies": 17,
+      "rows": 9876,
+      "columns": 9875,
+      "rank": 9875
+    },
+    {
+      "relationRows": 11,
+      "active": 362,
+      "copies": 1,
+      "rows": 9053,
+      "columns": 9050,
+      "rank": 9050
+    }
+  ],
+  "certificateSHA256": "00b9023d8d8baf06920c30a10b14a536f24dacfb2fa08b10bb66d5130d0a3ee8",
+  "verifierSHA256": "60953816fc90264b2435f7f68eeffa427a1ee6cd6863007850be9c7db7a88b83",
+  "replaySeconds": 30.974
+}
