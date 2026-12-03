@@ -16,7 +16,7 @@ from check_controls import check_target_hypotheses, convex_subsets, determinant,
 from check_nested_edge import Geometry
 
 
-def find_certificates(geometry, active, hexagons, corners):
+def find_certificates(geometry, active, hexagons, corners, *, require_marked=True):
     pairs_to_quartets = defaultdict(int)
     quartet_indices = {}
     for h in sorted(hexagons):
@@ -29,15 +29,15 @@ def find_certificates(geometry, active, hexagons, corners):
     edge_masks = [subset_mask(edge) for edge in zip(corners, corners[1:])]
     marked_quartets = sum(1 << idx for q, idx in quartet_indices.items()
                           if any((q & e).bit_count() == 1 for e in edge_masks))
-    unmarked = active & ~subset_mask(corners)
+    candidates = active & ~subset_mask(corners) if require_marked else active
     found = {}
     accessible = 0
     conflicts = 0
-    for i, j, k in combinations(labels(unmarked), 3):
+    for i, j, k in combinations(labels(candidates), 3):
         bi, bj, bk = geometry.bits[i], geometry.bits[j], geometry.bits[k]
         triple = bi | bj | bk
         pool = pairs_to_quartets[bi | bj] & pairs_to_quartets[bi | bk] & pairs_to_quartets[bj | bk]
-        marked = pool & marked_quartets
+        marked = pool & marked_quartets if require_marked else pool
         if not marked:
             continue
         accessible += 1
@@ -85,16 +85,22 @@ def controls():
     sources = {k: integer_points(v['points']) for k, v in data['sources'].items()}
     for c in data['configurations']:
         ids = c['labels']
-        yield c['name'], [sources[c['source']][i] for i in ids], [ids.index(i) for i in c['corners']], ids, c['expected_heptagons']
+        yield (c['name'], [sources[c['source']][i] for i in ids],
+               [ids.index(i) for i in c['corners']], ids, c['expected_heptagons'], c['expected_heptagons'])
     c = json.loads((folder / 'interior_control.json').read_text())
-    yield c['name'], integer_points(c['points']), c['corners'], list(range(len(c['points']))), len(c['heptagons'])
+    yield (c['name'], integer_points(c['points']), c['corners'],
+           list(range(len(c['points']))), len(c['heptagons']), len(c['heptagons']))
+    original = data['configurations'][0]
+    shifted = sorted((set(original['labels']) - {0}) | {7})
+    yield ('Replacement of 0 by 7', [sources[original['source']][i] for i in shifted],
+           [shifted.index(i) for i in original['corners']], shifted, 360, 0)
 
 
 def main():
     options = ArgumentParser(description=__doc__)
     options.add_argument('--deletions', action='store_true', help='Also test all seven heptagon-free 32-point controls.')
     args = options.parse_args()
-    for name, points, corners, ids, expected in controls():
+    for name, points, corners, ids, expected, recovered in controls():
         family = convex_subsets(points)
         hexagons = {h for h in family if h.bit_count() == 6}
         actual = {h for h in family if h.bit_count() == 7}
@@ -110,7 +116,17 @@ def main():
             assert actual == {subset_mask(vertices) for vertices in stored['heptagons']}
             assert all(not h & subset_mask(hull) for h in actual)
         accessible, conflicts, result = find_certificates(geometry, geometry.full, hexagons, corners)
-        assert set(result) == actual
+        assert set(result) <= actual and len(result) == recovered
+        if recovered == 0:
+            assert not any(h & subset_mask(corners) for h in actual)
+            all_triples, all_conflicts, all_outputs = find_certificates(
+                geometry, geometry.full, hexagons, corners, require_marked=False)
+            assert len(hexagons) == 45_478 and not all_conflicts and not all_outputs
+            print(name, json.dumps(dict(hexagons=len(hexagons), actual=len(actual),
+                                        marked_accessible_triples=accessible, marked_outputs=len(result),
+                                        all_accessible_triples=all_triples, unrestricted_outputs=len(all_outputs))),
+                  flush=True)
+            continue
         for h, witness in result.items():
             verify_witness(points, hexagons, h, witness)
         h = min(result)

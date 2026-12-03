@@ -74,8 +74,13 @@ The audit starts with the lists of convex hexagons. It searches for an unmarked 
 | One-point replacement | 35 | 180 / 180 |
 | Four-extender alternative | 263 | 100 / 100 |
 | Interior heptagons | 261 | 12 / 12 |
+| Replacement of 0 by 7 | 34 | 0 / 360 |
 
 The seven 32-point deletions of the unique-heptagon control give zero conflicting comparisons. The replacement control illustrates the extra reach of the six-hexagon test. For the triple with source labels $10,11,12$, the marked quartet $9,23,28,41$ and the unmarked quartet $0,2,14,18$ have opposite views. The second quartet supplies the seven. In the interior control **all** convex heptagons avoid **every** vertex of the ambient hull. Lean verifies the literal nontriangular hypotheses, an actual heptagon, and the failure of the proposed hull-vertex strengthening. The exact enumeration finds twelve. [Interior obstruction](InteriorHeptagons.lean) · [Coordinates](interior_control.json)
+
+A fifth control rules out requiring this test in the universal proof. In the unique-heptagon configuration replace source label 0 by 7, retaining the three marked corners. The new set satisfies the nontriangular hypotheses and has 45,478 convex hexagons and 360 convex heptagons. The search over **every** candidate triple and every pair of quartets, with the marked-edge requirement removed, finds zero opposite comparisons. A separate monotone-chain hull enumeration agrees. The H2 hypotheses are kernel-checked. An angular-chain certificate still succeeds on this control using 42 marked hexagons and one order at root 62. Its verifier recovers the heptagons with labels $5,6,7,9,12,16,20$ and $5,6,7,9,12,16,21$. [H2 example](NoOppositeH2.lean) · [Exhaustive sextet test](check_six_hexagons.py) · [Chain certificate](shifted_chain_certificate.json) · [Replay](check_shifted_chains.py)
+
+In fact, once a marked quartet is known to accept each pair of a triple but reject all three together, the opposite-view test finds exactly the heptagons containing that triple. The other four vertices of any such heptagon provide the second quartet. [Equivalence](SixHexagons.lean)
 
 For five common candidates, a related sufficient condition uses only pairs. If the candidates can be colored with two colors so that the line through each like-colored pair separates the observers and each unlike-colored pair leaves them on the same side, every candidate triple extends exactly one of the two cores. A two-point core and a four-point core then force a seven. [General theorem](OppositeViews.lean)
 
@@ -83,11 +88,13 @@ For five common candidates, a related sufficient condition uses only pairs. If t
 
 Fix a marked vertex $r$ and three other points. A convex six-point repair containing all four fixes the rooted quadruple as convex. A four-point core containing $r$ can give the opposite sign under heptagon avoidance: if the core takes each of the three pairs, a positive rooted test would extend it with all three. **The core may be different for every triple.** A group of seven is convex when each of its four-subsets has an even number of negative rooted triples. This follows from the five-point determinant product. [Rooted repair closure](RootedRepairClosure.lean)
 
+An independently kernel-checked theorem proves the 27-hexagon implication for **every** injective rational placement of the 14 labels in general position, irrespective of coordinates or angular order. [Uniform fourteen-label theorem](InteriorRepairPattern.lean)
+
 The finite traces start with marked convex hexagons and use parity and the three-pair implication under the hypothesis of no heptagon. They force a contradiction from 21 selected hexagons on 11 labels in the unique-heptagon drawing, 38 on 19 labels in the four-extender drawing, and 27 on 14 labels in the interior drawing. [Parity evidence](repair_parity_evidence.json) · [Replay](check_repair_parity.py)
 
 The one-point replacement drawing demonstrates the limit of those rules. A complete abstract assignment to its 40,920 quadruples satisfies all 23,800 marked-repair inputs and every five-point parity equation. Each of its 4,272,048 seven-subsets has a negative quadruple. An angular order rules out this behavior. For four points in increasing angular order at one supported vertex, the four rooted triple defects change value at most once. [Angular order theorem](RootedPacket.lean) · [Abstract countermodel replay](check_repair_parity.py)
 
-At source label 62, **67 marked hexagons and one angular order on 21 relevant labels** force at least one of six specified seven-subsets to be convex. The reduced Boolean proof has 417 input clauses and 163 deductions. The standard-library checker verifies each source hexagon, the angular comparisons, the derivation of every clause, and every deduction. In the published drawing the convex candidate has source labels $5,6,10,11,12,14,18$. [Certificate](replacement_packet_certificate.json) · [Independent verifier](check_rooted_repair.py)
+At source label 62, **67 marked hexagons and one angular order on 21 relevant labels** force at least one of six specified seven-subsets to be convex. The reduced Boolean proof has 417 input clauses and 163 deductions. The standard-library checker verifies each source hexagon, the angular comparisons, the derivation of every clause, and every deduction. In the published drawing the convex candidate has source labels $5,6,10,11,12,14,18$. The full geometric implication for every realization, including the interpretation of all 417 clauses, passed the pinned Lean kernel. A smaller independent certificate uses 24 marked hexagons on 14 labels in the same angular order. [Uniform 21-label theorem](RootedReplacement.lean) · [21-label certificate](replacement_packet_certificate.json) · [14-label certificate](replacement_packet_14.json) · [Independent verifier](check_rooted_repair.py)
 
 Two quartets with the same line parity may hide different members of the common triple while their eleven points avoid a heptagon. The integer example satisfies all six hexagon tests and excludes every one of its 330 seven-subsets. [Different hidden vertices](DifferentHiddenExample.lean)
 
@@ -111,9 +118,11 @@ One 33-point integer example satisfies all the nontriangular hypotheses and has 
 
 The unique heptagon has two vertices that form an edge of the entire 33-point hull. Each of the 26 other points forms a triangle on that **same edge** containing the other five heptagon vertices strictly inside. Thus in every subset containing the heptagon and even one more point, its only two exposed vertices remain adjacent. Deleting points to expose a diagonal of this heptagon requires deleting all 26. The triangle and visibility claims are checked in Lean. The enumeration establishes uniqueness of the heptagon. [Visibility theorem](HiddenHeptagon.lean) · [Integer audit](check_repair_intersections.py)
 
+In that same 33-point configuration, a 14-point subset contains all three marked corners, an outside-diagonal point, all three ordered radial pairs, and repairs for **every** permitted deletion in the full set. The subset itself has zero convex heptagons. Fourteen is the minimum support size in this configuration, already forced by the two outer radial pairs. A proof that uses only the union of an arbitrarily selected collection of the stipulated witnesses can therefore miss the unique heptagon. [Construction](WitnessCore.lean) · [Minimum proof](WitnessMinimum.lean) · [Source-label witnesses](witness_protocol.json) · [Replay](check_witness_support.py)
+
 The first example has no nonconvex four-clique. In the third, that condition supplies a heptagon despite every repair graph having clique number at most six. The first two use the public 64-point binomial configuration recorded by **animeinc** in desk note 931163. A separate dynamic program verifies that 32 is the maximum heptagon-free subset size in that 64-point configuration. [Public coordinate source](https://lefttosolve.com/api/desk/board?problem=Erdos107.erdos_107&since=931162) · [Exact controls](controls.json) · [Integer audit](check_controls.py)
 
-The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The unique-heptagon control shows that a proof restricted to heptagons through the marked corners misses a genuine case. The six-hexagon theorem now couples different repair families, including families that reach a heptagon wholly inside the ambient hull. The remaining question is how to rule out 33-point configurations in which all compatible quartets agree on the line parity of every accessible triple, or to find a heptagon by another argument in that case.
+The open implication is to extract a forcing configuration from the deletion repairs and angular witnesses in **every** admissible H2 set. The unique-heptagon control shows that a proof restricted to heptagons through the marked corners misses a genuine case. The six-hexagon theorem now couples different repair families, including families that reach a heptagon wholly inside the ambient hull. The 360-heptagon control shows that agreement at every single triple can persist. Angular comparisons between different triples are one route beyond that obstruction.
 
 ## Reproduce
 
@@ -132,6 +141,9 @@ python3 "$research_dir/check_six_hexagons.py" --deletions
 python3 "$research_dir/check_paired_repairs.py" --classify --layouts
 python3 "$research_dir/check_repair_parity.py"
 python3 "$research_dir/check_rooted_repair.py"
+python3 "$research_dir/check_rooted_repair.py" "$research_dir/replacement_packet_14.json"
+python3 "$research_dir/check_shifted_chains.py"
+python3 "$research_dir/check_witness_support.py"
 ```
 
 The first command compiles into a temporary directory and audits the declarations again after a fresh import. The finite audits use Python’s standard library and exact integer arithmetic.
