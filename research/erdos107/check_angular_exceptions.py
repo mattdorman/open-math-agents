@@ -166,7 +166,27 @@ def check_reversed_side():
     largest = max(mask.bit_count() for mask in family)
     anchored = max(mask.bit_count() for mask in family if mask & 3 == 3)
     assert (largest,anchored) == (6,3)
+    check_four_deletions(side)
     return largest,anchored
+
+
+def check_four_deletions(side):
+    """Each of the 30-choose-4 deletions leaves a five-cup and a five-cap."""
+    chains = {1: [], -1: []}
+    for five in combinations(range(30), 5):
+        turns = {determinant(side[i],side[j],side[k]) > 0 for i,j,k in combinations(five,3)}
+        if len(turns) == 1:
+            chains[1 if turns.pop() else -1].append(five)
+    assert (len(chains[1]),len(chains[-1])) == (7506,206)
+    for family in chains.values():
+        containing = [0]*30
+        for index, row in enumerate(family):
+            for label in row:
+                containing[label] |= 1 << index
+        all_rows = (1 << len(family))-1
+        assert all(containing[i] | containing[j] | containing[k] | containing[l] != all_rows
+                   for i,j,k,l in combinations(range(30),4))
+    print('All 27,405 four-label deletions retain both five-chains.')
 
 
 def main():

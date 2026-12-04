@@ -348,6 +348,9 @@ private def reversedDrawing := drawing #[0,-8,-12,-14,-15,-524288,-524292,-52429
   -524416,-524418,-524419,-524432,-524433,-524436,-557056,-557058,-557059,-557072,-557073,
   -557076,-557184,-557185,-557188,-557192,-558080,-558081,-558084,-558088,-558096]
 
+/-- The thirty non-anchor vertices of the reversed-side example. -/
+def thirtyPoint (i : Fin 30) : Point := reversedDrawing i.val
+
 /-- A 32-point general-position example has thirty points on one side of
 the anchor line in mutually reversed angular orders. No convex subset has
 seven vertices, and none with both anchors has four. -/
@@ -359,7 +362,7 @@ theorem thirty_reversed : ∃ a c : Point, ∃ p : Fin 30 → Point, a ≠ c ∧
       S.card ≤ 6 ∧ (a ∈ S → c ∈ S → S.card ≤ 3) := by
   let a : Point := (0,2491778091272)
   let c : Point := (-2491778091272,0)
-  let p := fun i : Fin 30 => reversedDrawing i.val
+  let p := thirtyPoint
   let T := span 0 thirty
   have limits : Bounds reversedDrawing T ⟨5,5,6⟩ :=
     sound reversedDrawing thirty 0 (by decide +kernel)
