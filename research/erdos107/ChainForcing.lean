@@ -134,7 +134,7 @@ private theorem pos_poly {n : ℕ} {p : Fin n→Point} (h : Turns p) : E107Adjac
   exact mul_nonneg (mul_nonneg (mul_nonneg (h _ _ _ ij jk) (h _ _ _ ij (jk.trans kl)))
     (h _ _ _ (ij.trans jk) kl)) (h _ _ _ jk kl)
 
-private theorem cap_poly {n : ℕ} {p : Fin n→Point} (h : StrictCap p) : E107AdjacentHull.Poly (points p) := by
+theorem cap_poly {n : ℕ} {p : Fin n→Point} (h : StrictCap p) : E107AdjacentHull.Poly (points p) := by
   apply points_poly
   intro i j k l ij jk kl
   have one := mul_pos_of_neg_of_neg (h _ _ _ ij jk) (h _ _ _ ij (jk.trans kl))
@@ -154,7 +154,7 @@ private theorem cons_points {n : ℕ} (h : Point) (p : Fin n→Point) :
     · exact ⟨0,rfl⟩
     · exact ⟨i.succ,rfl⟩
 
-private theorem inj_of_angular {n : ℕ} {h : Point} {p : Fin n→Point} (angular : Angular h p) :
+theorem inj_of_angular {n : ℕ} {h : Point} {p : Fin n→Point} (angular : Angular h p) :
     Function.Injective p := by
   intro i j eq
   rcases lt_trichotomy i j with ij|same|ji
@@ -164,7 +164,7 @@ private theorem inj_of_angular {n : ℕ} {h : Point} {p : Fin n→Point} (angula
   · have pos := angular j i ji
     simp [eq,area,mul_comm] at pos
 
-private theorem size_of_angular {n : ℕ} {h : Point} {p : Fin n→Point} (angular : Angular h p) :
+theorem size_of_angular {n : ℕ} {h : Point} {p : Fin n→Point} (angular : Angular h p) :
     (points p).card=n := by simp [points,card_image_of_injective _ (inj_of_angular angular)]
 
 /-- A completed nonnegative angular chain gives an actual convex polygon
@@ -351,6 +351,9 @@ theorem threatened_candidates {k m : ℕ} {h : Point} {x : Fin m→Point}
   exact Or.inl ⟨i,completed_threat angular (w i) pos⟩
 
 #print axioms threatened_candidates
+#print axioms cap_poly
+#print axioms inj_of_angular
+#print axioms size_of_angular
 #print axioms rooted_cup
 #print axioms cap_of_consecutive
 #print axioms threatened_chain_or_cap

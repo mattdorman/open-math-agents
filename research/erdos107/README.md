@@ -34,6 +34,16 @@ Orient the replacement edge from $u$ to $v$. List seventeen of the points on its
 
 For seventeen points whose endpoint orders differ by a single adjacent swap, the one-sided test has an exact boundary. A swap starting at position 1, 2, 15 or 16, counted from one, satisfies the preceding criterion by choosing an endpoint as the observer. For each of positions 3 through 14 there is a nineteen-point integer drawing, including the two endpoints, with no heptagon and no hexagon supported on that edge. Thus the remaining points of the plane can matter even for one swap. On two actual critical 33-point drawings with a common order of length 16, a single flip destroys all 180 heptagons and creates 146 (an end swap) or 190 (an interior swap). [Exact constructions and replay](check_angular_exceptions.py)
 
+### Two blocks in opposite orders
+
+On the replacement side, take two groups, each internally in the same angular order at the two endpoints. Suppose one endpoint sees the entire first group before the second, and the other sees them the other way around. Sizes **7 and 7**, **11 and 2**, or **16 and 1** suffice, with the group sizes taken in the direction specified in the theorem. Unless the first group already provides the supporting hexagon, it contains a cap. A cup in the second group joins that cap to form a stationary heptagon, or the second group already contains a heptagon. At a critical wall every old heptagon includes the moving point, so a supported hexagon must exist. The real-coordinate theorem returns seven labels containing the changed triple, convex after the move and nonconvex before it. [Real critical-wall theorem](CriticalWallBlocks.lean) · [Seven and seven](SkewWallBlocks.lean) · [Eleven and two, sixteen and one](SkewWallFan.lean)
+
+An exact critical drawing on 33 points has two reversed blocks of ten and longest common order ten. Its unique old heptagon disappears and 41 replacements appear. The 7-and-7 threshold for the two-block test is sharp in each block: explicit 6-and-7 and 7-and-6 drawings have neither a supported hexagon nor a heptagon. [Critical flips](check_angular_exceptions.py) · [Sharp local examples](check_skew_wall_blocks.py)
+
+### Using points on both sides
+
+Fix two of the other four vertices of a disappearing heptagon. Consider replacement-side points whose segments to **both** fixed vertices cross the open edge. Seven such points in common angular order already force a stationary heptagon. If three old vertices are fixed, two aligned crossing points suffice. The test comes from gluing two convex polygons along the common edge, and compatibility of whole ordered chains can be checked at their ends. Six aligned points can also suffice when an additional point interleaves at one endpoint and precedes the six at the other. An integer example with only the six has no heptagon. Adding the interleaving point creates exactly one. [Two-sided theorem](CrossWallChains.lean) · [Checked sharpness example](CrossWallExample.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -178,6 +188,7 @@ python3 "$research_dir/check_mutation_saturation.py"
 python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
 python3 "$research_dir/check_angular_exceptions.py"
+python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
 

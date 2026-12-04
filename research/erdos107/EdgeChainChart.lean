@@ -176,7 +176,7 @@ private theorem sorted_four {ι : Type*} [LinearOrder ι] (p : ι→Point)
   · simpa only [quad_swap12,quad_swap23,quad_swap34] using insert_last i k j l ik kj
   · simpa only [quad_swap12,quad_swap23,quad_swap34] using insert_last k i j l ki ij
 
-private theorem convex_of_turns {n : ℕ} (p : Fin n→Point) (t : Turns p) :
+theorem convex_of_turns {n : ℕ} (p : Fin n→Point) (t : Turns p) :
     E107AdjacentHull.Poly (points p) := by
   have weak (i j k : Fin n) (ij : i≤j) (jk : j≤k) : 0≤area (p i) (p j) (p k) := by
     rcases ij.eq_or_lt with rfl|ij

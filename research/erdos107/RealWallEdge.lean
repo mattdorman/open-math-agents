@@ -103,17 +103,15 @@ private theorem rational_flip {m} {a b c : Fin m} {p : Parameters m ℝ} {r : Pa
     simp [drawing,height,ne]
   · exact sign_eq_one_iff.mp ((signs false a b c).symm.trans (sign_pos positive))
 
-/-- At every legal positive-to-negative vertical flip in a real drawing,
-a prescribed nonempty core passes all three deletion tests and fails with
-the whole triple exactly when it forms a convex polygon with a,c and lies
-strictly to the right of the directed line a→c. -/
-theorem competing_core_iff {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+/-- A single rational model preserves all old triple signs and all four-point
+tests at both endpoints of a legal real wall. The new middle ordinate is v. -/
+theorem rational_model {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
     (order : StrictMono x) (ab : a < b) (bc : b < c) (rise : y b < v)
-    (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c})
-    {K : Finset (Fin m)} (sep : Disjoint K ({a,b,c} : Finset (Fin m))) (nonempty : K.Nonempty) :
-    ((∀ i ∈ ({a,b,c} : Finset (Fin m)), ∀ j ∈ ({a,b,c} : Finset (Fin m)), i ≠ j →
-        Polygon b (x,y,v) (insert i (insert j K))) ∧ ¬Polygon b (x,y,v) (K ∪ {a,b,c})) ↔
-      Polygon b (x,y,v) (insert a (insert c K)) ∧ ∀ i ∈ K, turn b false (x,y,v) a c i < 0 := by
+    (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c}) :
+    ∃ p q : Fin m ↪ Point, VerticalFlip p q univ a b c ∧
+      (∀ i j k, sign (turn b false (x,y,v) i j k) = sign (area (p i) (p j) (p k))) ∧
+      (∀ S, Polygon b (x,y,v) S ↔ ConvexSet p S) ∧
+      (∀ S, Polygon b (x, height b true (x,y,v), v) S ↔ ConvexSet q S) := by
   let p : Parameters m ℝ := (x,y,v)
   obtain ⟨X,Y,V,mon,_,agree⟩ := rational_vertical_wall b x y v order rise
   let r : Parameters m ℚ := (X,Y,V)
@@ -128,13 +126,32 @@ theorem competing_core_iff {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
     · exact (mul_ne_zero_iff.mp ne).2
   have signs := signed_model b p r regular agree
   have wall := rational_flip (r := r) mon ab bc positive single signs
-  have poly := polygon_iff (r := r) mon (signs false)
-  have side (i : Fin m) : turn b false p a c i < 0 ↔ turn b false r a c i < 0 := by
+  refine ⟨drawing b false r mon,drawing b true r mon,wall,signs false,polygon_iff mon (signs false),?_⟩
+  let p' : Parameters m ℝ := (p.1,height b true p,p.2.2)
+  let r' : Parameters m ℚ := (r.1,height b true r,r.2.2)
+  have compared (i j k) : sign (turn b false p' i j k) = sign (turn b false r' i j k) :=
+    signs true i j k
+  exact polygon_iff (r := r') mon compared
+
+/-- At every legal positive-to-negative vertical flip in a real drawing,
+a prescribed nonempty core passes all three deletion tests and fails with
+the whole triple exactly when it forms a convex polygon with a,c and lies
+strictly to the right of the directed line a→c. -/
+theorem competing_core_iff {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+    (order : StrictMono x) (ab : a < b) (bc : b < c) (rise : y b < v)
+    (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c})
+    {K : Finset (Fin m)} (sep : Disjoint K ({a,b,c} : Finset (Fin m))) (nonempty : K.Nonempty) :
+    ((∀ i ∈ ({a,b,c} : Finset (Fin m)), ∀ j ∈ ({a,b,c} : Finset (Fin m)), i ≠ j →
+        Polygon b (x,y,v) (insert i (insert j K))) ∧ ¬Polygon b (x,y,v) (K ∪ {a,b,c})) ↔
+      Polygon b (x,y,v) (insert a (insert c K)) ∧ ∀ i ∈ K, turn b false (x,y,v) a c i < 0 := by
+  obtain ⟨p,q,wall,signs,poly,_⟩ := rational_model order ab bc rise positive single
+  have side (i : Fin m) : turn b false (x,y,v) a c i < 0 ↔ area (p a) (p c) (p i) < 0 := by
     rw [← sign_eq_neg_one_iff, ← sign_eq_neg_one_iff, signs]
-  change ((∀ i ∈ _, ∀ j ∈ _, i ≠ j → Polygon b p _) ∧ ¬Polygon b p _) ↔
-    Polygon b p _ ∧ ∀ i ∈ K, turn b false p a c i < 0
+  change ((∀ i ∈ _, ∀ j ∈ _, i ≠ j → Polygon b (x,y,v) _) ∧ ¬Polygon b (x,y,v) _) ↔
+    Polygon b (x,y,v) _ ∧ ∀ i ∈ K, turn b false (x,y,v) a c i < 0
   simp only [poly,side]
   exact E107OppositeWallEdge.competing_core_iff wall (subset_univ K) sep nonempty
 
+#print axioms rational_model
 #print axioms competing_core_iff
 end E107RealWallEdge
