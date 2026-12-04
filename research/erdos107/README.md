@@ -24,6 +24,10 @@ Fix two points $a,c$ and raise a point $b$ whose abscissa lies strictly between 
 
 An exact integer audit reconstructs both families of changed heptagons from their hexagons. On the 32-point modified binomial example, a single flip destroys 177 heptagons and creates zero, even with 16 other points on the replacement side of the edge. On the 33-point unique-heptagon example, a single flip destroys the only heptagon and creates 2,001. The unresolved assertion is that every legal move threatening all heptagons on 33 points must have at least one such opposite-side hexagon. [Replay both examples](check_opposite_wall_edge.py)
 
+Seventeen points on the replacement side suffice when they have the same angular order from both endpoints. Orient the edge toward $a$ and list the points in that common order. The projective chart preserves every triple sign and makes its first coordinate strictly increasing. Baek's four-cap theorem, reflected vertically, gives a four-cup or a convex heptagon on these 17 points. The cup together with the two endpoints is a supporting hexagon and gives a replacement heptagon. The other alternative is already a heptagon omitting the changing triple. In the 32-point example all 16 points on the replacement side have the common order, so the one-sided threshold is sharp. The unrestricted 33-point case still includes configurations with fewer than 17 in common order. [Baek's theorem](https://arxiv.org/abs/2206.04260) · [Projective transfer](WallEdgeChart.lean)
+
+The pinned Lean proof checks the projective transfer and takes the published four-cup-or-heptagon theorem as an explicit premise. An independent finite audit checks the 16-point witness and refutes the 17-label avoidance constraints using a regenerated LRAT proof. [Author's Lean formalization](https://github.com/jcpaik/erdos-tuza-valtr) · [Finite replay](check_aligned_wall.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -166,6 +170,7 @@ python3 "$research_dir/check_shifted_chains.py"
 python3 "$research_dir/check_witness_support.py"
 python3 "$research_dir/check_mutation_saturation.py"
 python3 "$research_dir/check_opposite_wall_edge.py"
+python3 "$research_dir/check_aligned_wall.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
 

@@ -33,6 +33,7 @@ MODULES = (
     'RealWallEdge',
     'NestedHexagon',
     'EdgeChainChart',
+    'WallEdgeChart',
     'PocketRepairs',
     'DoubleReplacements',
     'EdgeChainSplice',
