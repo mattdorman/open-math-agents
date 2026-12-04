@@ -26,7 +26,7 @@ An exact integer audit reconstructs both families of changed heptagons from thei
 
 Seventeen points on the replacement side suffice when they have the same angular order from both endpoints. Orient the edge toward $a$ and list the points in that common order. The projective chart preserves every triple sign and makes its first coordinate strictly increasing. Baek's four-cap theorem, reflected vertically, gives a four-cup or a convex heptagon on these 17 points. The cup together with the two endpoints is a supporting hexagon and gives a replacement heptagon. The other alternative is already a heptagon omitting the changing triple. In the 32-point example all 16 points on the replacement side have the common order, so the one-sided threshold is sharp. The unrestricted 33-point case still includes configurations with fewer than 17 in common order. [Baek's theorem](https://arxiv.org/abs/2206.04260) · [Projective transfer](WallEdgeChart.lean)
 
-The pinned Lean proof checks the projective transfer and takes the published four-cup-or-heptagon theorem as an explicit premise. An independent finite audit checks the 16-point witness and refutes the 17-label avoidance constraints using a regenerated LRAT proof. [Author's Lean formalization](https://github.com/jcpaik/erdos-tuza-valtr) · [Finite replay](check_aligned_wall.py)
+The seventeen-label counting premise is also proved in the pinned Lean kernel. Source clauses encode the signed turns of ordered chains, and the kernel checks every source-clause interpretation and every unit-propagation deduction. This gives the ordinary four-cup-or-heptagon theorem at 17 and the replacement theorem for a real observer without an external premise. The solver regenerates the certificate byte for byte; the Lean build reads it offline. A separate finite audit checks the 16-point witness. [Author's Lean formalization](https://github.com/jcpaik/erdos-tuza-valtr) · [Finite replay](check_aligned_wall.py) · [Lean counting proof](AngularSeventeen.lean) · [Real replacement theorem](SeventeenWallBridge.lean)
 
 ### When the endpoint orders disagree
 
@@ -193,6 +193,7 @@ python3 "$research_dir/check_witness_support.py"
 python3 "$research_dir/check_mutation_saturation.py"
 python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
+python3 "$research_dir/build_angular_seventeen.py"
 python3 "$research_dir/check_angular_exceptions.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15

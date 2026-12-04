@@ -58,6 +58,8 @@ MODULES = (
     'SkewWallThreshold',
     'CriticalWallBlocks',
     'ObliqueReplacement',
+    'AngularSeventeen',
+    'SeventeenWallBridge',
     'CrossWallChains',
     'CrossWallExample',
     'FourteenChainForcing',
