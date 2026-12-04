@@ -34,6 +34,7 @@ MODULES = (
     'NestedHexagon',
     'EdgeChainChart',
     'WallEdgeChart',
+    'ObliqueWall',
     'PocketRepairs',
     'DoubleReplacements',
     'EdgeChainSplice',

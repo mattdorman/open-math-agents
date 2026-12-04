@@ -28,6 +28,12 @@ Seventeen points on the replacement side suffice when they have the same angular
 
 The pinned Lean proof checks the projective transfer and takes the published four-cup-or-heptagon theorem as an explicit premise. An independent finite audit checks the 16-point witness and refutes the 17-label avoidance constraints using a regenerated LRAT proof. [Author's Lean formalization](https://github.com/jcpaik/erdos-tuza-valtr) · [Finite replay](check_aligned_wall.py)
 
+### When the endpoint orders disagree
+
+Orient the replacement edge from $u$ to $v$. List seventeen of the points on its positive side by their angular order from a point $d$ on the closed segment $uv$. Suppose the first fifteen occur in this order from $v$, and the last fifteen occur in this order from $u$. Then these points supply either a heptagon omitting the moving triple or a hexagon on the replacement edge. Only the middle thirteen must agree at both endpoints. For a four-cup viewed from $d$, two determinant identities propagate the first comparison at $v$ forward and the last comparison at $u$ backward. Lean checks this propagation over ordered rings and its seventeen-point application to Baek's published bound. [Endpoint comparisons](ObliqueWall.lean) · [Baek's theorem](https://arxiv.org/abs/2206.04260)
+
+For seventeen points whose endpoint orders differ by a single adjacent swap, the one-sided test has an exact boundary. A swap starting at position 1, 2, 15 or 16, counted from one, satisfies the preceding criterion by choosing an endpoint as the observer. For each of positions 3 through 14 there is a nineteen-point integer drawing, including the two endpoints, with no heptagon and no hexagon supported on that edge. Thus the remaining points of the plane can matter even for one swap. On two actual critical 33-point drawings with a common order of length 16, a single flip destroys all 180 heptagons and creates 146 (an end swap) or 190 (an interior swap). [Exact constructions and replay](check_angular_exceptions.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -171,6 +177,7 @@ python3 "$research_dir/check_witness_support.py"
 python3 "$research_dir/check_mutation_saturation.py"
 python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
+python3 "$research_dir/check_angular_exceptions.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
 
