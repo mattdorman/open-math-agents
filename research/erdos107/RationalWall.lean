@@ -43,9 +43,9 @@ private theorem cast_turn {n} (b : Fin n) (moved : Bool) (p : Parameters n ℚ) 
 of rational drawings with the same two orientation patterns. The two new
 drawings still share all abscissae and every ordinate except the one at b.
 The conclusion preserves every nonzero turn even for nongeneric inputs. -/
-theorem rational_vertical_wall {n} (b : Fin n) (x y : Fin n → ℝ) (v : ℝ)
-    (order : StrictMono x) (rise : y b < v) :
-    ∃ (X Y : Fin n → ℚ) (V : ℚ), StrictMono X ∧ Y b < V ∧
+theorem rational_vertical_wall_near {n} (b : Fin n) (x y : Fin n → ℝ) (v : ℝ)
+    (order : StrictMono x) (rise : y b < v) (U : Set (Parameters n ℝ)) (near : U ∈ 𝓝 (x,y,v)) :
+    ∃ (X Y : Fin n → ℚ) (V : ℚ), ((fun i => (X i : ℝ)), (fun i => (Y i : ℝ)), (V : ℝ)) ∈ U ∧ StrictMono X ∧ Y b < V ∧
       ∀ moved i j k, turn b moved (x,y,v) i j k ≠ 0 →
         0 < turn b moved (x,y,v) i j k * ((turn b moved (X,Y,V) i j k : ℚ) : ℝ) := by
   let p : Parameters n ℝ := (x,y,v)
@@ -81,13 +81,23 @@ theorem rational_vertical_wall {n} (b : Fin n) (x y : Fin n → ℝ) (v : ℝ)
       have event := continuousAt_const.eventually_lt
         (continuous_const.mul (continuous_turn b moved i j k)).continuousAt positive
       exact event.mono (fun _ hq _ => hq)
-  obtain ⟨q, hord, hgt, hsign⟩ := dense.mem_nhds (sameOrder.and (sameRise.and signs))
-  refine ⟨q.1, q.2.1, q.2.2, ?_, ?_, ?_⟩
+  obtain ⟨q, hU, hord, hgt, hsign⟩ := dense.mem_nhds ((show ∀ᶠ q in 𝓝 p, q ∈ U from near).and (sameOrder.and (sameRise.and signs)))
+  refine ⟨q.1, q.2.1, q.2.2, hU, ?_, ?_, ?_⟩
   · intro i j hij
     exact Rat.cast_lt.mp (show (q.1 i : ℝ) < (q.1 j : ℝ) from hord i j hij)
   · exact Rat.cast_lt.mp (show (q.2.1 b : ℝ) < (q.2.2 : ℝ) from hgt)
   · intro moved i j k ne
     exact (cast_turn b moved q i j k) ▸ hsign moved i j k ne
 
+/-- The two endpoints have a simultaneous rational realization. -/
+theorem rational_vertical_wall {n} (b : Fin n) (x y : Fin n → ℝ) (v : ℝ)
+    (order : StrictMono x) (rise : y b < v) :
+    ∃ (X Y : Fin n → ℚ) (V : ℚ), StrictMono X ∧ Y b < V ∧
+      ∀ moved i j k, turn b moved (x,y,v) i j k ≠ 0 →
+        0 < turn b moved (x,y,v) i j k * ((turn b moved (X,Y,V) i j k : ℚ) : ℝ) := by
+  obtain ⟨X,Y,V,_,mon,h,signs⟩ := rational_vertical_wall_near b x y v order rise Set.univ Filter.univ_mem
+  exact ⟨X,Y,V,mon,h,signs⟩
+
+#print axioms rational_vertical_wall_near
 #print axioms rational_vertical_wall
 end E107RationalWall

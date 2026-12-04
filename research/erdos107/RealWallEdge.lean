@@ -10,6 +10,7 @@ orientation signs, so they can be evaluated in a simultaneous rational model.
 
 namespace E107RealWallEdge
 
+open Filter Topology
 open Finset SignType E107RationalWall E107AdjacentHull E107MutationWall E107OppositeWallEdge
 
 private def drawing {m} (b : Fin m) (moved : Bool) (r : Parameters m ℚ) (order : StrictMono r.1) :
@@ -105,15 +106,18 @@ private theorem rational_flip {m} {a b c : Fin m} {p : Parameters m ℝ} {r : Pa
 
 /-- A single rational model preserves all old triple signs and all four-point
 tests at both endpoints of a legal real wall. The new middle ordinate is v. -/
-theorem rational_model {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+theorem rational_model_near {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
     (order : StrictMono x) (ab : a < b) (bc : b < c) (rise : y b < v)
-    (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c}) :
-    ∃ p q : Fin m ↪ Point, VerticalFlip p q univ a b c ∧
+    (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c})
+    (G : (Fin m → ℝ × ℝ) → Prop)
+    (near : ∀ᶠ z : Parameters m ℝ in 𝓝 (x,y,v), G (fun i => (z.1 i,z.2.1 i))) :
+    ∃ p q : Fin m ↪ Point, G (fun i => (((p i).1 : ℝ), ((p i).2 : ℝ))) ∧ VerticalFlip p q univ a b c ∧
       (∀ i j k, sign (turn b false (x,y,v) i j k) = sign (area (p i) (p j) (p k))) ∧
       (∀ S, Polygon b (x,y,v) S ↔ ConvexSet p S) ∧
       (∀ S, Polygon b (x, height b true (x,y,v), v) S ↔ ConvexSet q S) := by
   let p : Parameters m ℝ := (x,y,v)
-  obtain ⟨X,Y,V,mon,_,agree⟩ := rational_vertical_wall b x y v order rise
+  obtain ⟨X,Y,V,test,mon,_,agree⟩ := rational_vertical_wall_near b x y v order rise
+    {z | G (fun i => (z.1 i,z.2.1 i))} near
   let r : Parameters m ℚ := (X,Y,V)
   have regular : ∀ moved i j k, i ≠ j → i ≠ k → j ≠ k → turn b moved p i j k ≠ 0 := by
     intro moved i j k ij ik jk
@@ -126,12 +130,24 @@ theorem rational_model {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
     · exact (mul_ne_zero_iff.mp ne).2
   have signs := signed_model b p r regular agree
   have wall := rational_flip (r := r) mon ab bc positive single signs
-  refine ⟨drawing b false r mon,drawing b true r mon,wall,signs false,polygon_iff mon (signs false),?_⟩
+  refine ⟨drawing b false r mon,drawing b true r mon,test,wall,signs false,polygon_iff mon (signs false),?_⟩
   let p' : Parameters m ℝ := (p.1,height b true p,p.2.2)
   let r' : Parameters m ℚ := (r.1,height b true r,r.2.2)
   have compared (i j k) : sign (turn b false p' i j k) = sign (turn b false r' i j k) :=
     signs true i j k
   exact polygon_iff (r := r') mon compared
+
+/-- All four-point tests at both endpoints are preserved in one rational model. -/
+theorem rational_model {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+    (order : StrictMono x) (ab : a < b) (bc : b < c) (rise : y b < v)
+    (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c}) :
+    ∃ p q : Fin m ↪ Point, VerticalFlip p q univ a b c ∧
+      (∀ i j k, sign (turn b false (x,y,v) i j k) = sign (area (p i) (p j) (p k))) ∧
+      (∀ S, Polygon b (x,y,v) S ↔ ConvexSet p S) ∧
+      (∀ S, Polygon b (x, height b true (x,y,v), v) S ↔ ConvexSet q S) := by
+  obtain ⟨p,q,_,walls⟩ := rational_model_near order ab bc rise positive single (fun _ => True)
+    (Eventually.of_forall (fun _ => trivial))
+  exact ⟨p,q,walls⟩
 
 /-- At every legal positive-to-negative vertical flip in a real drawing,
 a prescribed nonempty core passes all three deletion tests and fails with
@@ -152,6 +168,7 @@ theorem competing_core_iff {m} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
   simp only [poly,side]
   exact E107OppositeWallEdge.competing_core_iff wall (subset_univ K) sep nonempty
 
+#print axioms rational_model_near
 #print axioms rational_model
 #print axioms competing_core_iff
 end E107RealWallEdge

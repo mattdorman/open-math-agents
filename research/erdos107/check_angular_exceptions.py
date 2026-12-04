@@ -119,9 +119,61 @@ def check_flip(base, source, pair, t, expected, word, reflect=True):
     return (len(first), len(second))
 
 
+def check_midpoint(data):
+    """The observer at the midpoint works although neither endpoint passes the test."""
+    labels = [53,55,2,3,5,6,23,9,11,12,32,36,18,19,20,39,40]
+    vertices = [data['points'][data['source_labels'].index(i)] for i in labels]
+    first, middle, last = (4399,880), (6693,1339), (2544,509)
+    alpha = determinant((0,0),middle,last)
+    beta = determinant((0,0),first,middle)
+    assert alpha > 0 and beta > 0
+    # Positive rescaling makes the middle projection proportional to X+Y.
+    chart = [(alpha*(first[0]*x+first[1]*y), beta*(last[0]*x+last[1]*y)) for x,y in vertices]
+    shift = 1 + max(x-y for x,y in chart)
+    side = [(Fraction(-x,y+shift-x),Fraction(1,y+shift-x)) for x,y in chart]
+    pts = integer_scale([(0,0),(1,0),*side])
+    order = list(range(2,19))
+    midpoint = (Fraction(pts[1][0],2),0)
+
+    def increasing(observer, indices):
+        return all(determinant(observer,pts[i],pts[j]) > 0 for i,j in combinations(indices,2))
+
+    assert all(determinant(pts[0],pts[1],p)>0 for p in pts[2:])
+    assert increasing(midpoint,order) and increasing(pts[1],order[:15]) and increasing(pts[0],order[2:])
+    word = angular_word(pts,0,1,order)
+    lengths = []
+    for j,v in enumerate(word):
+        lengths.append(1 + max((lengths[i] for i in range(j) if word[i] < v),default=0))
+    family = convex_subsets(pts)
+    assert max(lengths) == 13 and all(mask.bit_count() < 7 for mask in family)
+    count = sum(mask.bit_count()==6 and mask & 3 == 3 for mask in family)
+    assert count == 112
+    return max(lengths), count
+
+
+def check_reversed_side():
+    """All 30 inner points fit on a single side with opposite endpoint orders."""
+    heights = [0,-8,-12,-14,-15,-524288,-524292,-524294,-524295,-524416,
+               -524418,-524419,-524432,-524433,-524436,-557056,-557058,
+               -557059,-557072,-557073,-557076,-557184,-557185,-557188,
+               -557192,-558080,-558081,-558084,-558088,-558096]
+    side = list(enumerate(heights))
+    reach = 8*(1+max(map(abs, heights)))**2
+    points = [(0,reach),(-reach,0),*side]
+    assert all(determinant(points[0],points[1],p)>0 for p in side)
+    assert angular_word(points,0,1,range(2,32)) == list(reversed(range(30)))
+    family = convex_subsets(points)
+    largest = max(mask.bit_count() for mask in family)
+    anchored = max(mask.bit_count() for mask in family if mask & 3 == 3)
+    assert (largest,anchored) == (6,3)
+    return largest,anchored
+
+
 def main():
     folder = Path(__file__).resolve().parent
     data = json.loads((folder / 'mutation_saturation.json').read_text())
+    print('Midpoint observer (common order, supported hexagons):', check_midpoint(data))
+    print('Thirty reversed side points (largest polygon, largest on edge):', check_reversed_side())
     points, source = data['points'], data['source_labels']
     print('One-sided obstructions, zero-based swap positions:', check_obstructions())
     print('Eight replacement-side points:', check_flip(points, source, (20, 21), Fraction(1, 3),

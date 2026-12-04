@@ -1,5 +1,5 @@
 import RealWallEdge
-import SkewWallFan
+import SkewWallThreshold
 
 /-! # A replacement heptagon at a critical real wall
 
@@ -11,7 +11,7 @@ the move and convex afterward.
 
 namespace E107CriticalWallBlocks
 open Finset SignType E107AdjacentHull E107MutationWall E107OppositeWallEdge
-open E107EdgeChainChart E107RationalWall E107RealWallEdge E107SkewWallFan
+open E107EdgeChainChart E107RationalWall E107RealWallEdge E107SkewWallFan E107SkewWallThreshold
 
 private theorem lift_set {α : Type*} [DecidableEq α] {p : α ↪ Point}
     {M : Finset α} {H : Finset Point} (sub : H ⊆ M.map p) :
@@ -67,22 +67,18 @@ structure BlockOrders {I F : Type*} [LT F] [Zero F] {s t : ℕ}
   right : ∀ i j, 0 < D v (Q j) (P i)
 
 /-- This statement applies directly to the two real endpoints of the flip.
-Any of the three displayed block sizes forces a replacement at a critical
+Blocks containing any of the three minimal pairs force a replacement at a critical
 wall, regardless of the other labels or their angular order. -/
-theorem real_replacement_of_blocks {m s t : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+theorem real_replacement_of_block_bounds {m s t : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
     (order : StrictMono x) (ab : a<b) (bc : b<c) (rise : y b<v)
     (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c})
-    (sizes : (s=7 ∧ t=7) ∨ (s=11 ∧ t=2) ∨ (s=16 ∧ t=1))
+    (sizes : ForcingSizes s t)
     (P : Fin s → Fin m) (Q : Fin t → Fin m) (pb : ∀ i, P i ≠ b) (qb : ∀ i, Q i ≠ b)
     (blocks : BlockOrders (turn b false (x,y,v)) c a P Q)
     (critical : ∀ S : Finset (Fin m), S.card=7 → Polygon b (x,y,v) S → b ∈ S) :
     ∃ S : Finset (Fin m), S.card=7 ∧ ({a,b,c} : Finset (Fin m)) ⊆ S ∧
       Polygon b (x,height b true (x,y,v),v) S ∧ ¬Polygon b (x,y,v) S := by
-  have forces : BlockForces s t 7 := by
-    rcases sizes with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
-    · exact E107SkewWallBlocks.seven_by_seven
-    · exact eleven_by_two
-    · exact sixteen_by_one
+  have forces : BlockForces s t 7 := force_of_sizes sizes
   obtain ⟨p,q,wall,signs,old,new⟩ := rational_model order ab bc rise positive single
   have pos {i j k} (h : 0 < turn b false (x,y,v) i j k) : 0 < area (p i) (p j) (p k) :=
     sign_eq_one_iff.mp ((signs i j k).symm.trans (sign_pos h))
@@ -115,6 +111,21 @@ theorem real_replacement_of_blocks {m s t : ℕ} {a b c : Fin m} {x y : Fin m �
   · exact Or.inr ⟨G,gs.trans (union_subset (subset P) (subset Q)),fun h =>
       (not_or.mpr ⟨outside pb,outside qb⟩) (mem_union.mp (gs h)),size,poly⟩
 
+/-- The three minimal population pairs. -/
+theorem real_replacement_of_blocks {m s t : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+    (order : StrictMono x) (ab : a<b) (bc : b<c) (rise : y b<v)
+    (positive : 0 < turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c})
+    (sizes : (s=7 ∧ t=7) ∨ (s=11 ∧ t=2) ∨ (s=16 ∧ t=1))
+    (P : Fin s → Fin m) (Q : Fin t → Fin m) (pb : ∀ i, P i ≠ b) (qb : ∀ i, Q i ≠ b)
+    (blocks : BlockOrders (turn b false (x,y,v)) c a P Q)
+    (critical : ∀ S : Finset (Fin m), S.card=7 → Polygon b (x,y,v) S → b ∈ S) :
+    ∃ S : Finset (Fin m), S.card=7 ∧ ({a,b,c} : Finset (Fin m)) ⊆ S ∧
+      Polygon b (x,height b true (x,y,v),v) S ∧ ¬Polygon b (x,y,v) S := by
+  apply real_replacement_of_block_bounds order ab bc rise positive single ?_ P Q pb qb blocks critical
+  unfold ForcingSizes
+  omega
+
 #print axioms gained_at_wall
+#print axioms real_replacement_of_block_bounds
 #print axioms real_replacement_of_blocks
 end E107CriticalWallBlocks

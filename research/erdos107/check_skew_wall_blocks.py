@@ -5,6 +5,7 @@ from itertools import combinations
 from math import lcm
 
 from check_controls import convex_subsets, determinant
+from check_angular_exceptions import separated
 
 
 # In their natural order, the longest cups and caps have the indicated sizes.
@@ -27,10 +28,9 @@ def drawing(left, right):
     return [tuple(int(scale * z) for z in point) for point in points]
 
 
-def audit(left, right, expected):
-    pts = drawing(left, right)
-    p = range(2, 2+len(left))
-    q = range(2+len(left), len(pts))
+def audit_drawing(pts, left_size, expected):
+    p = range(2, 2+left_size)
+    q = range(2+left_size, len(pts))
 
     def turn(i, j, k):
         return determinant(pts[i], pts[j], pts[k])
@@ -50,8 +50,33 @@ def audit(left, right, expected):
           f'{inner} inner heptagons, {len(heptagons)} heptagons in the entire drawing')
 
 
+def audit(left, right, expected):
+    audit_drawing(drawing(left, right), len(left), expected)
+
+
+def maximal_obstructions():
+    def parabola(n, sign):
+        return [(i, sign*i*i) for i in range(n)]
+
+    def align(block):
+        slope = 1 + max((y-v for (_,y),(_,v) in zip(block,block[1:])), default=0)
+        return [(x,y+slope*x) for x,y in block]
+
+    six = separated(parabola(3, 1), parabola(3, -1))
+    ten = separated(six, parabola(4, -1))
+    fifteen = separated(ten, parabola(5, -1))
+    sixteen = separated(ten, parabola(6, -1))
+    for first, second in [(six, sixteen), (ten, parabola(6, -1)), (fifteen, [(0,0)])]:
+        left, right = align(first), align(second)
+        drop = right[-1][1] - left[0][1] + 1
+        side = left + [(x+len(left), y-drop) for x,y in right]
+        reach = 8*(1+max(abs(v) for p in side for v in p))**2
+        audit_drawing([(0,reach),(-reach,0),*side], len(left), (0,0,0))
+
+
 if __name__ == '__main__':
     audit(CUP3_CAP3, CUP3_CAP4, (0, 0, 0))
     audit(CUP3_CAP4, SIX_CAP, (0, 0, 0))
     audit(CUP4_CAP3, CUP3_CAP4, (8, 0, 0))
     audit(CUP3_CAP4, CUP3_CAP4, (0, 91, 91))
+    maximal_obstructions()
