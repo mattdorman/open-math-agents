@@ -145,7 +145,7 @@ private theorem edge_pos {v : Fin 7→Point} (turn : ∀i j k, i<j → j<k → 0
     rw [cycle]
     exact turn _ _ _ (by omega) (by omega)
 
-private theorem convex_of_order {v : Fin 7→Point} (turn : ∀i j k, i<j → j<k → 0<orient (v i) (v j) (v k)) :
+theorem convex_of_order {v : Fin 7→Point} (turn : ∀i j k, i<j → j<k → 0<orient (v i) (v j) (v k)) :
     ConvexIndependent ℝ v := by
   intro S j member
   by_contra outside
@@ -209,6 +209,7 @@ theorem every_realization_insertion {p : I→Point} {x : Point} (old : SameOrder
     ∃v : Fin 6→I, Function.Injective v ∧ ConvexIndependent ℝ (Fin.snoc (fun i => p (v i)) x : Fin 7→Point) :=
   every_insertion (matches_of_order_type old) off
 
+#print axioms convex_of_order
 #print axioms every_insertion
 #print axioms every_realization_insertion
 end E107MutationSaturation

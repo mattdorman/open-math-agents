@@ -66,6 +66,14 @@ The endpoint four-cups that fail to make the supporting hexagon point in opposit
 
 A single obstructed pentagon also gives two smaller tests. For eleven old labels the middle-edge cut suffices, and six suffice for an end-edge cut. A thirteen-point old side need not satisfy one of these ray-order hypotheses. [Ten-observer example](PentagonCutExample.lean)
 
+### Two interior obstructions with no 13-point completion
+
+Take the two anchors and the seventeen points of the unreflected integer construction in the single-swap replay. For swaps starting at positions **5 and 6**, counted from one, any thirteen general-position points strictly across the anchor line force a convex heptagon among these 32 stationary points. The thirteen may be anywhere in that open half-plane. Consequently a move of the remaining point cannot destroy all old heptagons in either configuration. The same conclusion holds for affine copies, including reflections. Reversing the angular orders puts the swaps at positions 12 and 11 respectively.
+
+The geometry uses the seed's triple orientations in the order of projection normal to its anchor line, with a tangential tie-break. The opposite-side points come first in that order. For any drawing avoiding a heptagon, its sorted four-point packets obey the sign-change law. Reachable cup and cap lengths give a satisfying assignment unless a seven-chain or a cup and a cap sharing their two endpoints produce a heptagon. Lean checks this implication into the registered real-plane seven-gon statement, including arbitrary unsorted placements of the thirteen points. The two numerical exclusions are supplied by independent unit-propagation replays. The pinned Lean theorems retain the Boolean refutation as an explicit premise. [Geometry and projection order](FixedSwapStationary.lean) · [Registered heptagon](FixedSwapRegistered.lean) · [Regenerate and replay both refutations](check_fixed_swap_completion.py)
+
+The first refutation uses 117,391 deductions and the second 116,414 with the pinned solver. Neither refutation uses a partition into secant cells or a specified order among the thirteen input points before projecting them. The verifier also offers a coordinate-specific cell audit. These results concern two signed seed patterns with their separating projection orders. The other interior-swap realizations remain a further question.
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -211,6 +219,8 @@ python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
 python3 "$research_dir/build_angular_seventeen.py"
 python3 "$research_dir/check_angular_exceptions.py"
+python3 "$research_dir/check_fixed_swap_completion.py" --slot 4
+python3 "$research_dir/check_fixed_swap_completion.py" --slot 5
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
