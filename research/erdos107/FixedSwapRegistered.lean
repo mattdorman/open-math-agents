@@ -45,7 +45,7 @@ private theorem coordinate_general {S : Set ℝ²} (gp : NonTrilinear S) : Gener
   · subst z; exact ⟨1,by simp⟩
   · subst z; exact ⟨t,by change c=t • (b-a)+a;rw [←eq];abel⟩
 
-private theorem registered_output {S : Finset ℝ²} {H : Finset Point} (size : H.card=7)
+theorem registered_output {S : Finset ℝ²} {H : Finset Point} (size : H.card=7)
     (sub : ∀ z ∈ H, coordinates.symm z ∈ S)
     (ind : ConvexIndependent ℝ ((↑) : H → Point)) : HasConvexNGon 7 (S : Set ℝ²) := by
   let K := H.map coordinates.symm.toEmbedding

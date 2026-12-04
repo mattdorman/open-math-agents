@@ -60,6 +60,13 @@ MODULES = (
     'PentagonCutExample',
     'OpposingCupExample',
     'RealCupCut',
+    'SignedSplitCapacity',
+    'SignedSplitBudget',
+    'MarkedCut',
+    'InteriorPattern',
+    'MarkedPresence',
+    'MarkedSplitAudit',
+    'SplitInteriorSurvivor',
     'SkewWallObstructions',
     'SkewWallThreshold',
     'CriticalWallBlocks',
@@ -83,6 +90,7 @@ MODULES = (
     'FixedSwapGate',
     'FixedSwapStationary',
     'FixedSwapRegistered',
+    'SplitRegistered',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

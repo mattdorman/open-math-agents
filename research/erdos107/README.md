@@ -74,6 +74,14 @@ The geometry uses the seed's triple orientations in the order of projection norm
 
 The first refutation uses 117,391 deductions and the second 116,414 with the pinned solver. Neither refutation uses a partition into secant cells or a specified order among the thirteen input points before projecting them. The verifier also offers a coordinate-specific cell audit. These results concern two signed seed patterns with their separating projection orders. The other interior-swap realizations remain a further question.
 
+### Recursively separated stationary sets
+
+Suppose the 32 stationary points, in increasing order of a separating coordinate, can be divided recursively into two consecutive nonempty groups down to singletons. At each cut, all increasing triples using two left vertices and one right vertex have one sign, and all triples using one left vertex and two right vertices have one sign. Both signs may vary independently from cut to cut. For **every** such drawing, seventeen points on one side in a single interior swap and thirteen on the other force a stationary heptagon. Only the 32 stationary points need admit the decomposition. There is no condition on the angular order of the thirteen old-side points. [Geometric theorem](SplitInteriorSurvivor.lean) · [Registered real-plane heptagon](SplitRegistered.lean) · [Cut capacities](SignedSplitCapacity.lean)
+
+The certificate records the two endpoints, the two swapped labels, the earlier and later replacement-side labels, and the opposite-side labels as seven colors. Only these presences and certain orders between colors are needed. A heptagon-free split tree on 32 leaves must achieve equality in each of its two child capacity bounds at every cut forced by the root. The resulting marked counts cannot split consistently because an admissible cut of an excluded parent always leaves an excluded child, while an actual colored leaf cannot be excluded. The pinned kernel checks all 29,016 mask and sign cases and all 904 admissible child outcomes. A standalone program reproduces the numerical tables. [Capacity table](SignedSplitBudget.lean) · [Angular pattern](InteriorPattern.lean) · [Certified exclusion](MarkedSplitAudit.lean) · [Table replay](check_marked_split_tables.py)
+
+The unrestricted question still includes stationary sets that have no such recursive decomposition and do not match the two computed seed families.
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -219,6 +227,7 @@ python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
 python3 "$research_dir/build_angular_seventeen.py"
 python3 "$research_dir/check_angular_exceptions.py"
+python3 "$research_dir/check_marked_split_tables.py"
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 4
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 5
 python3 "$research_dir/check_skew_wall_blocks.py"
