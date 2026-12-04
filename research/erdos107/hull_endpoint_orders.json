@@ -1,0 +1,224 @@
+{
+  "format": "Hexadecimal bit i is the sign of the i-th increasing triple of 0,...,30 in lexicographic order, counting from zero. Keys are zero-based swap starts in the 17-label suffix.",
+  "words": {
+    "2": "ff81e00fc0e87e074006e07491286e0749128003703a0000000002e0349128000025e0b80d244a000049792302e0349128209125e48dfff01c068001000000bc0180000000020040000000005e0040000000009ffffffffffffffffffffffffffbfffffff86e075dbbbfdff7feffefff7ff9fffffff80003fffffffffffffffffffffffffdfffffffc0001fffe96e075dbbbfdff7feffefff7ff9fffffff80003fffd00005fffffffffffffffffffffffffefffffffe0000ffff7fffd7fffa96e075dbbbfdff7feffffff7ffbfffffff80003fffd00005fffea0000805c069225041224bc91891a48d3bffffff0000000020000800014000100000a86e075dbbbfdff7feffefff7ff9fffffff80003fffd000040800a00008040057fffdfffffffffffffffffffffffffffffffffffffff3fffdfffe5fffebfffc8fffe57fffdfffffaf7fffffffffffffffffffffffffbffffffffffd3fffdfffa5fffebfff48fffa57fffdfffffaf0000000b743aedddfeffbff7ff7ffbffcfffdfffc0000fffe800027fff5000043ffd2afffefdfffd7800000000000096e875dbbbfdff7feffefff7ff9fffbfff80001fffd000048800a00008440055fffdfbfffaf000000000000144005465ba1d76eeff7fdffbffbffdffe7ffefffe00007fff400013fffa800021d80157fff7efffebc0000000000005d80151bfffaf396e875dbbbbddf77eefeeff77f9dffbfff80001de0100004ef00a00008778055dff9fbbc02f00000000000017780546ef00bceef00ace",
+    "3": "381c7800063c1fb1e2fd50000fc00010e2fd5007ec0703e0001f60000603c1001ec0235a0381f1400fb008d6fff80603c1001ec0005a0000000000000000000000000000000000000000000c0201a01001000ac0ffffffffffffffffffffffffefffffffffffffffffffffffffffffffffefffffffffff800008713ea955f6ab3adfff75b7ffffffffffc00000000ffffffffffffffffffffffefffffffffff80003fffdffff7ffffffffffffffffffffffbffffffffffe0000ffff7fffdc00027fffffffffffffffffffffefffffffffff80003fffdffff7fffc9fffc9ffffffffffffffffffffffdfffffffffff00007fffbfffeffff93fff92000087fffffffffffffffffffffefffffffffff80003fffdffff7800098000900004000010fffffffffffffffffffffffffffffffffffffe3fff9ffff7fffc9fffc9fffc43fff10ffff27ffffffffffffffffffffffefffffffffff80003fff9ffff7fffc9fffc900004000010ffff278000003ffffffffffffffffffffff7fffffffffffffd1fffcffffbfffe4fffe4fffa21fff887fff93c000001fff886ffffffffffffffffffffffeffffffffffffffa3fff9ffff7fff89fff89fff443fff10fffe278000003fff10d0000005ffffffffffffffffffffffbffffffffffe0000fffe7fffdfffe27ffe2400010000043fff89e000000fff44340000010000002fdfaffffffffffffffffffefffffffffff800030001fff47800098000900004000010e00027800000000010d0000004000000a000086b",
+    "5": "381c7f1e000000000003ff1e003fff31e217fff0b18f10bfff859ffb1e017fff0b000000c7805fffc2c000000a1b1e017fff0b00000000000063c02fffe16000000000000287b1e003fff0b000000000000001c0077fffffffffffffffdfffffffffffffffffb1e017fff0b000000000000d67f59feb3f80003fffffffffffffffffffffffffffffffffffffdffffb1e017fff0b000000286000143f59feb3f8000050f100000c7805fffc2c000002b3eb3f59fd67facfe0000d67c400006b3f3b1e003fff0b000000002002001c0076b3f800000071000000028a0000063c02fffe16000000004004287800e163f0000000e20000000514000002c7effffffffffffffffffffffffffffffffffffffe3ffff00001fffffffffffffffffffffb1e017fff0b000000002002143c0070b1f800000071000000028a00000163f7c10f5f00000031e017fff0b000000002002143c0070b1f800000071000000028a0020a163f7f59fff8000086b3fffd8f00bfff85800000567d67eb3facff59fc0001acf880000d67e7001056b3fbfacfffc00004359ffffacfffd31e217fff0b050140286286143c50f0b1f8000050f1000002868a2860a163f7c50f5f0000086b3fffc50f5f21430548c7885fffc2c565592b3eb3f59fd67facfe0000d67c400006b3f3ab382b59fdfd67ffe000021acffffd67ffe959c1526b3fffdfdfad7fff6b359d65acfacfd67f59feb3fe000359f180001acfcfacf0ad67f7f59fffc000086b3ffff59fffad678549acffff7acf0a92",
+    "6": "1b1f6b000fb41bfda0dc17da0dc0007da0dc0007fda506e0800160b3000dc00000000000d281704000b058122efb4a05c00002c00000bbe0006040b80000180c01177c000036b0000c000004000001be00000340017ffffffffffffefffffffffffffffffffffffffffffffffefffffffffffffffffffffffe18102e0800160b02f5df05f02fbbfff7ffc000000007da0dc1006fc16dffbffbffdfff7ffefff800000000dffe6c081704000b05817aef82f817ddfffbffe0000000000201804037dbbdf7efeff7edffbffbffdfff7ffefff800000000dffe7bf40dbffcf6040b82000582c0bd77c17c0beefffdfff0000000000100c020181601e0000c7da0dc10002c16dffbffbffdfff7ffefff800000000dffe60100dbffcf0000637ff9ffdbbdf7efeff7edffbffbffdfff7ffefff800000000dffe7bf40dbffcfdfa06b7ff9feffc3534a0dc10282c1605fbbfbffdfff7ffefff800000000dffe60b40dbffcf0000637ff9f82f0350000301a506e0800160b02fddfdffefffbfff7ffc000000006fff300806dffe7800031bffcfc0201a80001800000c4fda0de142c2e16ddfbbfbffdfff7ffefff800000000dffe70b40dbffcf0000637ff9fc2f035000030377c1abddf06aec0817040a0b05817aef82f817ddfffbffe00000000057d982d030afb3c000185df67e0bc0d40000c005f06ac17c1ab820031200000410202c160580be0b205b417d82fb800000000048060900c0b00f0000601601f824035000030010018904806ae0800c480800c49",
+    "7": "7e007e1ffe3f17e1f0007e1f0007f801f00000003f0f80022e2df7fe1f00045c5bef0b1f87c0011600fbc000007e1f00045c5bef0b000116b000000000000000000000000007e1f00045803ef00000016b000bffffffffffffffbffffffffffffffffffffffff1f88045c5bef8bd17b97bcbdffffe5ef00003f0f80022c0df78180308b58185ffff2f78000002008003080058586f0b016216b0b1bfff85ad0000004010b5a7fc7e2011716fbe2f45ee5ef2f7ffff97bc000001007fffbffff7fffffffffffbffffffffffffffffffffff00003fffbfffeffffdffffdcfe3f1008b8b7df17a2f7ef7f7bfffffffe00007fff7fffdffffbffffb8000087f1f88045c5bef8b516b16b8b5ffffc5af0000004018b5e7fffde0200c00004004010ffffffffffffffffffffffffffffffffff7ffc3fffbfffeffffdffffdcfff843fff90ffff7bff1f8a2c5c5bef8b516b16b8b5ffffe5ef000022c01cbde7fffdf1600c0000422c010ffff7b8000003ffffffffffdffffffffffffffffffffffbffe1fffdffff7fffeffffee7ffc21fffc87fffbdc000001fffdeeff1f8bfffffbffffffffffffffffffffff00003fffbfffeffffdffffdc800043fff90ffff7b8000003fffbdd0000005fc7e28b1716fbe2f45ec5ee2f7ffff97bc00008bc072f79ffff7c5e032000108bc043fffdee000000fffef740000014500212ffffffffffffffffffffffffffffffffff7ffc3fffbfffeffffdffffdcfff843fff90ffff7bffc0003fffbddfff8005fffc84bfffdeeb",
+    "8": "3b00079bf003e0001f03f8000000000000000007fc85f81f7ebffff10bf03efd7fffe000007c03a75ffff808010801f00e9d7fffe020042000003e00000ffffc0000040000008000000000040000000200000000007ffffffff7fffffffffffffffffffffffff9bf03efd7fffefb9f73f73fb9fee7ffff8000000f800003ffff0000010000003f73ffffc00000000f9bf03efd7fffefb9f73f73fb9fee7ffff800000801ffff60004002041f0f808010810c0870b9ffffe0000020040e79810037fffffffffffffffffffffffffffffffffffff3fffdffff7fffedfffffffffffffefffffffffffffffffffffffff00007fffbfffeffffdbffffe000000003000817fc7e020042043021c6e7ffff800000801039e60400dfffef00000000010fffffffff7fffeff9ff3ff3fffffffffff80003fffdffff7fffedfffef00000000010ffffbdffffffffffffffffffffffffffffffffffffff3fffdffff7fffedfffef000003fff90ffffbdffff21bffffffffbffff7fcff9ff9ffcfff7ffffc0001ff7effdfbffbf6ffff7800000000087fefdeffe710c000004001f000817fffe020042043021fee7ffff800000801039e60400dfffef00000000010ffdfbd80002180000080000433f6ff4fbf5ffffbea7dcfdcfee7fb9fffff8000d2007ee79e90037fffbc00000c00043ff7ef7800086000002300010cffdfbdbfffffffff7fffeff9ff3ff3ff9ffe7fffff8003fe7dffbf7ff3edfffef000003c0010ffdfbdfe00218000008f000433ff7ef6fff7ef6e",
+    "9": "7ffffffffffff0007fff00001ffff00000003fff80000c0007ffff000008000f0143ffc0000000000000000fff0000000000000000c7f1ffe000000000000000007e03f00ef000000000000000003f003800e7ffffff7ffffffffffffffffffffffffff8267000000000000000003f01f88ff99ff80003fff80000fcfe7f9ff3fffffffffffffffc0001ffff8267000008000701400003f01f88ff99ff800008ff9000001bbc000060603c0f81fb1fd8ff63fee7fe0000ffffc0c017ffff8267000008080701402803f01f807e19ff8000007e1000040290a0000000ce000010100e02805407e03f00fc33ff000000fc20000807e140000007fef82670000181c0f03c07a47f23f88ff99ff800008ff903005ffffe0780affffffffffffffffffffffffffffffffffffffffffffffffffffffffffdfffffffffaffffffffffffffffa7ffffffffffffffffffffffffffffffffffffffffffffffdfffffffffaffffffffffffffffa0000003ffffffffffffffffffffffffffffffffffffffffffffffefffffffffd7fffffffffffffffd0000000000000fffffff7fffffffffffffffffffffffffffffffffffffffdfffffffffaffffffffffffffffa00000000000010000007ffffffdffffffffffffffffffffffffffffffffffffffff7ffffffffebfffffffffffffffe80000000000004000001ffffc0380010000181c0f03c07a07f03f80ff81ff800000ff90380407fca0780a03ff7c0ffdf01c02800000000000010000006000000e000000e",
+    "10": "1ffffff2dc0016e001196e00000006e00000003c000000000000006e000000000007fe1b80002000f039ff93f06e000000000007fe4fc00001c00000000000ffc0f800003c800000000000007fe00c00000640197ffffbffffffffffffffffffffffffffff86e000000000007fe4fc00003e5dfbbff780003fff81ffffffffffffffffffffffffffffc0001ffff86e000000000007fe4fc00001e5dfbbff780000019100005fffffffffffffffffffffffffffffffffffffeffffffffd7ffff96e0000807ffffffffffffffffffffffff80003ffff00005ffffe000000dc0003060783cffc9f81e80fcbbf77fef000003f32040081f99c000000f00a80200018303c1e7fe0fc0f407e45fbbff7800001f99000040fcce00000078054000017fffffffffffffffffffffffffffffffffffffbffffffff5ffffe00000ffffd7ffffffffffffffffffffffffffffffffffffffffffffffffe3fffffffc5ffffe00000ffffd7fffffffffff8000023ffffdfffffffffffffffffffffffffffffe001fffffd002fffff000007fc02bfffffffffffc000010000008fffffbfffffffffffffffffffffffffffffffe3fffffffc5ffffe00000fffc57fffffffffffe000023000011fffc566000000000030187f83f004007907ee3fde000001e44000100f238000000001500004400008a000008000004400001100000207ffffbfffffffffffffffffffffffffffffd003ffffff005ffffe00000ff8057fffffffffffe000023000011ff80567f40008dfffffff",
+    "11": "7fff8e007c01d8e000003e00ec077be00ed377a68f00769bbd34000e00ec077800000007801b01de000000036b8e006c17782800002dae0ae0c00d826f0500000015c15c00006006c0378000000000e00e000000cfffeffffffffffffffffffffffffffffffbe00ed377a6800ed7dafdefef7ffffffff80001f00769bbd340076bed7ef7f7bffffffffc00000040ffffffffffffffffffffffffffffffffffffff3fffdffff61801b04de0a0000036b82b80006d7edafe00000000000000000006006c137828000000ae0ae000000cb6bf80000000100000000000024f0c00d826f05000001b5c15c00036bf6d7f000000002000000000015d9edafef86006c13782800042dae0ae0575b5fb6bf80000008100206000000aecffffffffffff96006d337a68000c2dae9ae6d75b5fb6bf8000000810020600001fffffffffffffffffffffe0600000008000000200e00e002000c80bf80000008100206000000064f00337c00c9e0010340010343fffffffffffffffffffffffffffffffffffff9fffeffffb00000ffffffffffffffffffffff3ffffe1fffffffffeffffffffffffffffffffffffffffffffff3fffdffff600001fffffffffffffffffffffe7ffffc3ffffff00000805801b4cde9a04030b6ba6b9b5d6d7edafe00000420410818000037bffdbdfff6f7ffedefff8defff06fffffc000020000004096006d337a69354d6dae9ae6d75b5fb6bf8000135814d60600000defff6f7ffdbdfffb7bffe36bffc1bfffff00000800000102dafff03",
+    "12": "3fe00701fe03e00000000701f1a6fff01f0007f80380f8c37fc003680000000000000000403c61afe001b4007ff900f186bf8006d004ffe00a201e0017f0001a001ffc014000100f0003f80005000ffe0020000004ffdfffffffffffffffffffffffffffffff80071869f8006d0047fe00a00006dd8dbb800000038004fc00068023ff005002036ec6ddc0000008480071869f8006d0047fe00a00546dd8dbb8000001591b767c07c69bfe00fffffffffffbffffffffffe0000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8fffffffffffffffffffffffffffffffffffffe7ffffffffffffffffff000000100f186bf8006d004ffe00a5b756ddadbb80003fffffffffffffe0080800000000000ffffffffffffffffffffffffffffffffffffff3fffffffffffffffffc800000000000ffffe380071869f8006d1847fe30a18546dd8dbb8000061591b767ffffe30808000000000008c2a2380000180038c34fc68368db3ff1b70dba36ec6ddc000036ecffffffffff1a4040000000000046dd11c00000dffffefffdfffffffffffffffffffffffffffffffffff3fffffffffffffffffc800000000000ffffe3800001bffffdfffffe7dff7fffffffffffffffffffbfffffffffffffc0fffffffffffffffffa2000000000003ffff8e000006fffff7fffff9f7fe001a0000000038000d0040fe00a005401581bb8000001590056600a880080800000000000802a23800001801010d000043400000680000068",
+    "13": "7800001ff00000000003f81ff03fff01ff73fff39007780fdf8480000ef01fbf0000000003bc07efc2400000093806710f9f0900012224e24600ce01f3e1200024449c48c000006700f9f0900012224e2460000000fdffffffffffffffffffffffffffffffff80231078f0900012224e246000049f893f80000011883c78480009112712300102444488c00002044fdffffffffffffffffffffffffffffffffffff3ffffffffe008c41e3c2400049893893c49f127e24fe00007fffdffff8000000231078f0900012224e246127c49f893f80001ffff7fffe000000040900ce21f3e1200024c49c49e24fbfff7fff00003fffeffffc00001ffff2ffff980231078f0900012624e24f127c49f893f80001ffff7fffe00000004093fffcc0081200231078f0900012624e24f127c49f893f80000ffff7fffe000003fff93fffcc49f921fffe680231078f0900012224e246123448d891b8000048d97fffe000000040912344c008120010268010240011883c784800093127127893e24fc49fc00007fff9ffff00000002048f3fe600409079ff340081207fffdf80231078f0900012224e246123448d891b8000048d93fffe000000040912344c0081200102680102407fffbf00204d4008c41e3c2400049893893849f127e24fe0000127e469ff8000000102449d1300204800409a0040901a7fefc0081350d3ff7e80231078f0900012624e24f127c49f893f8000049ff1a7fe0000000409127fcc00812001026801024049ffbf00204d424ffdfa24ffdfa"
+  },
+  "circuit": {
+    "relations": [
+      [
+        0,
+        1,
+        2,
+        3,
+        6,
+        2,
+        1
+      ],
+      [
+        6,
+        0,
+        1,
+        2,
+        7,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        7,
+        8,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        2,
+        4,
+        8,
+        2,
+        0
+      ],
+      [
+        5,
+        1,
+        2,
+        3,
+        6,
+        1,
+        2
+      ],
+      [
+        1,
+        3,
+        5,
+        6,
+        7,
+        2,
+        0
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        6,
+        1,
+        0
+      ],
+      [
+        8,
+        2,
+        3,
+        4,
+        7,
+        2,
+        1
+      ],
+      [
+        2,
+        4,
+        6,
+        7,
+        8,
+        2,
+        0
+      ]
+    ],
+    "embeddings": {
+      "2": [
+        0,
+        6,
+        16,
+        1,
+        8,
+        3,
+        24,
+        4,
+        15
+      ],
+      "3": [
+        0,
+        14,
+        27,
+        15,
+        16,
+        19,
+        20,
+        23,
+        25
+      ],
+      "5": [
+        0,
+        5,
+        2,
+        6,
+        20,
+        17,
+        16,
+        10,
+        4
+      ],
+      "6": [
+        0,
+        16,
+        7,
+        26,
+        12,
+        8,
+        25,
+        10,
+        11
+      ],
+      "7": [
+        0,
+        7,
+        14,
+        8,
+        18,
+        21,
+        25,
+        1,
+        9
+      ],
+      "8": [
+        0,
+        10,
+        6,
+        24,
+        7,
+        13,
+        4,
+        8,
+        9
+      ],
+      "9": [
+        0,
+        1,
+        29,
+        24,
+        9,
+        15,
+        7,
+        14,
+        25
+      ],
+      "10": [
+        0,
+        10,
+        14,
+        27,
+        22,
+        18,
+        17,
+        16,
+        15
+      ],
+      "11": [
+        0,
+        4,
+        2,
+        5,
+        14,
+        16,
+        28,
+        19,
+        20
+      ],
+      "12": [
+        0,
+        1,
+        29,
+        17,
+        6,
+        16,
+        11,
+        14,
+        22
+      ],
+      "13": [
+        0,
+        6,
+        27,
+        3,
+        20,
+        29,
+        4,
+        12,
+        16
+      ]
+    }
+  }
+}

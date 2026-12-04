@@ -82,6 +82,12 @@ The certificate records the two endpoints, the two swapped labels, the earlier a
 
 The unrestricted question still includes stationary sets that have no such recursive decomposition and do not match the two computed seed families.
 
+### What the thirteen old points can miss
+
+A 30-point integer example retains all thirteen old-side points and both opposed four-cups on the replacement side. Its fourteen replacement-side vertices have a single interior swap starting at position 11. The legal move destroys every one of the 147 old heptagons and leaves none. The kernel checks legality, the two cup witnesses, the old heptagon and the absence of every post-move heptagon. Two independent counting methods check the exact number lost. A proof at 33 must use more than the six labels in the two forced cups together with the thirteen old labels. [Checked example](ShortSwapObstruction.lean) · [Exact coordinates](short_swap_obstruction.json) · [Replay](check_short_swap_obstruction.py)
+
+There is a separate limit to a purely combinatorial argument at a hull endpoint. At eleven interior swap positions, explicit abstract triple-sign tables satisfy the five-label oriented-matroid tests, the required old five-cup, and the cup, cap and polygon exclusions. A determinant-product identity rules out a real realization of each table. In the central example the candidate avoids every heptagon in the ordered quartet test. Five rounds of adding realizability conditions produce a table that passes 1,920 previously learned cuts and violates a further nine-label inequality. These examples identify geometric information missing from the relaxation. [Sign witness](HullEndpointSignWitness.lean) · [Geometric contradiction](HullBracketObstruction.lean) · [Nine-point rule](NineBracketCut.lean) · [Refinement replay](check_hull_bracket_refinement.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -227,6 +233,9 @@ python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
 python3 "$research_dir/build_angular_seventeen.py"
 python3 "$research_dir/check_angular_exceptions.py"
+python3 "$research_dir/check_short_swap_obstruction.py"
+python3 "$research_dir/check_hull_endpoint_orders.py"
+python3 "$research_dir/check_hull_bracket_refinement.py"
 python3 "$research_dir/check_marked_split_tables.py"
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 4
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 5
