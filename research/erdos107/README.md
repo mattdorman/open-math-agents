@@ -94,6 +94,12 @@ The two 17-plus-13 completion results extend to any general-position real drawin
 
 The pinned Lean theorem translates each short signed list to the registered convex-heptagon predicate. With exactly those signed units, the independent replayer verifies an empty clause in 243,626 deductions for the first list and 116,800 for the second using the pinned solver. No secant-cell or x-order assumption among the thirteen old labels is added. These numerical refutations remain explicit premises in the Lean statements. [Signed lists and theorem](SparseSwapCompletion.lean) · [Independent replay](check_fixed_swap_completion.py)
 
+### Two heptagons from three local windows
+
+In endpoint angular order, select two side points before the swapped pair and two after it. On this ordered list of six side points, take the three overlapping windows of four. Adjoin both endpoints to each window. If each of the three resulting six-point sets admits a recursive cut with homogeneous mixed-triple signs, then deleting either swapped point from the eight gives a convex heptagon. These two witnesses use only stationary points. Each window may use a different tree and leaf order. [Two heptagons](LocalSwapSurvivor.lean) · [Six-point test](SixPointSplit.lean)
+
+The kernel checks the six-point obstruction by testing the first two levels of every possible cut in all 720 leaf orders. Applied to the three windows, it forces the three consecutive turns in each remaining five-point sequence. The endpoint angular order then forces all its triple signs. In the positive integer example exactly the two named heptagons occur. A second example passes the two outer window tests, fails the middle one and has zero heptagons. [Exact examples](check_local_swap_windows.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -239,6 +245,7 @@ python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
 python3 "$research_dir/build_angular_seventeen.py"
 python3 "$research_dir/check_angular_exceptions.py"
+python3 "$research_dir/check_local_swap_windows.py"
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 4 --sparse
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 5 --sparse
 python3 "$research_dir/check_short_swap_obstruction.py"
