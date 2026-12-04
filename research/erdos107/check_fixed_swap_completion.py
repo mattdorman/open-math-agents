@@ -15,6 +15,7 @@ from math import lcm
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse
+import re
 import subprocess
 
 from check_angular_exceptions import sixteen_points, split_point
@@ -141,7 +142,23 @@ class Formula:
                 out.write(' '.join(map(str, self.row(k))) + ' 0\n')
 
 
-def stationary_formula(points, cells, count):
+def sparse_signs(slot):
+    """Read the short signed rows that occur in the Lean premise."""
+    text = Path(__file__).with_name('SparseSwapCompletion.lean').read_text()
+    name = 'firstRows' if slot == 4 else 'secondRows'
+    start = text.index(f'def {name} : List Row := [')
+    end = text.index('\n]', start)
+    rows = {}
+    for a,b,c,value in re.findall(r'⟨(\d+),(\d+),(\d+),(true|false)⟩', text[start:end]):
+        key = int(a), int(b), int(c)
+        assert 0 <= key[0] < key[1] < key[2] < 19 and key not in rows
+        rows[key] = value == 'true'
+    assert len(rows) == (31 if slot == 4 else 33)
+    assert slot == 5 or all(1 not in key for key in rows)
+    return rows
+
+
+def stationary_formula(points, cells, count, selected=None):
     # An orientation-preserving chart has x=height+epsilon*along and
     # y=-along. For sufficiently small positive epsilon all opposite-side
     # labels come first. The prescribed seed heights and the along-edge
@@ -161,7 +178,10 @@ def stationary_formula(points, cells, count):
     for i, j, k in combinations(range(n), 3):
         turn(i, j, k)
     for i, j, k in combinations(range(len(points)), 3):
+        if selected is not None and (i,j,k) not in selected:
+            continue
         sig = determinant(*(points[seed_order[v]] for v in (i, j, k)))
+        assert selected is None or (sig > 0) == selected[i,j,k]
         cnf.add((1 if sig > 0 else -1) * turn(count+i, count+j, count+k))
     for i in range(count):
         cnf.add(-turn(count, count+1, i))
@@ -305,11 +325,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--solver', type=Path)
     parser.add_argument('--cells-only', action='store_true')
+    parser.add_argument('--sparse', action='store_true',
+                        help='use only the signed rows listed in SparseSwapCompletion.lean')
     parser.add_argument('--use-cells', action='store_true',
                         help='also impose the admissible coordinate-specific secant-cell signatures')
     parser.add_argument('--slot', choices=(4, 5), type=int, default=4,
                         help='zero-based position of the adjacent swap in the fixed seed')
     args = parser.parse_args()
+    if args.sparse and (args.cells_only or args.use_cells):
+        parser.error('sparse refutations use no cell assumptions')
     points = split_point(sixteen_points(False, False), args.slot)
     cells = None
     if args.use_cells or args.cells_only:
@@ -324,7 +348,10 @@ def main():
     else:
         version = (root/'.oma/formal-conjectures/lean-toolchain').read_text().strip()
         solver = root/'.oma/elan/toolchains'/version.replace('/', '--').replace(':', '---')/'bin/cadical'
-    cnf = stationary_formula(points, cells, 13)
+    selected = sparse_signs(args.slot) if args.sparse else None
+    cnf = stationary_formula(points, cells, 13, selected)
+    if selected is not None:
+        print(f'Using just {len(selected)} signed seed triples.', flush=True)
     with TemporaryDirectory() as tmp:
         formula, proof = Path(tmp)/'stationary.cnf', Path(tmp)/'stationary.blrat'
         cnf.write(formula)

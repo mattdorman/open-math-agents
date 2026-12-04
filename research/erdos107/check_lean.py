@@ -94,6 +94,7 @@ MODULES = (
     'FixedSwapGate',
     'FixedSwapStationary',
     'FixedSwapRegistered',
+    'SparseSwapCompletion',
     'SplitRegistered',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
