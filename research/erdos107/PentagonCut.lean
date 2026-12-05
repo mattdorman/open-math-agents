@@ -56,7 +56,7 @@ private theorem all_rev {n} (p : Fin n → Point) : points (p ∘ Fin.rev) = poi
   simp only [points,mem_image,mem_univ,true_and,Function.comp_apply]
   exact ⟨fun ⟨i,h⟩ => ⟨i.rev,h⟩,fun ⟨i,h⟩ => ⟨i.rev,by simpa using h⟩⟩
 
-private theorem cup_join {m n} {w : Fin m → Point} {y : Fin n → Point}
+theorem cup_join {m n} {w : Fin m → Point} {y : Fin n → Point}
     (frame : ∀ i j k, i<j → j<k → 0 < area (w i) (w j) (w k))
     (pair : ∀ i j k, i<j → 0 < area (w i) (w j) (y k))
     (views : ∀ i, Angular (w i) y) (cup : Turns y) : E107AdjacentHull.Poly (points w ∪ points y) := by

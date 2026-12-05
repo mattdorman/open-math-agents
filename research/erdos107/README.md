@@ -180,6 +180,12 @@ Keep both anchors, all seventeen replacement-side vertices and the moving point.
 
 In the full 33-point drawing all thirteen old points belong to that wedge. They split into three specified groups of sizes four, three and six. An old subset supplies a stationary heptagon exactly when it contains at least two members of the first group and one from each of the other two. All 78 eleven-element subsets work and five ten-element subsets fail. The full move loses 75 heptagons, creates zero and preserves 21,168. Each survivor uses four old vertices and three flank vertices. [Quota theorem](WedgeTenWall.lean) · [Exact replay](check_wedge_ten.py)
 
+### Eleven observers suffice for a common cut of the seed rays
+
+Divide the 19 seed vertices into two classes. Within each class the old observers see the seed rays in one order. The first class sees the observers in forward order and the other class sees them in reverse. Eleven old observers force a stationary heptagon, for every allocation of the nineteen vertices between the classes. The losing ten-observer drawing above satisfies these angular hypotheses, so eleven is sharp across this class of drawings. When the two class sizes are at least 17 and 2, five observers suffice. When each class has at least seven vertices, seven observers suffice. [Counting proof](NineteenSeedCut.lean) · [Convex independence in the real plane](RealSeedCut.lean)
+
+If both classes have at least two vertices, one has seven or more. It supplies either a positive triple or an entire heptagon. The other supplies a pair. On eleven observers a four-cup or five-cap joins the appropriate class. A class with at least seventeen supplies a four-cup or a heptagon by the checked seventeen-point alternative. In a 17-and-2 example all thirteen old vertices occupy one wedge and the flip has zero crossings. All 1,287 choices of five give a stationary seven, while 33 selections of four fail. [Exact replay](check_nineteen_seed_cut.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -346,6 +352,7 @@ python3 "$research_dir/check_weighted_crossings.py"
 python3 "$research_dir/check_opposite_twins.py"
 python3 "$research_dir/check_thin_observers.py"
 python3 "$research_dir/check_wedge_ten.py"
+python3 "$research_dir/check_nineteen_seed_cut.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
