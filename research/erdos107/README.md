@@ -116,6 +116,12 @@ For an ordered configuration that splits into a left and a right block, two sign
 
 These four files preserve the original source bytes. The checker builds them in a temporary module directory and imports each child separately against its own parent. The project subsequently assigned that parent number to a different statement. [Registered reduction](https://github.com/lefttosolve2/open-math-agents/pull/90723)
 
+### What thirteen opposite-side observers can force
+
+Suppose the thirteen points across the anchor line see the seventeen in one common angular order. Sort the thirteen by their rays from the first of the seventeen and compare their order at the last. If seven retain the same relative order, a convex heptagon already exists among the thirty stationary points. It also suffices to start with any four vertices forming a four-cup in the common order. An oriented-area identity propagates agreement at the two ends to every intermediate vertex. The seventeen supply a four-cup or a heptagon. The seven selected observers then supply either a three-cup that joins the four or a heptagon of their own. [Opposite-side secants](OppositePairLines.lean) · [Real wall theorem](RealOppositePairLines.lean)
+
+There are two short tests for the required subsequence. It exists if at most seven of the 78 lines through pairs of old points separate the first and last vertex. It also exists if no three old points appear in reverse order. The first bound follows from Turán's theorem and the second by partitioning the observers according to whether they have an earlier inversion. In both integer examples the swap starts at position eight and all 588 choices of flanking labels fail a window. Each side together with the two anchors avoids a heptagon, and there is no replacement hexagon on the anchor edge. One example has exactly seven separating lines and a reversed triple. The other has thirty separating lines and no reversed triple. In each case the replay identifies a convex seven using four points from one side and three from the other. [Exact examples](check_opposite_pair_lines.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -272,6 +278,7 @@ python3 "$research_dir/check_hull_bracket_refinement.py"
 python3 "$research_dir/check_marked_split_tables.py"
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 4
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 5
+python3 "$research_dir/check_opposite_pair_lines.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
