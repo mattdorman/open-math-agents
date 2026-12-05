@@ -142,6 +142,16 @@ For any of the twelve interior swap positions, suppose the seventeen points cont
 
 Choose a lowest vertex of the cap as measured from the anchor line. At an old point below that line, call a clockwise cap edge visible when the old point is strictly outside across that edge. An observer seeing exactly one edge completes the cap to a stationary heptagon. Otherwise the old point sees a pair of consecutive edges belonging to one of three wedges near the lowest vertex. Hence a loss requires at least five of the thirteen old points in one wedge. An exact central-swap drawing fails all 588 window choices and has wedge populations 4, 4 and 0. Its five other old points each complete the common cap. The anchored side configurations separately avoid heptagons. [Wedge proof](CommonSixObservers.lean) · [Exact configurations](check_shared_cap_wedges.py)
 
+### Counting crossings without ordering the thirteen old points
+
+Consider a legal move on 33 points with an old heptagon, seventeen replacement-side vertices with one interior adjacent swap, and thirteen vertices strictly across the anchor line. Count the 221 segments joining opposite-side vertices that meet the open anchor segment. **At least 188 crossings force a surviving or replacement heptagon.** A second sufficient condition is that at least fifteen replacement vertices each reach eleven old points, or fourteen such vertices belong to one aligned deletion. These tests allow any angular orders on the thirteen. [Old polygon and its four vertices](ArbitraryOldCoverage.lean) · [Total crossing bound](TotalOldCrossings.lean)
+
+If the move loses every heptagon, the disappearing polygon supplies four old vertices forming a convex hexagon with the anchors. In fact every such old four receives at most **34** crossings. For sixteen aligned replacement vertices each sees at most three of the four, at most thirteen see two or more, and at most two see three. This totals at most 31. The discarded vertex contributes at most three more, and the other nine old points contribute at most 153.
+
+Two disjoint supported old fours lower the sufficient total to **154**, and three lower it to **120**. More generally give the supported fours nonnegative weights such that the weights on each old vertex sum to one. Then **111** crossings suffice. Each four must miss at least 34 of its 68 possible incidences at a losing wall. Summing over the weighted fours gives the bound. These are sufficient conditions; the minimum sufficient total for arbitrary old configurations is open. [Packing and fractional counting](CrossingPacking.lean)
+
+Exact examples realize both 188 crossings with longest common old order ten and 154 crossings with longest common old order four. The 111-crossing example has two old-order inversions and only nine replacement vertices reaching at least five old points. Eight supported old fours, with integer multiplicities summing to thirteen, cover every old label four times. All 588 flanking choices fail. Its 18,287 stationary heptagons each use at least two old points, and the move creates zero new heptagons. [188-crossing replay](check_total_crossings.py) · [Weighted examples](check_weighted_crossings.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -303,6 +313,8 @@ python3 "$research_dir/check_failed_windows.py"
 python3 "$research_dir/check_opposite_coverage.py"
 python3 "$research_dir/check_common_six_cap.py"
 python3 "$research_dir/check_shared_cap_wedges.py"
+python3 "$research_dir/check_total_crossings.py"
+python3 "$research_dir/check_weighted_crossings.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
