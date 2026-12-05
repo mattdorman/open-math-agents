@@ -194,6 +194,14 @@ A flank can supply the missing comparison. In the five-observer theorem the old 
 
 A neighboring exact two-edge configuration shows why the remaining flank order matters. Two zero-crossing drawings share the same 19 seed points, the same observer order type, and the same angular order of all nineteen rays at every observer. All thirteen old points see exactly cap edges 3 and 4 in both drawings. Moving the common cut of their pair lines by one seed position changes the guaranteed old-subset size from five to six. [Replay both cuts](check_crowded_cap.py)
 
+### An arbitrary eleventh old point in the losing family
+
+In the sign pattern of the ten-observer losing example, place an extra general-position point anywhere in the opposite open half-plane. It belongs to a heptagon that is convex on **both** sides of the legal flip. Its angular order and its membership in the original crowded wedge are unrestricted. The theorem applies to every real realization with the indicated stationary signs and to every compatible crossing position of the moving point along the anchor segment. Three of the seventeen replacement-side labels can also be omitted. The proof uses 26 stationary labels, the moving label and the inserted point. [Stationary orientation hypotheses](WedgeWallPattern.lean) · [Real-wall survivor](WedgeWallLift.lean)
+
+A finite certificate rules out every assignment of signs to the new point relative to the retained secants. Its 1,148 input clauses express the old-side condition, radial determinant identities and ways to join a convex six. The kernel checks the geometric interpretation and all 318 unit-propagation deductions. No input uses the sign of the moving point with both swapped vertices. Intersection with the original anchor line fixes the other required moving-point signs. [Numerical proof](WedgeInsertionCertificate.lean) · [Real insertion theorem](WedgeInsertionGeometry.lean) · [Independent regeneration](check_wedge_insertion.py)
+
+The moving label can be essential even to survival. In an integer control the eleventh old point occupies the same wedge as the first ten, and only three of its segments with the replacement side cross the anchor chord. The thirty stationary points still contain no convex seven. All 82 surviving heptagons use **both** the inserted point and the moving point. The move loses 42 polygons and creates zero. [Exact control](check_wedge_insertion.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -362,6 +370,7 @@ python3 "$research_dir/check_thin_observers.py"
 python3 "$research_dir/check_wedge_ten.py"
 python3 "$research_dir/check_nineteen_seed_cut.py"
 python3 "$research_dir/check_crowded_cap.py"
+python3 "$research_dir/check_wedge_insertion.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

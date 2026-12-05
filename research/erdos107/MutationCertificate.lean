@@ -48,12 +48,12 @@ def demands : Rule → List Demand
     [((o,a,b),t==dc),((o,a,c),!(t==db)),((o,b,c),t==da)]
   | .cyclic s => (triples s).map fun t => (t,true)
 
-private meta def addValue (n : Name) {α : Type} [ToExpr α] (v : α) : MetaM Unit := do
+meta def addValue (n : Name) {α : Type} [ToExpr α] (v : α) : MetaM Unit := do
   addDecl <| Declaration.defnDecl {
     name := n, levelParams := [], type := toTypeExpr α, value := toExpr v,
     hints := .regular 0, safety := .safe }
 
-private def parseRule (s : List Nat) : Except String Rule := do
+def parseRule (s : List Nat) : Except String Rule := do
   let label (k : Nat) : Except String I := if h:k<32 then .ok ⟨k,h⟩ else .error "bad label"
   match s with
   | [0,o,a,b,c,da,db,dc,t] =>
@@ -95,9 +95,12 @@ def atoms : Array Pair := (do
 
 def atom (i : Nat) : Pair := atoms[i]?.getD (0,0)
 
-noncomputable def decode : Sat.Literal → Literal
-  | .pos i => (atom i,true)
-  | .neg i => (atom i,false)
+/-- Decode an LRAT literal with the pair indexing of its certificate. -/
+def decodeFrom (input : ℕ→Pair) : Sat.Literal → Literal
+  | .pos i => (input i,true)
+  | .neg i => (input i,false)
+
+noncomputable abbrev decode := decodeFrom atom
 
 noncomputable def decodedClauses : List (List Literal) :=
   formula.map fun c => (c : List Sat.Literal).map decode
@@ -121,9 +124,10 @@ theorem valid_rows : rules.all ruleValid=true := by decide +kernel
 
 theorem distinct_rows : rules.all distinctLabels=true := by decide +kernel
 
-private theorem sat_of_member (d : Pair→Bool) {lit : Sat.Literal} {c : List Sat.Literal}
-    (mem : lit∈c) (value : d (decode lit).1=(decode lit).2) :
-    Sat.Valuation.satisfies (fun i => d (atom i)=true) c := by
+/-- A satisfied geometric literal satisfies its containing SAT clause. -/
+theorem sat_of_member_with (input : ℕ→Pair) (d : Pair→Bool) {lit : Sat.Literal} {c : List Sat.Literal}
+    (mem : lit∈c) (value : d (decodeFrom input lit).1=(decodeFrom input lit).2) :
+    Sat.Valuation.satisfies (fun i => d (input i)=true) c := by
   induction c with
   | nil => cases mem
   | cons head tail ih =>
@@ -132,12 +136,12 @@ private theorem sat_of_member (d : Pair→Bool) {lit : Sat.Literal} {c : List Sa
     · subst head
       cases lit with
       | pos i =>
-        change ¬(d (atom i)=true) at neg
-        change d (atom i)=true at value
+        change ¬(d (input i)=true) at neg
+        change d (input i)=true at value
         exact (neg value).elim
       | neg i =>
-        change d (atom i)=false at value
-        change d (atom i)=true at neg
+        change d (input i)=false at value
+        change d (input i)=true at neg
         simp [value] at neg
     · exact ih rest
 
@@ -153,7 +157,7 @@ theorem no_assignment (d : Pair→Bool) :
   obtain ⟨l,hl,hit⟩ := all r hr
   rw [eq] at hl
   obtain ⟨lit,mem,rfl⟩ := List.mem_map.mp hl
-  exact sat_of_member d mem hit
+  exact sat_of_member_with atom d mem hit
 
 #print axioms certificate
 #print axioms no_assignment

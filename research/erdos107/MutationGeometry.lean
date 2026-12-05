@@ -52,35 +52,44 @@ theorem matches_of_order_type {p : I→Point} (agreement : SameOrderType p) : Ma
   · have pos : 0 < integerOrient t := of_decide_eq_true h
     exact (mul_pos_iff_of_pos_left (show 0<(integerOrient t : ℝ) by exact_mod_cast pos)).mp (agreement t pos.ne')
 
-private noncomputable def physical (p : I→Point) (x : Point) (l : Pair) : Bool :=
+noncomputable def physical (p : I→Point) (x : Point) (l : Pair) : Bool :=
   decide (0<orient (p l.1) (p l.2) x)
 
-private theorem directed_value {p : I→Point} {x : Point} (off : OffSecants p x)
-    {i j : I} (ne : i≠j) (pos : Bool) :
+private theorem directed_value {p : I→Point} {x : Point} {i j : I}
+    (off : orient (p i) (p j) x≠0) (pos : Bool) :
     physical p x (directed i j pos).1 = (directed i j pos).2 ↔ Signed pos (orient (p i) (p j) x) := by
-  rcases lt_or_gt_of_ne (off i j ne) with neg|plus <;>
+  rcases lt_or_gt_of_ne off with neg|plus <;>
     cases pos <;> by_cases ij : i<j <;>
     simp [directed,ij,physical,Signed,swap (p i) (p j)] <;> grind
 
 private theorem missed {p : I→Point} {x : Point} {r : Rule}
-    (off : OffSecants p x) (avoid : ¬∃l∈row r, physical p x l.1=l.2)
-    {i j : I} {b : Bool} (ne : i≠j) (member : directed i j (!b)∈row r) :
+    (avoid : ¬∃l∈row r, physical p x l.1=l.2)
+    {i j : I} {b : Bool} (off : orient (p i) (p j) x≠0) (member : directed i j (!b)∈row r) :
     Signed b (orient (p i) (p j) x) := by
-  have no := fun h => avoid ⟨_,member,(directed_value off ne (!b)).mpr h⟩
-  rcases lt_or_gt_of_ne (off i j ne) with neg|pos <;> cases b <;>
+  have no := fun h => avoid ⟨_,member,(directed_value off (!b)).mpr h⟩
+  rcases lt_or_gt_of_ne off with neg|pos <;> cases b <;>
     first | exact neg | exact pos | exact (no neg).elim | exact (no pos).elim
 
-private theorem radial_forced {p : I→Point} {x : Point} (old : MatchesUsed p) (off : OffSecants p x)
-    {o a b c : I} {da db dc t : Bool} (hr : Rule.radial o a b c da db dc t ∈rules) :
+/-- Only the signs actually requested by a geometric rule. -/
+def MatchesRule (p : I→Point) (r : Rule) : Prop :=
+  ∀d∈demands r, Signed d.2 (orientAt p d.1)
+
+/-- Admissible insertions need avoid only the secants mentioned in a rule. -/
+def OffRule (p : I→Point) (x : Point) : Rule → Prop
+  | .radial o a b c _ _ _ _ =>
+    orient (p o) (p a) x ≠ 0 ∧ orient (p o) (p b) x ≠ 0 ∧ orient (p o) (p c) x ≠ 0
+  | .cyclic s => ∀i j : Fin 6, i<j → orient (p (vert s i)) (p (vert s j)) x ≠ 0
+
+private theorem radial_forced {p : I→Point} {x : Point} {o a b c : I} {da db dc t : Bool}
+    (old : MatchesRule p (.radial o a b c da db dc t)) (off : OffRule p x (.radial o a b c da db dc t)) :
     ∃l∈row (.radial o a b c da db dc t), physical p x l.1=l.2 := by
   by_contra avoid
-  have distinct : o≠a ∧ o≠b ∧ o≠c := of_decide_eq_true (List.all_eq_true.mp distinct_rows _ hr)
-  have na := missed off avoid (b:=da) distinct.1 (by simp [row])
-  have nb := missed off avoid (b:=db) distinct.2.1 (by simp [row])
-  have nc := missed off avoid (b:=dc) distinct.2.2 (by simp [row])
-  have ab := old _ hr ((o,a,b),t==dc) (by simp [demands])
-  have ac := old _ hr ((o,a,c),!(t==db)) (by simp [demands])
-  have bc := old _ hr ((o,b,c),t==da) (by simp [demands])
+  have na := missed avoid (b:=da) off.1 (by simp [row])
+  have nb := missed avoid (b:=db) off.2.1 (by simp [row])
+  have nc := missed avoid (b:=dc) off.2.2 (by simp [row])
+  have ab := old ((o,a,b),t==dc) (by simp [demands])
+  have ac := old ((o,a,c),!(t==db)) (by simp [demands])
+  have bc := old ((o,b,c),t==da) (by simp [demands])
   have q1 := signed_mul ab nc
   have q2 := signed_neg (signed_mul ac nb)
   have q3 := signed_mul bc na
@@ -98,12 +107,12 @@ private theorem radial_forced {p : I→Point} {x : Point} (old : MatchesUsed p) 
 private abbrev hept {p : I→Point} (s : Six) (x : Point) : Fin 7→Point :=
   Fin.snoc (fun i => p (vert s i)) x
 
-private theorem cyclic_order {p : I→Point} {x : Point} (old : MatchesUsed p) (off : OffSecants p x)
-    {s : Six} (hr : Rule.cyclic s ∈ rules)
+private theorem cyclic_order {p : I→Point} {x : Point} {s : Six}
+    (old : MatchesRule p (.cyclic s)) (off : OffRule p x (.cyclic s))
     (avoids : ¬∃l∈row (.cyclic s), physical p x l.1=l.2) :
     ∀i j k : Fin 7, i<j → j<k → 0<orient (hept (p:=p) s x i) (hept (p:=p) s x j) (hept (p:=p) s x k) := by
   have oldTurn (i j k : Fin 6) (ij : i<j) (jk : j<k) : 0<orient (p (vert s i)) (p (vert s j)) (p (vert s k)) := by
-    apply old _ hr ((vert s i,vert s j,vert s k),true)
+    apply old ((vert s i,vert s j,vert s k),true)
     apply List.mem_map.mpr
     refine ⟨_,?_,rfl⟩
     simp only [triples,List.bind_eq_flatMap,List.mem_flatMap]
@@ -112,9 +121,7 @@ private theorem cyclic_order {p : I→Point} {x : Point} (old : MatchesUsed p) (
     have pm : (vert s i,vert s j)∈pairs s := by
       simp only [pairs,List.bind_eq_flatMap,List.mem_flatMap]
       exact ⟨i,List.mem_finRange _,j,List.mem_finRange _,by simp [ij]⟩
-    have ne : vert s i≠vert s j := of_decide_eq_true (List.all_eq_true.mp
-      (show (pairs s).all (fun q => decide (q.1≠q.2))=true from List.all_eq_true.mp distinct_rows _ hr) _ pm)
-    apply missed (b:=true) off avoids ne
+    apply missed (b:=true) avoids (off i j ij)
     exact List.mem_map.mpr ⟨_,pm,rfl⟩
   intro i j k ij jk
   cases i using Fin.lastCases <;> cases j using Fin.lastCases <;> cases k using Fin.lastCases <;>
@@ -187,6 +194,31 @@ theorem convex_of_order {v : Fin 7→Point} (turn : ∀i j k, i<j → j<k → 0<
   have bad : 0<L (v j) := convexHull_min sub convex member
   simp [L,orient,mul_comm] at bad
 
+/-- An unsatisfied radial clause is impossible. An unsatisfied cyclic clause
+exhibits the inserted point and six of the original vertices in convex position. -/
+theorem denied_rule {p : I→Point} {x : Point} {r : Rule}
+    (old : MatchesRule p r) (off : OffRule p x r)
+    (denied : ¬∃l∈row r, physical p x l.1=l.2) :
+    ∃s : Six, r = .cyclic s ∧
+      ConvexIndependent ℝ (Fin.snoc (fun i=>p (vert s i)) x : Fin 7→Point) := by
+  cases r with
+  | radial o a b c da db dc t => exact (denied (radial_forced old off)).elim
+  | cyclic s => exact ⟨s,rfl,convex_of_order (cyclic_order old off denied)⟩
+
+private theorem off_rule_of_distinct {p : I→Point} {x : Point} (off : OffSecants p x)
+    (r : Rule) (distinct : distinctLabels r = true) : OffRule p x r := by
+  cases r with
+  | radial o a b c da db dc t =>
+    have h : o≠a ∧ o≠b ∧ o≠c := of_decide_eq_true distinct
+    exact ⟨off _ _ h.1, off _ _ h.2.1, off _ _ h.2.2⟩
+  | cyclic s =>
+    intro i j ij
+    have pm : (vert s i,vert s j)∈pairs s := by
+      simp only [pairs,List.bind_eq_flatMap,List.mem_flatMap]
+      exact ⟨i,List.mem_finRange _,j,List.mem_finRange _,by simp [ij]⟩
+    exact off _ _ (of_decide_eq_true (List.all_eq_true.mp
+      (show (pairs s).all (fun q => decide (q.1≠q.2))=true from distinct) _ pm))
+
 /-- Every realization agreeing on the source comparisons used by the
 certificate admits no general-position insertion avoiding a heptagon.
 The inserted point is the seventh member of the convex-independent family. -/
@@ -195,21 +227,20 @@ theorem every_insertion {p : I→Point} {x : Point} (old : MatchesUsed p) (off :
   classical
   obtain ⟨r,hr,denied⟩ : ∃r∈rules, ¬∃l∈row r, physical p x l.1=l.2 := by
     simpa only [not_forall,exists_prop] using no_assignment (physical p x)
-  cases r with
-  | radial o a b c da db dc t => exact (denied (radial_forced old off hr)).elim
-  | cyclic s =>
-    have independent := convex_of_order (cyclic_order old off hr denied)
-    refine ⟨vert s,?_,independent⟩
-    intro i j eq
-    apply Fin.castSucc_injective
-    apply independent.injective
-    simp [hept,eq]
+  have admissible := off_rule_of_distinct off r (List.all_eq_true.mp distinct_rows _ hr)
+  obtain ⟨s,_,ind⟩ := denied_rule (old r hr) admissible denied
+  refine ⟨vert s,?_,ind⟩
+  intro i j eq
+  apply Fin.castSucc_injective
+  apply ind.injective
+  simp [eq]
 
 theorem every_realization_insertion {p : I→Point} {x : Point} (old : SameOrderType p) (off : OffSecants p x) :
     ∃v : Fin 6→I, Function.Injective v ∧ ConvexIndependent ℝ (Fin.snoc (fun i => p (v i)) x : Fin 7→Point) :=
   every_insertion (matches_of_order_type old) off
 
 #print axioms convex_of_order
+#print axioms denied_rule
 #print axioms every_insertion
 #print axioms every_realization_insertion
 end E107MutationSaturation
