@@ -136,6 +136,12 @@ Fix four old-side vertices in common angular order at the anchors. A replacement
 
 When the whole old side is aligned, five of the thirteen old points per replacement vertex suffice under the same population thresholds. The four old positions 4, 5, 9 and 10, counted from one, occur at least twice in every interval of length five. No four choices double-hit every length-four interval. In an exact 33-point example all 78 flanking choices fail, each replacement vertex reaches exactly five old vertices, and no fixed old pair is reached jointly by seven replacement vertices. The move destroys 126 heptagons, creates zero and has 17,770 heptagons on its stationary labels. None of the old points individually extends a convex six in the anchored seventeen-point side. [Thirteen-point theorem](ThirteenIntervalCoverage.lean) · [Exact replay](check_opposite_coverage.py)
 
+### A six-cap common to both deletions
+
+For any of the twelve interior swap positions, suppose the seventeen points contain no convex heptagon and the two anchors support no convex hexagon on that side. Then the fifteen points outside the swapped pair contain a six-cap. The same six vertices work for both sixteen-point deletions. The proof checks 9,173 input clauses and 20,477 unit-propagation deductions in the pinned kernel and pulls the witness back to the original real coordinates. [Finite proof](CommonSixCertificate.lean) · [Real-plane theorem](CommonSixObservers.lean) · [Certificate replay](check_common_six_cap.py)
+
+Choose a lowest vertex of the cap as measured from the anchor line. At an old point below that line, call a clockwise cap edge visible when the old point is strictly outside across that edge. An observer seeing exactly one edge completes the cap to a stationary heptagon. Otherwise the old point sees a pair of consecutive edges belonging to one of three wedges near the lowest vertex. Hence a loss requires at least five of the thirteen old points in one wedge. An exact central-swap drawing fails all 588 window choices and has wedge populations 4, 4 and 0. Its five other old points each complete the common cap. The anchored side configurations separately avoid heptagons. [Wedge proof](CommonSixObservers.lean) · [Exact configurations](check_shared_cap_wedges.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -295,6 +301,8 @@ python3 "$research_dir/check_fixed_swap_completion.py" --slot 5
 python3 "$research_dir/check_opposite_pair_lines.py"
 python3 "$research_dir/check_failed_windows.py"
 python3 "$research_dir/check_opposite_coverage.py"
+python3 "$research_dir/check_common_six_cap.py"
+python3 "$research_dir/check_shared_cap_wedges.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
