@@ -160,6 +160,12 @@ At swap positions 7, 8, 9, 11, 12 and 14, the anchored seventeen alone have neit
 
 For any legal real wall, the seven-label quartet predicate used by the crossing bounds is equivalent to ordinary real convex independence of the corresponding seven-point image. The equivalence applies to both drawings and preserves the labels in the survivor-or-replacement conclusion. [Quartet necessity](QuartetNecessity.lean) · [Geometric equivalence](RealWallGeometry.lean)
 
+### A failed-window wall with zero crossings
+
+No positive crossing count is necessary for the thirteen opposite-side points to force a surviving heptagon. In an exact 33-point drawing the swap starts at position three, all 78 flanking choices fail, and none of the 221 cross-side segments intersects the open anchor edge. Every seven of the thirteen old points, together with the stationary seed, force a convex heptagon. A particular six leave the enlarged seed with maximum convex size six. Every stationary heptagon in the full drawing uses **at least four old points**. In fact all 23,918 heptagons after the legal move use four or five old points. The move destroys 33 and creates zero. [Checked real example](ThinObserverExample.lean) · [Coordinate data](thin_observer_points.json) · [Integer replay](check_thin_observers.py)
+
+Here all observers see the nineteen seed vertices in a common order. Lines through pairs of observers separate the same first five seed vertices from the last fourteen. Two selected observers in a convex set force its seed vertices into one of those blocks, and one observer forces the selected seed vertices to form a cup. Neither block has a four-cup and the full ordered seed has no six-cup. Conversely each block supplies a positive triple; the two triples see the observers in opposite orders. Four observers on a cup join one triple, while four on a cap join the other. Seven observers always supply one of those fours. The replay verifies all 8,192 subsets of the thirteen old labels: a subset supplies a stationary heptagon exactly when it retains a four-cup or a four-cap. [Necessary number of observers](ThinObserverCut.lean) · [Four-observer construction](OpposedTriples.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -324,6 +330,7 @@ python3 "$research_dir/check_shared_cap_wedges.py"
 python3 "$research_dir/check_total_crossings.py"
 python3 "$research_dir/check_weighted_crossings.py"
 python3 "$research_dir/check_opposite_twins.py"
+python3 "$research_dir/check_thin_observers.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
