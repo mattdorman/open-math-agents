@@ -132,6 +132,13 @@ MODULES = (
     'ArbitraryOldCoverage',
     'TotalOldCrossings',
     'CrossingPacking',
+    'ChordTwin',
+    'FourOppositeWitnesses',
+    'QuartetNecessity',
+    'TwinSharpControl',
+    'TwinSharpGeometry',
+    'TwinSourceRealization',
+    'RealWallGeometry',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

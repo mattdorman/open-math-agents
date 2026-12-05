@@ -152,6 +152,14 @@ Two disjoint supported old fours lower the sufficient total to **154**, and thre
 
 Exact examples realize both 188 crossings with longest common old order ten and 154 crossings with longest common old order four. The 111-crossing example has two old-order inversions and only nine replacement vertices reaching at least five old points. Eight supported old fours, with integer multiplicities summing to thirteen, cover every old label four times. All 588 flanking choices fail. Its 18,287 stationary heptagons each use at least two old points, and the move creates zero new heptagons. [188-crossing replay](check_total_crossings.py) · [Weighted examples](check_weighted_crossings.py)
 
+### Four observers in the split-vertex constructions
+
+Start from the 32-point integer control in the insertion certificate. Replace one of sixteen side vertices by a close pair whose joining line crosses the anchor segment. For each of the twelve interior swap positions, any four of the thirteen reference opposite-side vertices force a stationary seven. The four vertices come from three specified groups of sizes six, three and four, so two share a group. The positive proof transfers the orientations of a small frame to an arbitrary real drawing. It only uses that pair once the frame is chosen. The other eleven opposite-side positions are unrestricted in this pair test. [Splitting a vertex](ChordTwin.lean) · [Real heptagon](FourOppositeWitnesses.lean) · [Concrete family and symmetry](TwinSourceRealization.lean)
+
+At swap positions 7, 8, 9, 11, 12 and 14, the anchored seventeen alone have neither a convex seven nor a supported six and every flanking choice fails. All 715 choices of four reference observers succeed in each case. Each of the 72 triples consisting of one observer from each group can still leave the drawing without a heptagon. The pinned checker verifies the registered geometric absence for a matched three-observer control at each of the six positions and all its failed flank choices. These examples establish sharpness within this family. [Negative controls](TwinSharpGeometry.lean) · [Independent integer replay](check_opposite_twins.py)
+
+For any legal real wall, the seven-label quartet predicate used by the crossing bounds is equivalent to ordinary real convex independence of the corresponding seven-point image. The equivalence applies to both drawings and preserves the labels in the survivor-or-replacement conclusion. [Quartet necessity](QuartetNecessity.lean) · [Geometric equivalence](RealWallGeometry.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -315,6 +323,7 @@ python3 "$research_dir/check_common_six_cap.py"
 python3 "$research_dir/check_shared_cap_wedges.py"
 python3 "$research_dir/check_total_crossings.py"
 python3 "$research_dir/check_weighted_crossings.py"
+python3 "$research_dir/check_opposite_twins.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
