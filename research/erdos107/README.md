@@ -186,6 +186,14 @@ Divide the 19 seed vertices into two classes. Within each class the old observer
 
 If both classes have at least two vertices, one has seven or more. It supplies either a positive triple or an entire heptagon. The other supplies a pair. On eleven observers a four-cup or five-cap joins the appropriate class. A class with at least seventeen supplies a four-cup or a heptagon by the checked seventeen-point alternative. In a 17-and-2 example all thirteen old vertices occupy one wedge and the flip has zero crossings. All 1,287 choices of five give a stationary seven, while 33 selections of four fail. [Exact replay](check_nineteen_seed_cut.py)
 
+### The visible cap arc and a single remaining flank
+
+If an opposite point sees exactly $v$ consecutive edges of the clockwise shared six-cap, the greatest number of cap vertices that can lie in convex position together with it is $7-v$. The far chain between the two tangencies attains this bound. In an exact two-edge wedge, deleting the hidden cap vertex leaves a convex pentagon. Two observers in that wedge give a heptagon with the pentagon precisely when their joining line leaves its two tangent vertices on the same side. Hence failure for five such observers requires all ten pair lines to separate the two tangencies. [Exact cap capacity](WedgeCapArc.lean) · [Two-observer equivalence](WedgeFiveObservers.lean)
+
+A flank can supply the missing comparison. In the five-observer theorem the old points extend the same tangent pentagon. The extreme vertices of four far cap vertices see them in forward order, while a flank sees them in reverse and all five see that flank before the omitted tangent. Either two old vertices join the pentagon, three join the four far vertices, or all five join a tangent and the flank. In a separate three-edge control, the full cap, both anchors and a selected five have maximum convex size six. Adding a single unmarked flank outside the cap produces twelve heptagons. [One-flank theorem](WedgeFiveObservers.lean) · [Exact controls](check_crowded_cap.py)
+
+A neighboring exact two-edge configuration shows why the remaining flank order matters. Two zero-crossing drawings share the same 19 seed points, the same observer order type, and the same angular order of all nineteen rays at every observer. All thirteen old points see exactly cap edges 3 and 4 in both drawings. Moving the common cut of their pair lines by one seed position changes the guaranteed old-subset size from five to six. [Replay both cuts](check_crowded_cap.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -353,6 +361,7 @@ python3 "$research_dir/check_opposite_twins.py"
 python3 "$research_dir/check_thin_observers.py"
 python3 "$research_dir/check_wedge_ten.py"
 python3 "$research_dir/check_nineteen_seed_cut.py"
+python3 "$research_dir/check_crowded_cap.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

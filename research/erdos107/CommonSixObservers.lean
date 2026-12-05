@@ -186,7 +186,7 @@ private theorem cone_coeff {q : Fin 6 → Point} (ng : Negative q) (i : Fin 6) :
 noncomputable def visible (q : Fin 6 → Point) (z : Point) (i : Fin 6) : Bool :=
   decide (0 < orient (q i) (q (i+1)) z)
 
-private theorem min_ray {q : Fin 6 → Point} {z : Point} (ng : Negative q) (i : Fin 6)
+theorem min_ray {q : Fin 6 → Point} {z : Point} (ng : Negative q) (i : Fin 6)
     (reg : ∀ e, orient (q e) (q (e+1)) z ≠ 0)
     (lo : visible q z (i-1)=false) (hi : visible q z i=true) :
     ∀ k, k≠i → 0 < orient z (q i) (q k) := by
