@@ -160,6 +160,18 @@ private theorem split_gained_cup {n k} {x : Fin n→ℝ} {w : Word n} {c : ℝ}
   by_contra missing
   exact old ⟨U,size,fun q sub=>(cup q sub).resolve_right (fun a=>missing ⟨q,sub,a⟩)⟩
 
+/-- If a cut completion destroys either mixed avoidance condition, the original
+configuration supplies nonempty separated cups with exactly the shorter threshold. -/
+theorem mixed_completion_gives_cups {n h k} {x : Fin n→ℝ} (hx : StrictMono x) {w : Word n} {c : ℝ}
+    (gap : ∀i,x i≠c) (kh : k≤h) (old : ¬HasPolygon w h) (short : ¬HasCup w k)
+    (fail : ¬(¬HasPolygon (completion x c w) h ∧ ¬HasCup (completion x c w) k)) : CutCups x c w k := by
+  apply split_gained_cup gap short
+  by_contra noCup
+  apply fail ⟨?_,noCup⟩
+  intro yes
+  obtain ⟨U,size,cup,_⟩:=gained_cup hx old yes
+  exact noCup (cup_shrink kh ⟨U,size,cup⟩)
+
 /-- The same maximizing drawing works for all cuts, for any property of
 order types. A nontrivial positive completion necessarily leaves the property. -/
 theorem maximizing_completion {n} (x y : Fin n→ℝ) (hx : StrictMono x) (gp : ∀q,det x y q≠0)
@@ -226,13 +238,8 @@ theorem mixed_cut_with_guard {n h k} (x y : Fin n→ℝ) (hx : StrictMono x)
   rcases all c with done|fails
   · exact Or.inl done
   right
-  apply split_gained_cup gap small
-  by_contra noCup
-  have noPoly : ¬HasPolygon (completion x c (word x Y)) h := by
-    intro yes
-    obtain ⟨U,size,cup,_⟩:=gained_cup hx free yes
-    exact noCup (cup_shrink kh ⟨U,size,cup⟩)
-  exact fails ⟨upward _ _ (fun _=>Or.inl) keep,noPoly,noCup⟩
+  apply mixed_completion_gives_cups hx gap kh free small
+  exact fun survives=>fails ⟨upward _ _ (fun _=>Or.inl) keep,survives⟩
 
 /-- The normalized source has no convex h-gon and no (h−1)-cup. Here the cut
 threshold is exactly h−1. One maximizing h-avoiding, (h−1)-cup-avoiding
@@ -250,6 +257,7 @@ theorem normalized_cut_normal_form {n h} (x y : Fin n→ℝ) (hx : StrictMono x)
 #print axioms completion_gives_cups
 #print axioms maximizing_completion
 #print axioms simultaneous_cut_normal_form
+#print axioms mixed_completion_gives_cups
 #print axioms mixed_cut_with_guard
 #print axioms normalized_cut_normal_form
 end

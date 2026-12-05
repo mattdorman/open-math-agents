@@ -100,6 +100,22 @@ In endpoint angular order, select two side points before the swapped pair and tw
 
 The kernel checks the six-point obstruction by testing the first two levels of every possible cut in all 720 leaf orders. Applied to the three windows, it forces the three consecutive turns in each remaining five-point sequence. The endpoint angular order then forces all its triple signs. In the positive integer example exactly the two named heptagons occur. A second example passes the two outer window tests, fails the middle one and has zero heptagons. [Exact examples](check_local_swap_windows.py)
 
+### Normalizing all the gaps of one drawing
+
+A 32-point ordered drawing that avoids a convex heptagon and a six-cup has a representative with the same abscissae and integer ordinates satisfying a condition at all 31 gaps. At each gap either every crossing triple turns positively, or the largest cups to its left and right have total size at least six. The monotone lift tracks the first gain of a polygon as one triple changes orientation. For a separate local test, two initial turns and five fan turns on ten ordered points force a six-cup or a convex heptagon. [Deformation](PositiveBoundary.lean) · [Simultaneous cuts](IndexedHinge.lean) · [Seven prescribed turns](RankFanGeometry.lean)
+
+The same gap alternative holds for abstract orientation assignments whose four-point packets change sign at most once. Completing a gap makes every crossing triple positive and preserves that packet condition. [Abstract cut theorem](AbstractHinge.lean)
+
+### Where division into halves can fail
+
+An integer configuration of 15 points avoids convex hexagons and five-cups. Of all 245,760 ways to omit one point and color the others red or blue, none gives two color classes that both avoid convex pentagons and four-cups in the inherited order. Omitting two points suffices in this example. The kernel checks the geometric and coloring certificates. [Counterexample](HalvingCounterexample.lean) · [Exact enumeration](check_halving.py)
+
+### A four-part reduction at homogeneous cuts
+
+For an ordered configuration that splits into a left and a right block, two signs describe its mixed triples, according to which block contributes the pair. The reduction uses this split to combine bounds on the two blocks. The three companion proofs establish the truncated-binomial inequality, the geometric join and the classical cup–cap range. The remaining hypothesis asks for a deletion bound when no homogeneous cut exists. [Original reduction](cut-capacity/CutReduction.lean) · [Binomial weights](cut-capacity/BinomialWeight.lean) · [Joining chains](cut-capacity/SeparatedJoin.lean) · [Classical range](cut-capacity/ClassicalRange.lean)
+
+These four files preserve the original source bytes. The checker builds them in a temporary module directory and imports each child separately against its own parent. The project subsequently assigned that parent number to a different statement. [Registered reduction](https://github.com/lefttosolve2/open-math-agents/pull/90723)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -245,6 +261,8 @@ python3 "$research_dir/check_opposite_wall_edge.py"
 python3 "$research_dir/check_aligned_wall.py"
 python3 "$research_dir/build_angular_seventeen.py"
 python3 "$research_dir/check_angular_exceptions.py"
+python3 "$research_dir/check_mutation_walls.py"
+python3 "$research_dir/check_halving.py" --sweep
 python3 "$research_dir/check_local_swap_windows.py"
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 4 --sparse
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 5 --sparse

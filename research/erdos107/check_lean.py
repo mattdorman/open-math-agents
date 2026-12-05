@@ -1,6 +1,7 @@
 """Compile the research modules and import their reported theorems in a fresh Lean process."""
 
 from pathlib import Path
+from shutil import copytree
 from tempfile import TemporaryDirectory
 import os
 import re
@@ -98,6 +99,21 @@ MODULES = (
     'SplitRegistered',
     'SixPointSplit',
     'LocalSwapSurvivor',
+    'MonotoneLift',
+    'MonotonePath',
+    'MonotonePolygon',
+    'PositiveBoundary',
+    'PositiveSinks',
+    'BlockLift',
+    'BlockBoundary',
+    'HingeNormalForm',
+    'RankFan',
+    'RankWall',
+    'RankFanGeometry',
+    'HalvingGeometry',
+    'HalvingCounterexample',
+    'IndexedHinge',
+    'AbstractHinge',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
@@ -122,12 +138,52 @@ def check(arguments, directory, environment, source=None):
     return declarations
 
 
+def check_original(path, module, theorem, build, environment):
+    """Audit an unmodified submission and reimport its entry point by name."""
+    source = build.joinpath(*module.split('.')).with_suffix('.lean')
+    source.parent.mkdir(parents=True, exist_ok=True)
+    directive = f'#print axioms {theorem}\n'
+    source.write_bytes(path.read_bytes() + b'\n' + directive.encode())
+    # The registered geometry uses a simpa that the current style linter shortens.
+    compiled = check(['-Dlinter.unnecessarySimpa=false', '-o', str(source.with_suffix('.olean')),
+                      str(source.relative_to(build))], build, environment)
+    imported = check(['--stdin'], build, environment, f'import {module}\n/-! Fresh import of the original entry point. -/\n{directive}')
+    if set(compiled) != {theorem} or compiled != imported:
+        raise RuntimeError(f'{path.name}: fresh import disagreed with the source.')
+    print(f'{path.name}: verified {theorem}', flush=True)
+
+
+def check_reductions(directory, build, environment):
+    """Build the registered geometry and check the alternate cut family in isolation."""
+    registered = directory.parents[1] / 'reductions'
+    for step in ('R1', 'R1.H1.R1'):
+        identifier = 'Erdos107.erdos_107.' + step
+        name = 'R_' + identifier.replace('.', '_')
+        check_original(registered / (identifier + '.lean'), 'OMAReductions.' + name,
+                       'OMA.' + name + '.main', build, environment)
+
+    # The historical number also names a different registered reduction. Only
+    # this temporary search path exposes the alternate parent to its three children.
+    sources = directory / 'cut-capacity'
+    with TemporaryDirectory() as isolated:
+        # Lean resolves a module prefix under a single search root. Carry the
+        # two registered dependencies into the alternate parent's module tree.
+        copytree(build / 'OMAReductions', Path(isolated) / 'OMAReductions')
+        search = {**environment, 'LEAN_PATH': isolated + os.pathsep + environment['LEAN_PATH']}
+        parent = 'R_Erdos107_erdos_107_R1_H1_R1_H3_R1'
+        check_original(sources / 'CutReduction.lean', 'OMAReductions.' + parent,
+                       'OMA.' + parent + '.main', Path(isolated), search)
+        for module in ('BinomialWeight', 'SeparatedJoin', 'ClassicalRange'):
+            check_original(sources / (module + '.lean'), module, 'OMA.solution', Path(isolated), search)
+
+
 def main():
     directory = Path(__file__).resolve().parent
     libraries = [str(Path(p).resolve()) for p in os.environ.get('LEAN_PATH', '').split(os.pathsep) if p]
     print(subprocess.check_output(['lean', '--version'], text=True).strip(), flush=True)
     with TemporaryDirectory() as temp:
         environment = {**os.environ, 'LEAN_PATH': os.pathsep.join([temp, *libraries])}
+        check_reductions(directory, Path(temp), environment)
         expected = {}
         for module in MODULES:
             target = Path(temp) / (module + '.olean')
