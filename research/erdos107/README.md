@@ -122,6 +122,14 @@ Suppose the thirteen points across the anchor line see the seventeen in one comm
 
 There are two short tests for the required subsequence. It exists if at most seven of the 78 lines through pairs of old points separate the first and last vertex. It also exists if no three old points appear in reverse order. The first bound follows from Turán's theorem and the second by partitioning the observers according to whether they have an earlier inversion. In both integer examples the swap starts at position eight and all 588 choices of flanking labels fail a window. Each side together with the two anchors avoids a heptagon, and there is no replacement hexagon on the anchor edge. One example has exactly seven separating lines and a reversed triple. The other has thirty separating lines and no reversed triple. In each case the replay identifies a convex seven using four points from one side and three from the other. [Exact examples](check_opposite_pair_lines.py)
 
+### The exact obstruction to all flanking choices
+
+Write the six side labels in angular order as $l,k,u,v,r,s$, with $u,v$ the swapped pair. For three points let $[x,y,z]$ denote their oriented area. All three window tests pass exactly when $[l,k,v]$, $[k,u,r]$ and $[v,r,s]$ are positive. Call a left point $k$ eligible if an earlier $l$ passes the first test, and a right point $r$ eligible if a later $s$ passes the third. Consequently every choice fails exactly when $[k,u,r]<0$ for every eligible pair. Equivalently a line through $u$ puts $v$ and all the eligible flanks strictly on one side. A continuing turn can already give a convex hexagon supported on the original edge, which is a separate way to obtain a replacement. [Window test](WindowCriterion.lean) · [Eligible pairs](FailedWindowRectangle.lean) · [Exposing line](ExposedWindowFlanks.lean) · [Supported hexagon](FailedWindowSupport.lean)
+
+Two old points on opposite sides of the line through the twins form a triangle with $v$ containing $u$ in its interior. For an exposing line to put *all* old points on the other side, it suffices and is necessary to compare each eligible flank with old rays on the corresponding side of the twin line. [Old-point triangles](OldFlankTriangles.lean) · [Common separator](OldRaySeparator.lean)
+
+Two integer 33-point controls each split the old points six to seven across the twin line. Every choice of flanks fails. In both drawings a legal move destroys 147 heptagons and creates zero, while mixed heptagons survive. In the second drawing, none of the thirteen old points individually extends any of the anchored seed's convex hexagons. Its 198,961 stationary heptagons each use at least two old points. An independent chain count reproduces the totals. [Exact controls](check_failed_windows.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -279,6 +287,7 @@ python3 "$research_dir/check_marked_split_tables.py"
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 4
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 5
 python3 "$research_dir/check_opposite_pair_lines.py"
+python3 "$research_dir/check_failed_windows.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

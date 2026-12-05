@@ -116,6 +116,12 @@ MODULES = (
     'AbstractHinge',
     'OppositePairLines',
     'RealOppositePairLines',
+    'WindowCriterion',
+    'FailedWindowRectangle',
+    'FailedWindowSupport',
+    'ExposedWindowFlanks',
+    'OldFlankTriangles',
+    'OldRaySeparator',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
