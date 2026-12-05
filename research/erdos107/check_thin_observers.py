@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 
 import check_controls
-from check_angular_exceptions import sixteen_points, split_point
+from check_angular_exceptions import integer_scale, sixteen_points, split_point
 from check_controls import convex_subsets, determinant, subset_mask
 from check_failed_windows import chart
 from check_opposite_pair_lines import radial_order
@@ -49,7 +49,29 @@ def population(points):
     return Counter(m.bit_count() for m in old_parts), containing_subsets(old_parts)
 
 
+def replacement_control():
+    """The earlier interior-swap control gives the other outcome at the same crossing count."""
+    fixture = json.loads(Path(check_controls.__file__).with_name('mutation_saturation.json').read_text())
+    source = fixture['source_labels']
+    base = fixture['points'].copy()
+    base[source.index(6)] = (2151077, 1349586982)
+    fixed = [(x, -y) for x, y in base]
+    a, c = (source.index(i) for i in (40, 41))
+    x, y = (Fraction(s+t, 2) for s, t in zip(fixed[a], fixed[c]))
+    drawing = integer_scale([*fixed, (x, y-1), (x, y+1)])
+    fixed, before, after = drawing[:-2], drawing[-2], drawing[-1]
+    side = [i for i in range(32) if determinant(fixed[c], fixed[a], fixed[i]) > 0]
+    old = [i for i in range(32) if determinant(fixed[c], fixed[a], fixed[i]) < 0]
+    side = [side[i] for i in radial_order(fixed[c], [fixed[j] for j in side])]
+    result = audit_flip(fixed, before, after, side, old, c, a)
+    assert window_failure_count(fixed, side, result['slot'], c, a) == (540, 540)
+    assert result['crossings'] == result['stationary'] == 0
+    assert (result['before'], result['lost'], result['after'], result['gained']) == (180, 180, 190, 190)
+    print('Replacement control: zero crossings and 540 failed flank choices; 180 lost, 190 new.')
+
+
 def main():
+    replacement_control()
     data = coordinates()
     expected = Path(__file__).with_name('thin_observer_points.json').read_text()
     assert json.dumps(data, separators=(',', ':')) + '\n' == expected
@@ -83,6 +105,9 @@ def main():
     after_counts, after_available = population([*fixed, after])
     assert fixed_counts == {4:20973, 5:2912} and after_counts == {4:21006, 5:2912}
     assert predicted == available == after_available
+    misses = Counter(m.bit_count() for m, good in enumerate(available) if not good)
+    assert misses == {0:1, 1:13, 2:78, 3:286, 4:540, 5:330, 6:40}
+    assert sum(available) == 6904
     assert sum(m.bit_count() == 7 and ok for m, ok in enumerate(available)) == 1716
     six = subset_mask((0, 2, 9, 10, 11, 12))
     assert not available[six]

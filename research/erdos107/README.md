@@ -166,6 +166,14 @@ No positive crossing count is necessary for the thirteen opposite-side points to
 
 Here all observers see the nineteen seed vertices in a common order. Lines through pairs of observers separate the same first five seed vertices from the last fourteen. Two selected observers in a convex set force its seed vertices into one of those blocks, and one observer forces the selected seed vertices to form a cup. Neither block has a four-cup and the full ordered seed has no six-cup. Conversely each block supplies a positive triple; the two triples see the observers in opposite orders. Four observers on a cup join one triple, while four on a cap join the other. Seven observers always supply one of those fours. The replay verifies all 8,192 subsets of the thirteen old labels: a subset supplies a stationary heptagon exactly when it retains a four-cup or a four-cap. [Necessary number of observers](ThinObserverCut.lean) · [Four-observer construction](OpposedTriples.lean)
 
+### Exactly which old subsets suffice in the two-block case
+
+Assume that every observer sees the seed in a common angular order. In that order the prefix sees the old labels in forward order, and the suffix sees them in reverse. Each block contains a positive triple and avoids a four-cup. The whole seed avoids a six-cup in this angular order and contains no heptagon. For every subset of the old labels, the union with the seed contains a convex seven **if and only if** the subset contains a four-cup or four-cap in the old order. The conclusion holds for any finite population satisfying these hypotheses. [Exact characterization](OldChainCriterion.lean)
+
+On the zero-crossing coordinates, the pinned kernel checks the characterization for every subset of the thirteen, including the negative six-observer control. Exactly 6,904 of the 8,192 subsets work in the integer replay. Forty six-element subsets fail, while all 1,716 seven-element subsets work. [Concrete equivalence](ThinObserverExact.lean) · [Six-observer obstruction](ThinObserverSix.lean)
+
+The zero-crossing count alone leaves both outcomes possible. In the earlier interior-swap control, all 540 flank choices also fail and the 32 stationary vertices contain no heptagon. Its move destroys all 180 old heptagons and creates 190 replacements. [Compare both zero-crossing flips](check_thin_observers.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
