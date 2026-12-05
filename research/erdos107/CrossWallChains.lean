@@ -215,12 +215,12 @@ theorem discordant_over_two {n : ℕ} {M U : Finset Point} {a c : Point} {z : Fi
 
 #print axioms discordant_over_two
 
-private theorem nonzero_gaps {a c o x y : Point} (hx : area a c x ≠ 0) (hy : area a c y ≠ 0) :
+theorem nonzero_gaps {a c o x y : Point} (hx : area a c x ≠ 0) (hy : area a c y ≠ 0) :
     (area a c x * area a c y) * ((chart a c o y).1 - (chart a c o x).1) = area a c o * area a x y ∧
     (area a c x * area a c y) * ((chart a c o y).2 - (chart a c o x).2) = area a c o * area c x y := by
   constructor <;> dsimp only [chart] <;> field_simp [hx,hy] <;> unfold area <;> ring
 
-private theorem cross_in_chart {a c o u v : Point} (ho : 0 < area a c o)
+theorem cross_in_chart {a c o u v : Point} (ho : 0 < area a c o)
     (hu : 0 < area a c u) (hv : area a c v < 0) :
     0 ≤ four a c u v ↔ (chart a c o u).1 ≤ (chart a c o v).1 ∧ (chart a c o v).2 ≤ (chart a c o u).2 := by
   obtain ⟨first,last⟩ := nonzero_gaps (o := o) hu.ne' hv.ne

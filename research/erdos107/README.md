@@ -130,6 +130,12 @@ Two old points on opposite sides of the line through the twins form a triangle w
 
 Two integer 33-point controls each split the old points six to seven across the twin line. Every choice of flanks fails. In both drawings a legal move destroys 147 heptagons and creates zero, while mixed heptagons survive. In the second drawing, none of the thirteen old points individually extends any of the anchored seed's convex hexagons. Its 198,961 stationary heptagons each use at least two old points. An independent chain count reproduces the totals. [Exact controls](check_failed_windows.py)
 
+### Four opposite vertices and three intervals
+
+Fix four old-side vertices in common angular order at the anchors. A replacement-side vertex reaches an old vertex when the segment joining them crosses the open anchor segment. If fifteen of the seventeen replacement vertices each reach at least two of the four, a real legal wall has a surviving or replacement heptagon. Fourteen suffice when they all belong to one aligned deletion of the swapped pair. In that deletion the reachable old labels form intervals. Assign each doubly covered vertex to one of three consecutive old pairs. On fourteen ordered vertices the pinned kernel forces a four-cup, a heptagon, or three positive triples with disjoint open index spans. In the third case a positive triple stays with a single old pair and the two anchors complete the seven. A 13-vertex example avoids all three alternatives. [Fourteen-vertex packing](ThreePositiveIntervals.lean) · [Crossing argument](OppositeFourCoverage.lean) · [Real survival or replacement](RealIntervalCoverage.lean)
+
+When the whole old side is aligned, five of the thirteen old points per replacement vertex suffice under the same population thresholds. The four old positions 4, 5, 9 and 10, counted from one, occur at least twice in every interval of length five. No four choices double-hit every length-four interval. In an exact 33-point example all 78 flanking choices fail, each replacement vertex reaches exactly five old vertices, and no fixed old pair is reached jointly by seven replacement vertices. The move destroys 126 heptagons, creates zero and has 17,770 heptagons on its stationary labels. None of the old points individually extends a convex six in the anchored seventeen-point side. [Thirteen-point theorem](ThirteenIntervalCoverage.lean) · [Exact replay](check_opposite_coverage.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -288,6 +294,7 @@ python3 "$research_dir/check_fixed_swap_completion.py" --slot 4
 python3 "$research_dir/check_fixed_swap_completion.py" --slot 5
 python3 "$research_dir/check_opposite_pair_lines.py"
 python3 "$research_dir/check_failed_windows.py"
+python3 "$research_dir/check_opposite_coverage.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
