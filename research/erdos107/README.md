@@ -174,6 +174,12 @@ On the zero-crossing coordinates, the pinned kernel checks the characterization 
 
 The zero-crossing count alone leaves both outcomes possible. In the earlier interior-swap control, all 540 flank choices also fail and the 32 stationary vertices contain no heptagon. Its move destroys all 180 old heptagons and creates 190 replacements. [Compare both zero-crossing flips](check_thin_observers.py)
 
+### Five in one wedge can fail with all flanks present
+
+Keep both anchors, all seventeen replacement-side vertices and the moving point. In an exact integer drawing five old vertices lie beyond the same pair of adjacent edges of the shared six-cap. The legal flip destroys its only convex heptagon and creates zero. With ten old vertices in the same wedge the flip destroys all 41 and again leaves none. Both controls retain the single interior swap, all 78 failed flanking choices, and zero crossings of the open anchor edge. [Losing five- and ten-observer walls](WedgeTenWall.lean) · [Cap, wedge and legal move](WedgeTenData.lean)
+
+In the full 33-point drawing all thirteen old points belong to that wedge. They split into three specified groups of sizes four, three and six. An old subset supplies a stationary heptagon exactly when it contains at least two members of the first group and one from each of the other two. All 78 eleven-element subsets work and five ten-element subsets fail. The full move loses 75 heptagons, creates zero and preserves 21,168. Each survivor uses four old vertices and three flank vertices. [Quota theorem](WedgeTenWall.lean) · [Exact replay](check_wedge_ten.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -339,6 +345,7 @@ python3 "$research_dir/check_total_crossings.py"
 python3 "$research_dir/check_weighted_crossings.py"
 python3 "$research_dir/check_opposite_twins.py"
 python3 "$research_dir/check_thin_observers.py"
+python3 "$research_dir/check_wedge_ten.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

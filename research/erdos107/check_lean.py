@@ -145,6 +145,11 @@ MODULES = (
     'OldChainCriterion',
     'ThinObserverSix',
     'ThinObserverExact',
+    'WedgeSevenSearch',
+    'WedgeTenData',
+    'WedgeTenChains',
+    'WedgeTenExhaustion',
+    'WedgeTenWall',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
