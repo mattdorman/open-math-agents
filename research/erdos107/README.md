@@ -320,6 +320,10 @@ All sixteen remaining choices of r can actually occur. An integer replay realize
 
 There are 221 flank-to-old segments. A segment meets the open anchor chord exactly when its two mixed orientation signs differ. The counter records whether one or two differences have occurred by each position in the list. The proof identifies the set of mismatches with the actual set of crossing segments, including their incidences. Sorting the old points, embedding the 32 stationary vertices in the 33-label table and passing to Euclidean coordinates all preserve the count. [Orientation counter](TwoCrossingCounter.lean) · [Physical crossing set](TwoCrossingInsertion.lean) · [Stationary relabeling](StationaryCrossingCount.lean)
 
+### The four endpoints of two crossings
+
+Suppose the only incidences are from flank 4 to one old point and from a different flank to a second old point. Order the two flanks as they appear at the first anchor. The four endpoints form a convex quadrilateral in which the two crossing segments are its diagonals. The marked old endpoints have the same order at both anchors, and an intermediate flank lies on the anchor side of their secant whenever it follows the first crossed flank at anchor 1 and precedes the second at anchor 0. When both crossings start at flank 4, the side of the line through flanks 4 and 5 controls the comparison. Opposite sides force agreement at the anchors, while two endpoints on the same side admit either order behavior. The exact controls realize both behaviors. [Quadrilateral proof](MatchedCrossingQuadrilateral.lean) · [Two-crossing specialization](TwoCrossingEndpointOrder.lean) · [Integer controls](check_matched_crossing_order.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -509,6 +513,7 @@ python3 "$research_dir/check_stationary_one_crossing.py" --rebuild
 python3 "$research_dir/check_single_observer_thirteen.py" --rebuild
 python3 "$research_dir/check_flank_four.py" --rebuild
 python3 "$research_dir/check_two_crossing_pattern.py"
+python3 "$research_dir/check_matched_crossing_order.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
