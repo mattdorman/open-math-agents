@@ -164,6 +164,17 @@ MODULES = (
     'WedgeFlankProduct',
     'WedgeFlankThreshold',
     'SeedCutCapacity',
+    'FiveWedgeFlanks',
+    'WedgeChainCriterion',
+    'FiniteQuartetExclusion',
+    'WedgeFlankData',
+    'WedgeFlankExample',
+    'UnorderedFiveWedge',
+    'FiveObserverFrames',
+    'FiveWedgeExample',
+    'FourWedgeAvoidance',
+    'FourEndpointViews',
+    'VariableObserverCuts',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

@@ -208,6 +208,14 @@ In the 33-point drawing with the losing five- and ten-observer restrictions, eve
 
 For any single common angular cut, longest positive chains in its two seed blocks and longest increasing and decreasing chains among the selected old points give an exact decision criterion. It also accounts for a seven confined to either side and a seed six completed by one old point. An independent integer replay compares the criterion with hull enumeration on 1,458,176 restricted drawings. [Capacity theorem](SeedCutCapacity.lean) · [Restriction replay](check_seed_cut_capacity.py)
 
+### When five old points and flanks force a stationary seven
+
+Take any five old points in the same cap wedge. Suppose all five see a positive four-point flank chain in the same order, and each of their ten pair lines separates the chain from both outer cap vertices of the wedge. A three-cup then joins the four flanks, or a five-cap joins the two cap vertices. The five may be supplied in any order. In an integer drawing all thirteen old vertices occupy the same wedge, all 588 window tests fail and the flip has zero crossings. All 1,287 five-subsets work, while 142 four-subsets fail. The 20,096 stationary heptagons realize the three-cup or five-cap criterion on every old subset. [Unordered criterion](UnorderedFiveWedge.lean) · [Exact example](WedgeFlankExample.lean) · [Hull replay](check_five_wedge_flanks.py)
+
+A second sufficient test uses positive seed triples seeing the old points in opposite orders, together with positive four-flank chains for the first and last old quartets. The quartets can have different ray orders. A second zero-crossing example has 55 old-pair lines cutting one gap and 23 cutting another. All 1,287 fives work, 150 fours fail and 3,382 stationary heptagons survive. [Overlapping quartets](FiveObserverFrames.lean) · [Five-point result](FiveWedgeExample.lean) · [Four-point obstruction](FourWedgeAvoidance.lean) · [Exact replay](check_five_wedge_frames.py)
+
+More generally, for two finite point sets across a separating line, a mixed convex heptagon consists exactly of two positive boundary chains of total size seven satisfying four angular comparisons at their endpoints. The criterion includes the separate case of a heptagon contained in one side and permits the anchor points to lie on the separating line. On two drawings the endpoint count recovers every mixed heptagon by its exact old labels, including 17,770 in a drawing with five different angular orders on the seed. [Endpoint theorem](VariableObserverCuts.lean) · [Integer replay](check_variable_observer_cuts.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -378,6 +386,9 @@ python3 "$research_dir/check_nineteen_seed_cut.py"
 python3 "$research_dir/check_crowded_cap.py"
 python3 "$research_dir/check_wedge_insertion.py" --rebuild
 python3 "$research_dir/check_seed_cut_capacity.py"
+python3 "$research_dir/check_five_wedge_flanks.py"
+python3 "$research_dir/check_five_wedge_frames.py"
+python3 "$research_dir/check_variable_observer_cuts.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
