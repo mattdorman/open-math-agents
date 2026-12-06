@@ -216,6 +216,20 @@ MODULES = (
     'TwoCrossingCones',
     'TwoCrossingFourObservers',
     'ThreeCrossingSharp',
+    'InsertionRuleSupport',
+    'PointedAnchorSubstitution',
+    'UnqueriedMixedTriple',
+    'OneOmittedComparison',
+    'OneCrossingNormalization',
+    'OneCrossingPointed',
+    'OneCrossingProfiles',
+    'OneCrossingWall',
+    'OneCrossingSeedAudit',
+    'OneCrossingAuditReader',
+    'OneOldColumn',
+    'OneOldColumnExample',
+    'OneCrossingExample',
+    'OneCrossingExtreme',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

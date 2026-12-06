@@ -276,6 +276,14 @@ Keep the published nineteen-point seed and four specified old vertices at their 
 
 An exact one-crossing 33-point move loses 75 heptagons and preserves 26,160 stationary ones. Every survivor uses at least three old vertices. In another drawing a new observer is essential and all 123 post-move heptagons use it and four other old vertices. A 27-point one-crossing restriction retaining every flank loses its ten heptagons. [Wall counts](check_one_crossing_controls.py) · [Sharp observer control](check_one_crossing_sharp_observers.py)
 
+### The sign profiles of a single crossing
+
+A crossing set of cardinality at most one is either empty or has a unique flank and old endpoint. The old labels can be sorted at the first anchor, or the exceptional old point can be distinguished while the other twelve are sorted. Both operations preserve the original labels of any forced heptagon. If flank r crosses alone, its mixed sign is negative at anchor 0 and positive at anchor 1. All earlier flanks in anchor 0’s order have negative mixed signs there, and all later flanks in anchor 1’s order have positive mixed signs there. For the fixed single inversion this gives seventeen possible marked sign profiles. The first swapped flank admits two profiles and the second cannot cross alone. [Physical incidence and sorting](OneCrossingNormalization.lean) · [Profile theorem](OneCrossingProfiles.lean) · [Ordinary wall transfer](OneCrossingWall.lean)
+
+The earlier zero-crossing certificate already grants one literal exception. It never queries the oriented triple consisting of anchor 1, flank 16 and the angularly last old point. Even if the segment from that old point to flank 16 crosses the chord, the other 220 disjoint segments suffice to force a common heptagon at both wall endpoints. The registered Euclidean statement allows arbitrary input indexing. [Source omission](UnqueriedMixedTriple.lean) · [Surviving heptagon](OneCrossingExtreme.lean)
+
+When every crossing belongs to one old vertex, at most seventeen crossings occur. A checked legal 33-point example attains all seventeen on the same old vertex. A separate checked wall realizes exactly one crossing at flank 2 and has the same nineteen-label order type. [Full seventeen-crossing column](OneOldColumnExample.lean) · [One-crossing wall](OneCrossingExample.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
