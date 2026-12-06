@@ -248,6 +248,14 @@ Let a flank point and an old point lie on opposite sides of the oriented anchor 
 
 At the inverted pair, a crossing from the second twin to an old point forces a crossing from the first twin to that same point. If neither segment crosses, all four mixed signs at the two anchors agree. The result applies with arbitrary crossings elsewhere. An exact replay checks the open-segment intersections in all sixty nonempty sign regions of twelve seed drawings and exhibits both twins crossing, just the first crossing, and neither crossing. [Nested real crossings](ZeroCrossingTwins.lean) · [Rational witnesses](check_zero_crossing_segments.py)
 
+### A 33-point zero-crossing wall with all thirteen old points free
+
+Fix the order type of the two anchors and the seventeen flanks of the losing ten-observer example. Now place **all thirteen** old points anywhere across the anchor line in general position. Suppose every open segment joining an old point to a flank is disjoint from the open anchor chord. At every compatible legal wall move, there is **one set of seven labels in convex position both before and after the move**. At least one of its vertices is an old point. The old points need no prescribed wedge membership, angular order or internal order type. The flank coordinates may vary while their stationary order type is preserved. The theorem also gives a convex seven for the registered Euclidean post-wall configuration under the specified post-wall comparisons. [Real wall and registered statements](ZeroCrossingSurvival.lean) · [Stationary comparison audit](ZeroCrossingStationary.lean)
+
+Each of the 221 missing crossings permits identification of a pair of mixed orientation signs. The old points can be numbered in angular order from the first anchor. The certificate uses 23,779 geometric clauses, comprising 21,010 radial determinant identities and 2,769 exclusions of positive cyclic orders, followed by 75,270 unit-propagation deductions. Candidate assignments were tested for violated geometric conditions and the resulting proof was reduced to these source clauses. The checker enforces the physical sign identifications, verifies the normalized literal rows and every fixed orientation they require, and rules out the simultaneous absence of all the indicated heptagons. Resolving demands at the moving vertex through its two stationary anchors uses 930 distinct unordered stationary triples. [Checked refutation](ZeroCrossingRefutation.lean) · [Geometric sources](ZeroCrossingSources.lean) · [Independent reconstruction and replay](check_zero_crossing_thirteen.py)
+
+An exact 33-point wall satisfies every hypothesis and the corresponding 30-point restriction, with ten old points and every flank retained, loses all 41 heptagons. For this fixed flank pattern, the threshold with arbitrary zero-crossing old positions is therefore between eleven and thirteen inclusive. Coverage of other flank order types and positive-crossing walls remains open. [Realization and lower control](ZeroCrossingExample.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -427,6 +435,7 @@ python3 "$research_dir/check_wedge_six_insertions.py"
 python3 "$research_dir/check_twin_observer_frames.py"
 python3 "$research_dir/check_twin_frame_separator.py"
 python3 "$research_dir/check_zero_crossing_segments.py"
+python3 "$research_dir/check_zero_crossing_thirteen.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

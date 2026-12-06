@@ -195,6 +195,18 @@ MODULES = (
     'ZeroCrossingGeometry',
     'ZeroCrossingTwins',
     'ZeroCrossingWall',
+    'GeometricInsertionAssignment',
+    'NormalizedInsertionCertificate',
+    'FastNormalizedRows',
+    'NormalizedInsertionSource',
+    'ZeroAnchorSubstitution',
+    'ZeroCrossingRefutation',
+    'ZeroCrossingData',
+    'ZeroCrossingSourceRows',
+    'ZeroCrossingSources',
+    'ZeroCrossingStationary',
+    'ZeroCrossingExample',
+    'ZeroCrossingSurvival',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
