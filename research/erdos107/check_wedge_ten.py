@@ -36,12 +36,12 @@ def integer_points():
     return {'old': fixed[19:], 'before_middle': before, 'after_middle': after}
 
 
-def choices_with_witness(supports):
-    valid = [False] * (1 << 13)
+def choices_with_witness(supports, count):
+    valid = [False] * (1 << count)
     for support in supports:
         valid[support] = True
-    for i in range(13):
-        for subset in range(1 << 13):
+    for i in range(count):
+        for subset in range(1 << count):
             if subset & (1 << i):
                 valid[subset] |= valid[subset ^ (1 << i)]
     return valid
@@ -84,7 +84,7 @@ def main():
     for drawing in (fixed, fixed+[after]):
         seven = {m for m in convex_subsets(drawing) if m.bit_count()==7}
         assert seven == expected
-    available = choices_with_witness(cap_support)
+    available = choices_with_witness(cap_support, 13)
     missing = Counter()
     for subset,has_seven in enumerate(available):
         criterion = ((subset & 15).bit_count() >= 2 and (subset & (7<<4)) != 0 and (subset >> 7) != 0)
@@ -92,6 +92,15 @@ def main():
         if not criterion:
             missing[subset.bit_count()] += 1
     assert missing[10] == 5 and max(missing)==10
+
+    flank_order = ranks[4:]
+    flank_masks = [subset_mask(flank_order.index(i) for i in range(19) if mask & (1 << i)) for mask in strong]
+    coverage = choices_with_witness(flank_masks, 16)
+    failed_sixes = [m for m, seen in enumerate(coverage) if m.bit_count() == 6 and not seen]
+    assert failed_sixes == [subset_mask(flank_order.index(i) for i in cap)]
+    assert all(seen for m, seen in enumerate(coverage) if m.bit_count() >= 7)
+    short = [fixed[i] for i in (0, 1, 4, *cap, *old_labels)]
+    assert chain_audit(short + [before]) == (75, 7) and chain_audit(short + [after]) == (0, 6)
 
     core = [*range(4),*range(7,13)]
     for selected in (core, [0,1,2,3,7]):
@@ -106,6 +115,8 @@ def main():
     print('Exactly 196 flank triples join independently with 108 wedge quartets; 21,168 heptagons survive.')
     print('Eleven of the thirteen always suffice. Five selections of ten fail; the specified ten lose all 41.')
     print('Five old points also give a legal 1-to-0 flip with all seventeen flank-side labels retained.')
+    print('Of the sixteen strong flanks, any seven suffice with any eleven old. The unique failing six')
+    print('are the shared cap: with all thirteen old and all weak labels, the move then loses all 75.')
 
 
 if __name__ == '__main__':

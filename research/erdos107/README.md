@@ -202,6 +202,12 @@ A finite certificate rules out every assignment of signs to the new point relati
 
 The moving label can be essential even to survival. In an integer control the eleventh old point occupies the same wedge as the first ten, and only three of its segments with the replacement side cross the anchor chord. The thirty stationary points still contain no convex seven. All 82 surviving heptagons use **both** the inserted point and the moving point. The move loses 42 polygons and creates zero. [Exact control](check_wedge_insertion.py)
 
+### Which flanks carry the surviving heptagons
+
+In the 33-point drawing with the losing five- and ten-observer restrictions, every surviving heptagon consists of one of 196 positive triples on sixteen flank labels and one of 108 old quartets meeting the three group quotas. Every such triple joins every such quartet. This characterizes every restriction of the drawing, allowing either side to lose arbitrary labels. Retaining any seven of the sixteen flanks and any eleven of the thirteen old points forces a stationary heptagon. Among the 8,008 six-flank selections, only the shared cap can fail. Retaining that cap, every old point and all the other weak labels loses all 75 heptagons. The restricted moves satisfy the registered legal wall conditions. [Product theorem](WedgeFlankProduct.lean) · [Sharp thresholds](WedgeFlankThreshold.lean) · [Registered geometry](WedgeTenGeometry.lean) · [Exact replay](check_wedge_ten.py)
+
+For any single common angular cut, longest positive chains in its two seed blocks and longest increasing and decreasing chains among the selected old points give an exact decision criterion. It also accounts for a seven confined to either side and a seed six completed by one old point. An independent integer replay compares the criterion with hull enumeration on 1,458,176 restricted drawings. [Capacity theorem](SeedCutCapacity.lean) · [Restriction replay](check_seed_cut_capacity.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -371,6 +377,7 @@ python3 "$research_dir/check_wedge_ten.py"
 python3 "$research_dir/check_nineteen_seed_cut.py"
 python3 "$research_dir/check_crowded_cap.py"
 python3 "$research_dir/check_wedge_insertion.py" --rebuild
+python3 "$research_dir/check_seed_cut_capacity.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

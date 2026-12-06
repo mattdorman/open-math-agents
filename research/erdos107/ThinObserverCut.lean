@@ -78,7 +78,8 @@ private theorem capacity {n k : ℕ} {w : Fin n → Point} {T B : Finset (Fin n)
   obtain ⟨U,ut,card⟩ := exists_subset_card_eq size
   exact bound ⟨U,ut.trans sub,card,fun i hi j hj l hl => cup _ (ut hi) _ (ut hj) _ (ut hl)⟩
 
-private theorem cover_count {n : ℕ} {w : Fin n → Point} {O H : Finset Point}
+/-- Count selected vertices by their observer intersection and the seed labels they use. -/
+theorem cover_count {n : ℕ} {w : Fin n → Point} {O H : Finset Point}
     (cover : H ⊆ O ∪ univ.image w) : H.card ≤ (H ∩ O).card + (seedLabels w H).card := by
   classical
   have sub : H ⊆ (H ∩ O) ∪ (seedLabels w H).image w := by
