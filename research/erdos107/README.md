@@ -216,6 +216,10 @@ A second sufficient test uses positive seed triples seeing the old points in opp
 
 More generally, for two finite point sets across a separating line, a mixed convex heptagon consists exactly of two positive boundary chains of total size seven satisfying four angular comparisons at their endpoints. The criterion includes the separate case of a heptagon contained in one side and permits the anchor points to lie on the separating line. On two drawings the endpoint count recovers every mixed heptagon by its exact old labels, including 17,770 in a drawing with five different angular orders on the seed. [Endpoint theorem](VariableObserverCuts.lean) · [Integer replay](check_variable_observer_cuts.py)
 
+### A smaller losing region for twelve failed-window seeds
+
+For twelve explicit seventeen-point seeds, every general-position observer across the anchor line either extends one of two specified stationary hexagons or strictly sees all three consecutive shared-cap edges numbered 2, 3 and 4. Thus a loss on any of these seeds confines every old point to the intersection of those three exterior half-planes. An integer certificate also gives the same conclusion for any seed passing its signed-volume tests. An independent replay checks 540 half-plane implications and finds a rational witness in each of the 36 strict guard regions. With the reversed exterior order a seed plus one old point can avoid seven with only edges 3 and 4 visible. [Real observer theorem](MandatoryCapEdges.lean) · [Implication and reversal checks](check_mandatory_cap_edges.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -389,6 +393,7 @@ python3 "$research_dir/check_seed_cut_capacity.py"
 python3 "$research_dir/check_five_wedge_flanks.py"
 python3 "$research_dir/check_five_wedge_frames.py"
 python3 "$research_dir/check_variable_observer_cuts.py"
+python3 "$research_dir/check_mandatory_cap_edges.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

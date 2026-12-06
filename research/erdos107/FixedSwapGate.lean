@@ -63,7 +63,7 @@ private theorem ev_line (i j : I) (z : Point) : ev (line i j) z = orient (point 
   push_cast
   ring
 
-private theorem ev_neg (p : Form) (z : Point) : ev p.neg z = -ev p z := by simp [ev,Form.neg]; ring
+theorem ev_neg (p : Form) (z : Point) : ev p.neg z = -ev p z := by simp [ev,Form.neg]; ring
 
 /-- The three Cramer coefficients express the target as a nonzero
 nonnegative combination of three strict inequalities. -/
@@ -103,13 +103,13 @@ private theorem consequence {a b c t : Form} {z : Point} (cert : combined a b c 
         (mul_pos (by exact_mod_cast V) hc)
   · exact (hx.not_gt bad).elim
 
-private def evidence (basis : Fin 4 → Form) (target : Form) : Prop :=
+def evidence (basis : Fin 4 → Form) (target : Form) : Prop :=
   ∃ i j k : Fin 4, combined (basis i) (basis j) (basis k) target
 private instance (basis : Fin 4 → Form) (target : Form) : Decidable (evidence basis target) := by
   unfold evidence
   infer_instance
 
-private theorem under {basis : Fin 4 → Form} {target : Form} {z : Point}
+theorem under {basis : Fin 4 → Form} {target : Form} {z : Point}
     (all : ∀ i, 0<ev (basis i) z) (cert : evidence basis target) : 0< ev target z := by
   obtain ⟨i,j,k,h⟩ := cert
   exact consequence h (all i) (all j) (all k)
