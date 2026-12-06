@@ -270,6 +270,12 @@ The twelve canonical coordinate layouts have an additional affine restriction. W
 
 The same thirty-one stationary vertices and the same moving vertex extend the sixteen placements to sixteen legal 33-point walls. Only the last old point varies. Both anchored sides avoid heptagons, every four-flank window fails, and no single old point suffices with the seed and mover. Each move destroys exactly sixty heptagons. [Exact wall replay](check_sixteen_one_crossing_walls.py)
 
+### Two hexagons for one or two crossings at fixed coordinates
+
+Keep the published nineteen-point seed and four specified old vertices at their reference coordinates. An additional general-position point across the anchor line completes one of two named stationary hexagons whenever exactly one or two of its segments to the seventeen flanks cross the chord. The two hexagons together use only the four indicated old labels. At three crossings, an explicit placement against the same seed and even ten old vertices leaves all thirty stationary points without a heptagon. [Two-hexagon theorem](TwoCrossingFourObservers.lean) · [Three-crossing limit](ThreeCrossingSharp.lean)
+
+An exact one-crossing 33-point move loses 75 heptagons and preserves 26,160 stationary ones. Every survivor uses at least three old vertices. In another drawing a new observer is essential and all 123 post-move heptagons use it and four other old vertices. A 27-point one-crossing restriction retaining every flank loses its ten heptagons. [Wall counts](check_one_crossing_controls.py) · [Sharp observer control](check_one_crossing_sharp_observers.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -452,6 +458,8 @@ python3 "$research_dir/check_zero_crossing_segments.py"
 python3 "$research_dir/check_zero_crossing_thirteen.py" --rebuild
 python3 "$research_dir/check_single_crossing_examples.py" --rebuild
 python3 "$research_dir/check_sixteen_one_crossing_walls.py"
+python3 "$research_dir/check_one_crossing_controls.py"
+python3 "$research_dir/check_one_crossing_sharp_observers.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
