@@ -342,6 +342,10 @@ Order the thirteen opposite points by angle at anchor 0. For eleven flank-and-ra
 
 An integer wall realizes five crossings at (2,28), (4,29), (15,30), (15,31) and (16,32), using the 33-label numbering. The last three pairs are among the eleven. All 78 windows fail and neither anchored side contains a heptagon. The wall loses 36 heptagons, and the cycle on labels 4, 7, 8, 23, 24, 25 and 26 survives. [Five-crossing replay](check_stationary_crossing_exceptions.py)
 
+### A third crossing outside the eleven ranked pairs
+
+Number the thirteen opposite points by angle at anchor 0. Each of the eleven previously exempt flank-and-rank pairs contributes zero to the count. At each of the other 210 positions, four clauses identify the counted flag with the disagreement of the two anchor comparisons. Three prefix counts record whether one, two or three counted flags have appeared. Lean proves that the set of counted mismatches is precisely the set of actual crossings outside the eleven exemptions, and that every placement with at most three such crossings satisfies the 2,386 counter clauses. [Counting proof](ThreeCrossingCounter.lean) · [Physical incidence proof](ThreeCrossingInsertion.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
