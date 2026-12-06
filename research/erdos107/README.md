@@ -220,6 +220,12 @@ More generally, for two finite point sets across a separating line, a mixed conv
 
 For twelve explicit seventeen-point seeds, every general-position observer across the anchor line either extends one of two specified stationary hexagons or strictly sees all three consecutive shared-cap edges numbered 2, 3 and 4. Thus a loss on any of these seeds confines every old point to the intersection of those three exterior half-planes. An integer certificate also gives the same conclusion for any seed passing its signed-volume tests. An independent replay checks 540 half-plane implications and finds a rational witness in each of the 36 strict guard regions. With the reversed exterior order a seed plus one old point can avoid seven with only edges 3 and 4 visible. [Real observer theorem](MandatoryCapEdges.lean) · [Implication and reversal checks](check_mandatory_cap_edges.py)
 
+### Nine fixed observers and two arbitrary opposite-side points
+
+Remove one designated old point from the losing ten-observer drawing. Add two arbitrary general-position points across the anchor line. For every realization with the required stationary orientations and every compatible legal move, a single seven-label set is convex both before and after the move, and it contains at least one of the two new points. The relative order of the two and their angular orders on the seed are free. Restoring only the removed tenth observer still loses all 41 original heptagons. The remaining hypothesis is the orientation pattern on the nineteen-point seed and nine fixed old points. [Real wall theorem](JointWedgeWallLift.lean) · [Stationary requirements](JointWedgeWallPattern.lean) · [Registered Euclidean witness](JointWedgePost.lean)
+
+The kernel derives the result from 2,695 clauses on 841 orientation signs and a 1,062-step resolution proof. Of the 247 convex-cycle clauses, 46 use both new points. The rule interpretation also handles radial identities centered at a new point and applies to any finite number of insertions. The independent replay reconstructs every input literal from integer determinants, verifies each deduction, and can regenerate the stored trace with the pinned solver. [Geometric rules](JointInsertionRules.lean) · [Checked certificate](JointWedgeCertificate.lean) · [Independent replay](check_wedge_two_insertions.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -394,6 +400,7 @@ python3 "$research_dir/check_five_wedge_flanks.py"
 python3 "$research_dir/check_five_wedge_frames.py"
 python3 "$research_dir/check_variable_observer_cuts.py"
 python3 "$research_dir/check_mandatory_cap_edges.py"
+python3 "$research_dir/check_wedge_two_insertions.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
