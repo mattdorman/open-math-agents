@@ -242,6 +242,12 @@ If the two endpoints of that chain see the seven observers in the same order, a 
 
 An exact zero-crossing wall realizes the 7–6 split with both segments clear. The seed and the thirteen old points each avoid a convex seven by themselves. All 26,629 stationary heptagons are mixed, and each contains at least two old points. [Exact wall replay](check_twin_frame_separator.py)
 
+### What a crossing costs at the two anchors
+
+Let a flank point and an old point lie on opposite sides of the oriented anchor line. Their open segment misses the open anchor chord precisely when the two anchors give their mixed pair the same orientation sign, in general position. This identifies one pair of Boolean signs for every missing crossing. The thirteen old points can be sorted by their rays at the first anchor in any direction of the chord. A heptagon certified after this sorting can be returned to its original labels and followed through a compatible single wall move. [Open-segment equivalence](ZeroCrossingSegments.lean) · [Angular relabeling in the ordinary plane](ZeroCrossingGeometry.lean) · [Wall transfer](ZeroCrossingWall.lean)
+
+At the inverted pair, a crossing from the second twin to an old point forces a crossing from the first twin to that same point. If neither segment crosses, all four mixed signs at the two anchors agree. The result applies with arbitrary crossings elsewhere. An exact replay checks the open-segment intersections in all sixty nonempty sign regions of twelve seed drawings and exhibits both twins crossing, just the first crossing, and neither crossing. [Nested real crossings](ZeroCrossingTwins.lean) · [Rational witnesses](check_zero_crossing_segments.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -420,6 +426,7 @@ python3 "$research_dir/check_wedge_two_insertions.py"
 python3 "$research_dir/check_wedge_six_insertions.py"
 python3 "$research_dir/check_twin_observer_frames.py"
 python3 "$research_dir/check_twin_frame_separator.py"
+python3 "$research_dir/check_zero_crossing_segments.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
