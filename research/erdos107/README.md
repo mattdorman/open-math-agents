@@ -336,6 +336,12 @@ When every crossing uses flank 4 or a single marked old point, there are at most
 
 Beyond the two-crossing theorem, the radial and four-point affine tests admit a stationary sign table with 19 crossings in such a row and column. An exact enumeration verifies that it contains no convex seven. Nine of its labels force incompatible inequalities between products of determinants. The Lean proof excludes a real realization of this particular table. Finding a universal heptagon for the entire row-and-column family remains open. [Nine-label obstruction](RowColumnBracket.lean) · [Independent checks](check_row_column.py)
 
+### Eleven angularly ranked segments can be omitted from the count
+
+Order the thirteen opposite points by angle at anchor 0. For eleven flank-and-rank pairs, the geometric certificate uses at most one of the two anchor comparisons. Copying the other comparison onto the unused variable preserves every geometric clause and erases the mismatch at that pair. Thus a stationary heptagon through an opposite vertex is forced whenever at most two crossings remain **after discarding the eleven specified pairs**. The same 67,522 deductions prove this stronger result. The sorted real-plane statement and its registered Euclidean formulation retain the angular-rank hypothesis. [Exact comparison audit](UnqueriedCrossingPairs.lean) · [Stationary theorem](StationaryCrossingExceptions.lean)
+
+An integer wall realizes five crossings at (2,28), (4,29), (15,30), (15,31) and (16,32), using the 33-label numbering. The last three pairs are among the eleven. All 78 windows fail and neither anchored side contains a heptagon. The wall loses 36 heptagons, and the cycle on labels 4, 7, 8, 23, 24, 25 and 26 survives. [Five-crossing replay](check_stationary_crossing_exceptions.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -528,6 +534,7 @@ python3 "$research_dir/check_two_crossing_pattern.py"
 python3 "$research_dir/check_matched_crossing_order.py"
 python3 "$research_dir/check_stationary_two_crossings.py" --rebuild
 python3 "$research_dir/check_row_column.py"
+python3 "$research_dir/check_stationary_crossing_exceptions.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
