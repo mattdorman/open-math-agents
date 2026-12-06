@@ -290,6 +290,12 @@ Fix the same order type of the two anchors and seventeen flanks as in the zero-c
 
 The geometric part of the certificate contains 27,221 radial determinant exclusions, 3,560 cyclic heptagon exclusions and 208 affine four-point sign exclusions. The 1,543 additional clauses permit at most one disagreement between the two anchors. The kernel checks the exact correspondence of all 32,532 input rows and replays 85,253 deductions. A separate integer computation rebuilds the signed inputs and reproduces the proof byte for byte. In the positive example, nine of the listed cyclic orders directly witness heptagons surviving the move. [Physical prefix](OneCrossingPhysicalPrefix.lean) · [Checked contradiction](SingleCrossingRefutation.lean) · [Euclidean existence from the exclusion](SingleCrossingResult.lean) · [Independent replay](check_one_crossing_thirteen.py)
 
+### The seven can be chosen from the 32 stationary points
+
+Take just the two anchors, seventeen flanks with the prescribed order type, and thirteen arbitrary old points across the anchor line, all in general position. If at most one old-to-flank segment meets the open anchor chord, **these 32 points already contain a convex heptagon with an old vertex**. The theorem quantifies over the ordinary 32-point configuration itself. In the corresponding wall, a single choice of the seven works for every height of an external moving point. A stationary configuration avoiding such a seven must therefore have at least two distinct crossing segments. [Real and registered statements](StationaryOneCrossingResult.lean)
+
+The stationary certificate removes the moving label from every determinant and every candidate polygon. Its 17,773 geometric sources and 1,543 crossing constraints yield an independently verified 66,092-deduction refutation. The geometric extraction returns seven labels of an actual violated cyclic rule. Introducing an auxiliary point away from the finitely many secants reuses the orientation numbering, and the support audit removes that point from the conclusion. In the 32-point positive control, labels 4, 7, 8, 21, 22, 25 and 26 in that cyclic order form a convex heptagon. All 35 of its turns are positive. [Supported extraction](SupportedConvexSeven.lean) · [Input audit](StationaryOneCrossingSupport.lean) · [Explicit seven](StationaryOneCrossingExample.lean) · [Independent replay](check_stationary_one_crossing.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -475,6 +481,7 @@ python3 "$research_dir/check_sixteen_one_crossing_walls.py"
 python3 "$research_dir/check_one_crossing_controls.py"
 python3 "$research_dir/check_one_crossing_sharp_observers.py"
 python3 "$research_dir/check_one_crossing_thirteen.py" --rebuild
+python3 "$research_dir/check_stationary_one_crossing.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

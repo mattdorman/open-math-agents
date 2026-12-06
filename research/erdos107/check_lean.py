@@ -242,6 +242,19 @@ MODULES = (
     'SingleCrossingResult',
     'OneCrossingStationary',
     'OneCrossingSurvival',
+    'SingleCrossingGoal',
+    'FiniteSecantExtension',
+    'StationaryLabels',
+    'SupportedConvexSeven',
+    'StationaryWitnessTransport',
+    'StationaryWallWitness',
+    'StationaryOneCrossingPrefixData',
+    'StationaryOneCrossingOrdinary',
+    'StationaryOneCrossingSupport',
+    'StationarySingleCrossingRefutation',
+    'StationarySingleCrossingLayout',
+    'StationaryOneCrossingResult',
+    'StationaryOneCrossingExample',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
