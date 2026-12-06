@@ -256,6 +256,12 @@ Each of the 221 missing crossings permits identification of a pair of mixed orie
 
 An exact 33-point wall satisfies every hypothesis and the corresponding 30-point restriction, with ten old points and every flank retained, loses all 41 heptagons. For this fixed flank pattern, the threshold with arbitrary zero-crossing old positions is therefore between eleven and thirteen inclusive. Coverage of other flank order types and positive-crossing walls remains open. [Realization and lower control](ZeroCrossingExample.lean)
 
+### Counting one crossing in a real configuration
+
+Number the thirteen old points by angular order at the first anchor. For each of their 221 segments to a flank, a Boolean indicator records whether that flank and old point have different orientation signs at the two anchors. In general position with the two sides separated, precisely these segments cross the open anchor chord. Four clauses determine each indicator, and a sequential counter bounds their sum by one. The 884 indicator clauses and 659 counter clauses admit a valuation for every placement with at most one crossing. The numerical proof must contain the geometric clauses and the complete counter in the checked order. [Counting proof](SingleCrossingCounter.lean) · [Geometric interpretation](SingleCrossingInsertion.lean) · [Certificate composition](SingleCrossingGlue.lean)
+
+There is a further restriction on the signs of four affine points. The four triangle determinants, taken with alternating signs, sum to zero. They cannot all have the same strict sign after this alternation. These clauses can be checked alongside the radial determinant identities and convex-seven exclusions, with all fixed demands verified against the integer reference. [Affine identity](AffineCircuitRows.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.

@@ -64,7 +64,7 @@ private meta partial def blocks (ns : Name) (N base : Nat) (nz coords vars σ : 
 private def label (N i : Nat) : Except String (Fin N) :=
   if h : i<N then .ok ⟨i,h⟩ else .error s!"label {i} outside Fin {N}"
 
-private def readRule (N : Nat) : List Nat → Except String (Rule N)
+def readRule (N : Nat) : List Nat → Except String (Rule N)
   | [0,o,a,b,c,d,mask] => do
     unless mask < 64 do throw "invalid radial mask"
     return .radial (←label N o) (←label N a) (←label N b) (←label N c) (←label N d) mask
@@ -85,7 +85,7 @@ private meta partial def ruleData {N : ℕ} (ns : Name) (rs : Array (Rule N)) (l
     addDecl <| .defnDecl {name,levelParams:=[],type:=(← inferType joined),value:=joined,hints:=.regular 0,safety:=.safe}
   return mkConst name
 
-private structure FileData (N : ℕ) where
+structure FileData (N : ℕ) where
   coords : Array (ℤ×ℤ)
   rules : Array (Rule N)
   clauses : Array (Array Int)
@@ -103,6 +103,28 @@ private meta def readData (path : String) (N base : Nat) : CommandElabM (FileDat
   unless clauses.size == rules.length && clauses.size > 0 do throwError "inconsistent geometric rule count"
   return ⟨coords.map (fun p => (p[0]!,p[1]!)),rules.toArray,clauses⟩
 
+/-- Introduce the coordinates, atoms, rule leaves and matching balanced CNF
+from an in-memory regular source block. -/
+meta def emitData {N : Nat} (ns : Name) (base : Nat) (d : FileData N) : MetaM Unit := do
+  E107MutationCertificate.addValue (ns ++ `coords) d.coords
+  E107MutationCertificate.addValue (ns ++ `variables)
+    (E107ManyWedgeCertificate.atomTable (E107ManyWedgeCertificate.inputTriples N base))
+  let f := Mathlib.Tactic.Sat.buildConj d.clauses 0 d.clauses.size
+  addDecl <| .defnDecl {name:=ns ++ `formula,levelParams:=[],type:=mkConst ``Sat.Fmla,value:=f,hints:=.regular 0,safety:=.safe}
+  let data ← ruleData ns d.rules 0 d.rules.size
+  addDecl <| .defnDecl {name:=ns ++ `rules,levelParams:=[],type:=(← inferType data),value:=data,hints:=.regular 0,safety:=.safe}
+
+/-- Kernel-check a previously introduced regular block against a substitution. -/
+meta def emitChecks {N : Nat} (ns : Name) (base : Nat) (d : FileData N) (σ : Expr) : MetaM Unit := do
+  let xyz := mkConst (ns ++ `coords)
+  let vars := mkConst (ns ++ `variables)
+  let f := Mathlib.Tactic.Sat.buildConj d.clauses 0 d.clauses.size
+  let nz ← synthInstance (←mkAppM ``NeZero #[toExpr N])
+  let (_,pf) ← blocks ns N base nz xyz vars σ 0 d.rules.size f
+  let prop := mkAppN (mkConst ``Inputs) #[toExpr N,nz,toExpr base,xyz,vars,σ,
+    mkConst (ns ++ `formula),mkConst (ns ++ `rules)]
+  addDecl <| .thmDecl {name:=ns ++ `sources,levelParams:=[],type:=prop,value:=pf}
+
 /-- Load the finite data independently, allowing other geometric checks to run while
 source rows and the Boolean refutation are checked. -/
 elab "load_normalized_wedge_data " path:str " fixed " k:num " of " n:num : command => do
@@ -110,14 +132,7 @@ elab "load_normalized_wedge_data " path:str " fixed " k:num " of " n:num : comma
   let base := k.getNat
   let d ← readData path.getString N base
   let ns ← getCurrNamespace
-  Command.liftTermElabM do
-    E107MutationCertificate.addValue (ns ++ `coords) d.coords
-    E107MutationCertificate.addValue (ns ++ `variables)
-      (E107ManyWedgeCertificate.atomTable (E107ManyWedgeCertificate.inputTriples N base))
-    let f := Mathlib.Tactic.Sat.buildConj d.clauses 0 d.clauses.size
-    addDecl <| .defnDecl {name:=ns ++ `formula,levelParams:=[],type:=mkConst ``Sat.Fmla,value:=f,hints:=.regular 0,safety:=.safe}
-    let data ← ruleData ns d.rules 0 d.rules.size
-    addDecl <| .defnDecl {name:=ns ++ `rules,levelParams:=[],type:=(← inferType data),value:=data,hints:=.regular 0,safety:=.safe}
+  Command.liftTermElabM (emitData ns base d)
 
 elab "check_normalized_wedge " path:str " fixed " k:num " of " n:num " using " substName:ident : command => do
   let N := n.getNat
@@ -125,15 +140,7 @@ elab "check_normalized_wedge " path:str " fixed " k:num " of " n:num " using " s
   let d ← readData path.getString N base
   let ns ← getCurrNamespace
   let σ := mkConst (←resolveGlobalConstNoOverload substName)
-  Command.liftTermElabM do
-    let xyz := mkConst (ns ++ `coords)
-    let vars := mkConst (ns ++ `variables)
-    let f := Mathlib.Tactic.Sat.buildConj d.clauses 0 d.clauses.size
-    let nz ← synthInstance (←mkAppM ``NeZero #[toExpr N])
-    let (_,pf) ← blocks ns N base nz xyz vars σ 0 d.rules.size f
-    let prop := mkAppN (mkConst ``Inputs) #[toExpr N,nz,toExpr base,xyz,vars,σ,
-      mkConst (ns ++ `formula),mkConst (ns ++ `rules)]
-    addDecl <| .thmDecl {name:=ns ++ `sources,levelParams:=[],type:=prop,value:=pf}
+  Command.liftTermElabM (emitChecks ns base d σ)
 
 #print axioms Inputs.append
 end E107NormalizedInsertion
