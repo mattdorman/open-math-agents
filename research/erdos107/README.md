@@ -350,6 +350,14 @@ Number the thirteen opposite points by angle at anchor 0. Each of the eleven pre
 
 For an arbitrary numbering of the thirteen opposite points, there is a unique angular sort at the first anchor with the nineteen seed labels fixed. Counting crossings outside the eleven prescribed rank pairs therefore gives a unique natural number on the original configuration. Inserting a spare point leaves this count unchanged. The transfer to an actual seven-point subset of the 32 stationary vertices works for every bound on this count. [Uniqueness of the angular count](StationaryAngularCount.lean) · [Transfer to the stationary vertices](StationaryCrossingExceptions.lean)
 
+### How many actual segments can cross when three are counted
+
+With at most three crossings outside the eleven exempt pairs, at most twelve segments meet the open anchor chord. If a crossing starts at flank 4, the maximum falls to ten. Both maxima are attained with exactly three counted crossings, in general position with the same nineteen-vertex seed. [Sharp stationary bounds](RankedCrossingCapacity.lean) · [Attainment on the original 32 points](SharpRankedCrossingCapacity.lean)
+
+For a given old rank, a crossing fixes opposite signs at the two anchors. The negative sign at the first anchor persists as the old rank increases, while the positive sign at the second persists along its flank order. If ten exempt pairs were crossed, these implications would force at least four of six specified nonexempt pairs. A hit at flank 4 excludes the three exemptions at the first old rank. Using all eight remaining exemptions would force another three nonexempt crossings in addition to the hit at 4. [Propagation argument](RankedCrossingCapacity.lean)
+
+The twelve-crossing control loses eight heptagons and retains 6,162 stationary ones. The ten-crossing control has a hit at flank 4, loses seventeen and retains 5,269 stationary ones. All 78 windows fail in each drawing, and neither anchored side contains a heptagon. In both examples the cycle 0, 27, 28, 29, 4, 6, 7 is convex before and after the move. [Integer drawings](crossing_capacity_walls.json) · [Formal examples](CrossingCapacityExamples.lean) · [Exact replay](check_crossing_capacity_walls.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -543,6 +551,7 @@ python3 "$research_dir/check_matched_crossing_order.py"
 python3 "$research_dir/check_stationary_two_crossings.py" --rebuild
 python3 "$research_dir/check_row_column.py"
 python3 "$research_dir/check_stationary_crossing_exceptions.py"
+python3 "$research_dir/check_crossing_capacity_walls.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
