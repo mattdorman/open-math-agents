@@ -76,22 +76,37 @@ private theorem lift_order {p : FixedLabel → Point} {q : Label → Point}
     E107StationaryLabels.on_stationary same j nj]
   exact s _ _ (E107StationaryLabels.down_old _ old) lt
 
-theorem sorted_stationary_seven (p : FixedLabel → Point) (seed : Matches p) (gp : General p)
-    (lo : Opposite p) (ranked : SortedOld p)
-    (few : ((crossingPairs p) \ stationaryExceptions).card ≤ 2) : HasSeven p := by
-  obtain ⟨q,ord,same⟩ := E107StationaryLabels.extend p gp
-  have seed' := E107StationaryLabels.lift_seed same seed
+/-- Inserting the spare point preserves the number of crossings outside the eleven
+specified pairs. The equality also holds when the drawing is degenerate. -/
+theorem outside_count_lift {V : Type*} [AddCommMonoid V] [Module ℝ V]
+    {p : FixedLabel → V} {q : Label → V} (same : ∀ i, q (E107StationaryLabels.full i)=p i) :
+    (crossingPairs p \ stationaryExceptions).card = (crossings q \ exceptionPairs).card := by
   have lift : ((crossingPairs p) \ stationaryExceptions).map
       (E107StationaryLabels.fullEmbedding.prodMap E107StationaryLabels.fullEmbedding) =
       crossings q \ exceptionPairs := by
     rw [Finset.map_sdiff,E107StationaryLabels.lift_pairs same,exception_lift]
-  have count : ((crossingPairs p) \ stationaryExceptions).card = (crossings q \ exceptionPairs).card := by
-    simpa only [card_map] using congrArg Finset.card lift
-  obtain ⟨g,omits,⟨j,old⟩,poly⟩ := ordered_stationary q seed' ord (E107ZeroCrossingSeed.above_of_seed seed')
-    (E107StationaryLabels.lift_below same lo) (lift_order same ranked) (count ▸ few)
+  simpa only [card_map] using congrArg Finset.card lift
+
+/-- A bound for the 33-label, angularly ordered certificate transfers to the original
+32 stationary points for every natural crossing budget. -/
+theorem sorted_of_bound {budget : ℕ}
+    (force : ∀ q : Label → Point, MatchesSeed q → Ordinary q → Above q → Below q → Ordered q →
+      (crossings q \ exceptionPairs).card ≤ budget → Witness 19 q)
+    (p : FixedLabel → Point) (seed : Matches p) (gp : General p)
+    (lo : Opposite p) (ranked : SortedOld p)
+    (few : ((crossingPairs p) \ stationaryExceptions).card ≤ budget) : HasSeven p := by
+  obtain ⟨q,ord,same⟩ := E107StationaryLabels.extend p gp
+  have seed' := E107StationaryLabels.lift_seed same seed
+  obtain ⟨g,omits,⟨j,old⟩,poly⟩ := force q seed' ord (E107ZeroCrossingSeed.above_of_seed seed')
+    (E107StationaryLabels.lift_below same lo) (lift_order same ranked) ((outside_count_lift same).symm.trans_le few)
   have points : p ∘ (E107StationaryLabels.down ∘ g) = q ∘ g :=
     funext (fun i => (E107StationaryLabels.on_stationary same _ (omits i)).symm)
   exact ⟨E107StationaryLabels.down ∘ g,⟨j,E107StationaryLabels.down_old _ old⟩,points ▸ poly⟩
+
+theorem sorted_stationary_seven (p : FixedLabel → Point) (seed : Matches p) (gp : General p)
+    (lo : Opposite p) (ranked : SortedOld p)
+    (few : ((crossingPairs p) \ stationaryExceptions).card ≤ 2) : HasSeven p :=
+  sorted_of_bound ordered_stationary p seed gp lo ranked few
 
 /-- An avoiding sorted configuration requires at least three crossings
 among the 210 remaining pairs, regardless of its other crossings. -/
@@ -102,9 +117,11 @@ theorem three_outside_required (p : FixedLabel → Point) (seed : Matches p) (gp
 
 /-- For an arbitrary numbering, the exception list applies after sorting
 the old rays. The fixed nineteen-point configuration retains its labels. -/
-def RankedAllowance (p : FixedLabel → Point) : Prop :=
+def RankedAllowanceAt (budget : ℕ) (p : FixedLabel → Point) : Prop :=
   ∃ π : Equiv.Perm FixedLabel, (∀ i : FixedLabel, i.val<19 → π i=i) ∧ SortedOld (p ∘ π) ∧
-    ((crossingPairs (p ∘ π)) \ stationaryExceptions).card ≤ 2
+    ((crossingPairs (p ∘ π)) \ stationaryExceptions).card ≤ budget
+
+def RankedAllowance (p : FixedLabel → Point) : Prop := RankedAllowanceAt 2 p
 
 private theorem old_iff {π : Equiv.Perm FixedLabel} (fixes : ∀ i : FixedLabel, i.val<19 → π i=i)
     (i : FixedLabel) : Old (π i) ↔ Old i := by
@@ -119,8 +136,11 @@ private theorem old_iff {π : Equiv.Perm FixedLabel} (fixes : ∀ i : FixedLabel
     have eq : π i=i := π.injective (fixes (π i) low)
     exact small (eq.symm ▸ h)
 
-theorem ranked_stationary_seven (p : FixedLabel → Point) (seed : Matches p) (gp : General p)
-    (lo : Opposite p) (few : RankedAllowance p) : HasSeven p := by
+theorem ranked_of_bound {budget : ℕ}
+    (force : ∀ p : FixedLabel → Point, Matches p → General p → Opposite p → SortedOld p →
+      (crossingPairs p \ stationaryExceptions).card ≤ budget → HasSeven p)
+    (p : FixedLabel → Point) (seed : Matches p) (gp : General p)
+    (lo : Opposite p) (few : RankedAllowanceAt budget p) : HasSeven p := by
   obtain ⟨π,fixes,sorted,count⟩:=few
   have seed' : Matches (p ∘ π) := by
     intro i j k hi hj hk nz
@@ -129,16 +149,32 @@ theorem ranked_stationary_seven (p : FixedLabel → Point) (seed : Matches p) (g
   have lo' : Opposite (p ∘ π) := by
     intro z oz
     simpa only [Function.comp_apply,fixes 0 (by decide),fixes 1 (by decide)] using lo _ ((old_iff fixes _).mpr oz)
-  obtain ⟨g,⟨j,oz⟩,poly⟩ := sorted_stationary_seven _ seed' gp' lo' sorted count
+  obtain ⟨g,⟨j,oz⟩,poly⟩ := force _ seed' gp' lo' sorted count
   exact ⟨π ∘ g,⟨j,(old_iff fixes _).mpr oz⟩,poly⟩
+
+theorem ranked_stationary_seven (p : FixedLabel → Point) (seed : Matches p) (gp : General p)
+    (lo : Opposite p) (few : RankedAllowance p) : HasSeven p :=
+  ranked_of_bound sorted_stationary_seven p seed gp lo few
+
+theorem registered_of_bound {budget : ℕ}
+    (force : ∀ p : FixedLabel → Point, Matches p → General p → Opposite p → RankedAllowanceAt budget p → HasSeven p)
+    (p : FixedLabel → ℝ²) (seed : Matches (coordinates ∘ p))
+    (gp : General (coordinates ∘ p)) (lo : Opposite (coordinates ∘ p))
+    (few : RankedAllowanceAt budget (coordinates ∘ p)) :
+    ∃ H ⊆ univ.image p, H.card=7 ∧ ConvexIndep (H : Set ℝ²) ∧ ∃i, Old i ∧ p i∈H := by
+  obtain ⟨g,old,ind⟩ := force _ seed gp lo few
+  exact E107JointInsertion.registered_witness (base:=19) old ind
 
 theorem registered_seven (p : FixedLabel → ℝ²) (seed : Matches (coordinates ∘ p))
     (gp : General (coordinates ∘ p)) (lo : Opposite (coordinates ∘ p))
     (few : RankedAllowance (coordinates ∘ p)) :
-    ∃ H ⊆ univ.image p, H.card=7 ∧ ConvexIndep (H : Set ℝ²) ∧ ∃i, Old i ∧ p i∈H := by
-  obtain ⟨g,old,ind⟩ := ranked_stationary_seven _ seed gp lo few
-  exact E107JointInsertion.registered_witness (base:=19) old ind
+    ∃ H ⊆ univ.image p, H.card=7 ∧ ConvexIndep (H : Set ℝ²) ∧ ∃i, Old i ∧ p i∈H :=
+  registered_of_bound ranked_stationary_seven p seed gp lo few
 
+#print axioms outside_count_lift
+#print axioms sorted_of_bound
+#print axioms ranked_of_bound
+#print axioms registered_of_bound
 #print axioms patched_count
 #print axioms ordered_stationary
 #print axioms sorted_stationary_seven

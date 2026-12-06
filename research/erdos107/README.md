@@ -346,6 +346,10 @@ An integer wall realizes five crossings at (2,28), (4,29), (15,30), (15,31) and 
 
 Number the thirteen opposite points by angle at anchor 0. Each of the eleven previously exempt flank-and-rank pairs contributes zero to the count. At each of the other 210 positions, four clauses identify the counted flag with the disagreement of the two anchor comparisons. Three prefix counts record whether one, two or three counted flags have appeared. Lean proves that the set of counted mismatches is precisely the set of actual crossings outside the eleven exemptions, and that every placement with at most three such crossings satisfies the 2,386 counter clauses. [Counting proof](ThreeCrossingCounter.lean) · [Physical incidence proof](ThreeCrossingInsertion.lean)
 
+### Counting the ranked crossings on the original stationary points
+
+For an arbitrary numbering of the thirteen opposite points, there is a unique angular sort at the first anchor with the nineteen seed labels fixed. Counting crossings outside the eleven prescribed rank pairs therefore gives a unique natural number on the original configuration. Inserting a spare point leaves this count unchanged. The transfer to an actual seven-point subset of the 32 stationary vertices works for every bound on this count. [Uniqueness of the angular count](StationaryAngularCount.lean) · [Transfer to the stationary vertices](StationaryCrossingExceptions.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
