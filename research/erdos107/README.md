@@ -316,6 +316,10 @@ Combine the one-active-observer and protected-flank theorems. Any wall of the pr
 
 All sixteen remaining choices of r can actually occur. An integer replay realizes them by varying a single old point in a common 33-point wall. In each case all 78 flank-window tests fail, the move loses 50 heptagons and creates zero, and both anchored sides avoid sevens. The two crossing observers together with all nineteen seed vertices still have no heptagon. The full drawings have stationary survivors. The necessity theorem leaves open whether every realization of these residual patterns has a survivor or a replacement, as well as the unrestricted 33-point bound. [Two-crossing controls](check_two_crossing_pattern.py)
 
+### Counting two crossings in the stationary configuration
+
+There are 221 flank-to-old segments. A segment meets the open anchor chord exactly when its two mixed orientation signs differ. The counter records whether one or two differences have occurred by each position in the list. The proof identifies the set of mismatches with the actual set of crossing segments, including their incidences. Sorting the old points, embedding the 32 stationary vertices in the 33-label table and passing to Euclidean coordinates all preserve the count. [Orientation counter](TwoCrossingCounter.lean) · [Physical crossing set](TwoCrossingInsertion.lean) · [Stationary relabeling](StationaryCrossingCount.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
