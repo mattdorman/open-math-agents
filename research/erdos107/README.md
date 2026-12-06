@@ -284,6 +284,12 @@ The earlier zero-crossing certificate already grants one literal exception. It n
 
 When every crossing belongs to one old vertex, at most seventeen crossings occur. A checked legal 33-point example attains all seventeen on the same old vertex. A separate checked wall realizes exactly one crossing at flank 2 and has the same nineteen-label order type. [Full seventeen-crossing column](OneOldColumnExample.lean) · [One-crossing wall](OneCrossingExample.lean)
 
+### A 33-point wall with one crossing anywhere
+
+Fix the same order type of the two anchors and seventeen flanks as in the zero-crossing theorem. Place all thirteen old points across the anchor line in general position. If **at most one** of the 221 mixed segments intersects the open anchor chord, some seven labels are in convex position both before and after every compatible single wall move. At least one of these vertices is old. The identity of the crossing flank, the identity of its old endpoint, and the angular rank of that old point are unrestricted. The theorem includes an ordinary-real wall with exactly one crossing and a post-wall statement in the registered Euclidean plane. [Real wall and realized positive case](OneCrossingSurvival.lean) · [Stationary orientation inputs](OneCrossingStationary.lean)
+
+The geometric part of the certificate contains 27,221 radial determinant exclusions, 3,560 cyclic heptagon exclusions and 208 affine four-point sign exclusions. The 1,543 additional clauses permit at most one disagreement between the two anchors. The kernel checks the exact correspondence of all 32,532 input rows and replays 85,253 deductions. A separate integer computation rebuilds the signed inputs and reproduces the proof byte for byte. In the positive example, nine of the listed cyclic orders directly witness heptagons surviving the move. [Physical prefix](OneCrossingPhysicalPrefix.lean) · [Checked contradiction](SingleCrossingRefutation.lean) · [Euclidean existence from the exclusion](SingleCrossingResult.lean) · [Independent replay](check_one_crossing_thirteen.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -468,6 +474,7 @@ python3 "$research_dir/check_single_crossing_examples.py" --rebuild
 python3 "$research_dir/check_sixteen_one_crossing_walls.py"
 python3 "$research_dir/check_one_crossing_controls.py"
 python3 "$research_dir/check_one_crossing_sharp_observers.py"
+python3 "$research_dir/check_one_crossing_thirteen.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
