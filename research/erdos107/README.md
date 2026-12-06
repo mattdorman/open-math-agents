@@ -302,6 +302,14 @@ For the same stationary order type of the two anchors and seventeen flanks, supp
 
 Sorting all thirteen old rays leaves only thirteen indicators to record which old point is active. Two clauses per mixed pair enforce an indicator when its anchor signs disagree. Seventy-eight pairwise exclusions allow at most one active indicator. The 21,252 physical source rows and 520 indicator clauses yield an empty clause in 85,658 checked deductions. The independent replay rebuilds the full formula and proof, and checks every actual segment in the seventeen-crossing example. [Counter](SingleObserverCounter.lean) · [Complete exclusion](SingleObserverResult.lean) · [Exact replay](check_single_observer_thirteen.py)
 
+### A single protected flank suffices, sharply allowing 169 crossings
+
+Keep the same two-anchor and seventeen-flank order type. Of the two rays that invert between the anchors, take the one appearing first at anchor 0, label 4. Suppose each old point's segment to this one flank misses the open chord. The other sixteen flanks have unrestricted crossing incidences. For every compatible wall there is a single seven-label set, containing an old point, in convex position before and after the move. [Ordinary real-wall theorem](FlankFourSurvival.lean)
+
+The bound on the number of possible crossings in this family is sharp. At each old point the clear segment to flank 4 gives a common mixed sign at the anchors. In one direction only the first two anchor-0 rays can cross. In the other only the thirteen later anchor-1 rays can cross. The total is therefore at most 169. An explicit legal wall attains 169, loses 75 heptagons, creates zero, and has 100,161 stationary heptagons. Every window fails and adding one old point to the full stationary seed still gives no seven. [Capacity](FlankFourCapacity.lean) · [Wall attaining the maximum](FlankFourExampleWall.lean)
+
+The certificate uses 31,564 radial clauses, 3,072 cyclic clauses and 205 affine sign restrictions. The kernel checks all 34,841 source rows and 79,408 deductions. The independent replay begins with 82,220 untrimmed inputs and regenerates the retained matrix and proof byte for byte. [Refutation](FlankFourRefutation.lean) · [Physical post-wall conclusion](FlankFourPost.lean) · [Reconstruction](check_flank_four.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -489,6 +497,7 @@ python3 "$research_dir/check_one_crossing_sharp_observers.py"
 python3 "$research_dir/check_one_crossing_thirteen.py" --rebuild
 python3 "$research_dir/check_stationary_one_crossing.py" --rebuild
 python3 "$research_dir/check_single_observer_thirteen.py" --rebuild
+python3 "$research_dir/check_flank_four.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
