@@ -262,6 +262,14 @@ Number the thirteen old points by angular order at the first anchor. For each of
 
 There is a further restriction on the signs of four affine points. The four triangle determinants, taken with alternating signs, sum to zero. They cannot all have the same strict sign after this alternation. These clauses can be checked alongside the radial determinant identities and convex-seven exclusions, with all fixed demands verified against the integer reference. [Affine identity](AffineCircuitRows.lean)
 
+### Which flank can account for a single crossing
+
+The second swapped flank, label 5, cannot account for the sole crossing. Each of the other sixteen flank labels can. One fixed rational realization of the nineteen stationary seed labels admits sixteen separate old-point placements with exactly the designated crossing. All twenty points avoid a convex seven in every case. The proof checks all triple signs of the seed. The independent replay rebuilds the common realization and checks all 18,496 candidate heptagons containing the new point. [Exact classification](SingleCrossingExamples.lean) · [Integer reconstruction](check_single_crossing_examples.py)
+
+The twelve canonical coordinate layouts have an additional affine restriction. When the two outer flank directions satisfy the indicated determinant inequality, an interior crossing also forces a crossing with an endpoint. The theorem gives a quantitative depth bound for an isolated interior crossing. The common-order-type examples show where the affine condition matters. [Direction criterion](EndpointCrossingCriterion.lean)
+
+The same thirty-one stationary vertices and the same moving vertex extend the sixteen placements to sixteen legal 33-point walls. Only the last old point varies. Both anchored sides avoid heptagons, every four-flank window fails, and no single old point suffices with the seed and mover. Each move destroys exactly sixty heptagons. [Exact wall replay](check_sixteen_one_crossing_walls.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -442,6 +450,8 @@ python3 "$research_dir/check_twin_observer_frames.py"
 python3 "$research_dir/check_twin_frame_separator.py"
 python3 "$research_dir/check_zero_crossing_segments.py"
 python3 "$research_dir/check_zero_crossing_thirteen.py" --rebuild
+python3 "$research_dir/check_single_crossing_examples.py" --rebuild
+python3 "$research_dir/check_sixteen_one_crossing_walls.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
