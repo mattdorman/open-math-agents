@@ -296,6 +296,12 @@ Take just the two anchors, seventeen flanks with the prescribed order type, and 
 
 The stationary certificate removes the moving label from every determinant and every candidate polygon. Its 17,773 geometric sources and 1,543 crossing constraints yield an independently verified 66,092-deduction refutation. The geometric extraction returns seven labels of an actual violated cyclic rule. Introducing an auxiliary point away from the finitely many secants reuses the orientation numbering, and the support audit removes that point from the conclusion. In the 32-point positive control, labels 4, 7, 8, 21, 22, 25 and 26 in that cyclic order form a convex heptagon. All 35 of its turns are positive. [Supported extraction](SupportedConvexSeven.lean) · [Input audit](StationaryOneCrossingSupport.lean) · [Explicit seven](StationaryOneCrossingExample.lean) · [Independent replay](check_stationary_one_crossing.py)
 
+### One old point may cross every flank
+
+For the same stationary order type of the two anchors and seventeen flanks, suppose all crossings are incident to a single old point. The other twelve have arbitrary positions across the chord and zero crossing incidences. There is a heptagon, containing an old point, that survives the single wall move. The active old point can be anywhere in the angular order and can connect across the open chord to **all seventeen flanks**. A checked 33-point wall attains all seventeen. In particular a losing wall requires crossings at two distinct old points. [Real wall, registered result and sharp positive control](MarkedColumnSurvival.lean)
+
+Sorting all thirteen old rays leaves only thirteen indicators to record which old point is active. Two clauses per mixed pair enforce an indicator when its anchor signs disagree. Seventy-eight pairwise exclusions allow at most one active indicator. The 21,252 physical source rows and 520 indicator clauses yield an empty clause in 85,658 checked deductions. The independent replay rebuilds the full formula and proof, and checks every actual segment in the seventeen-crossing example. [Counter](SingleObserverCounter.lean) · [Complete exclusion](SingleObserverResult.lean) · [Exact replay](check_single_observer_thirteen.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -482,6 +488,7 @@ python3 "$research_dir/check_one_crossing_controls.py"
 python3 "$research_dir/check_one_crossing_sharp_observers.py"
 python3 "$research_dir/check_one_crossing_thirteen.py" --rebuild
 python3 "$research_dir/check_stationary_one_crossing.py" --rebuild
+python3 "$research_dir/check_single_observer_thirteen.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
