@@ -314,7 +314,7 @@ The certificate uses 31,564 radial clauses, 3,072 cyclic clauses and 205 affine 
 
 Combine the one-active-observer and protected-flank theorems. Any wall of the prescribed order type that loses every common heptagon containing an old vertex must have a crossing at the first swapped flank (label 4) **and a second crossing ending at a different old vertex**. With at most two crossings, the incidence set must be exactly {(4,z),(r,w)}, with distinct old points z and w and with r different from label 5. A crossing at 5 would also force one at 4 ending at the same old point. In particular, a common heptagon exists at every wall with at most two crossings and any crossing on flank 5. [Incidence proof](TwoCrossingPattern.lean) · [Real-wall consequence](TwoCrossingWall.lean)
 
-All sixteen remaining choices of r can actually occur. An integer replay realizes them by varying a single old point in a common 33-point wall. In each case all 78 flank-window tests fail, the move loses 50 heptagons and creates zero, and both anchored sides avoid sevens. The two crossing observers together with all nineteen seed vertices still have no heptagon. The full drawings have stationary survivors. The necessity theorem leaves open whether every realization of these residual patterns has a survivor or a replacement, as well as the unrestricted 33-point bound. [Two-crossing controls](check_two_crossing_pattern.py)
+All sixteen remaining choices of r can actually occur. An integer replay realizes them by varying a single old point in a common 33-point wall. In each case all 78 flank-window tests fail, the move loses 50 heptagons and creates zero, and both anchored sides avoid sevens. The two crossing observers together with all nineteen seed vertices still have no heptagon. The full drawings have stationary survivors. The stationary two-crossing theorem below settles all sixteen patterns for this order type. [Two-crossing controls](check_two_crossing_pattern.py)
 
 ### Counting two crossings in the stationary configuration
 
@@ -323,6 +323,12 @@ There are 221 flank-to-old segments. A segment meets the open anchor chord exact
 ### The four endpoints of two crossings
 
 Suppose the only incidences are from flank 4 to one old point and from a different flank to a second old point. Order the two flanks as they appear at the first anchor. The four endpoints form a convex quadrilateral in which the two crossing segments are its diagonals. The marked old endpoints have the same order at both anchors, and an intermediate flank lies on the anchor side of their secant whenever it follows the first crossed flank at anchor 1 and precedes the second at anchor 0. When both crossings start at flank 4, the side of the line through flanks 4 and 5 controls the comparison. Opposite sides force agreement at the anchors, while two endpoints on the same side admit either order behavior. The exact controls realize both behaviors. [Quadrilateral proof](MatchedCrossingQuadrilateral.lean) · [Two-crossing specialization](TwoCrossingEndpointOrder.lean) · [Integer controls](check_matched_crossing_order.py)
+
+### A stationary heptagon at two crossings
+
+Fix the order type of the two anchors and seventeen flanks. Place thirteen arbitrary old points across their line, with all 32 points in general position. If at most two of the 221 old-to-flank segments meet the open anchor chord, seven stationary vertices are in convex position, and at least one is old. In particular, the two crossings may end at different old points, start at flank 4 and any flank other than 5, or both start at 4. The same seven survive every height of an external moving point. For this order type, avoiding a stationary seven through an old vertex requires at least three crossings. Other flank order types and the unrestricted 33-point bound remain open. [Planar theorem and real-wall conclusion](TwoCrossingStationaryResult.lean)
+
+The 16,501 geometric clauses consist of 13,685 radial orientation constraints, 2,455 cyclic heptagon exclusions and 361 four-point affine constraints. Every one omits the moving point. An additional 1,981 clauses record disagreements between the two anchors and encode the bound of two. The pinned Lean kernel checks the correspondence with the complete signed input and the 67,522 deductions leading to contradiction. The independent replay rebuilds the proof byte for byte and extracts a stationary heptagon in all sixteen realizable residual patterns. [Geometric input](TwoCrossingPhysicalPrefix.lean) · [Clause comparison](TwoCrossingSourceMatch.lean) · [Refutation](TwoCrossingRefutation.lean) · [Exact replay](check_stationary_two_crossings.py)
 
 ## Exact Extension Threshold
 
@@ -514,6 +520,7 @@ python3 "$research_dir/check_single_observer_thirteen.py" --rebuild
 python3 "$research_dir/check_flank_four.py" --rebuild
 python3 "$research_dir/check_two_crossing_pattern.py"
 python3 "$research_dir/check_matched_crossing_order.py"
+python3 "$research_dir/check_stationary_two_crossings.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
