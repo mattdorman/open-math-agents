@@ -358,6 +358,14 @@ For a given old rank, a crossing fixes opposite signs at the two anchors. The ne
 
 The twelve-crossing control loses eight heptagons and retains 6,162 stationary ones. The ten-crossing control has a hit at flank 4, loses seventeen and retains 5,269 stationary ones. All 78 windows fail in each drawing, and neither anchored side contains a heptagon. In both examples the cycle 0, 27, 28, 29, 4, 6, 7 is convex before and after the move. [Integer drawings](crossing_capacity_walls.json) · [Formal examples](CrossingCapacityExamples.lean) · [Exact replay](check_crossing_capacity_walls.py)
 
+### A stationary heptagon with three crossings outside the eleven ranked pairs
+
+Fix the same order type of the two anchors and seventeen flanks, and place thirteen opposite points in general position with them. Rank the opposite points by angle at the first anchor. If at most three crossings fall outside the eleven specified pairs, seven of the 32 stationary points are in convex position and at least one of them is an opposite point. This includes equality at three and arbitrary initial labelings. The same seven remain convex at every height of an external moving point. An avoiding drawing of this order type would require at least four crossings among the other 210 pairs. [Planar, registered and wall theorems](ThreeCrossingStationaryResult.lean)
+
+The geometric proof uses 21,410 radial orientation constraints, 3,422 candidate heptagon exclusions and 557 affine four-point constraints. All 25,389 geometric clauses omit the moving point. The kernel identifies their exact signed concatenation with the 2,386 counting clauses and verifies the 84,161 deductions leading to contradiction. The independent replay regenerates the proof byte for byte. [Geometric interpretation](StationaryInsertionSource.lean) · [Sorted theorem](ThreeCrossingKernelResult.lean) · [Refutation](ThreeCrossingRefutation.lean) · [Independent replay](check_stationary_three_ranked.py)
+
+Two real walls share 31 stationary points and the same mover. Each has seven crossing segments, three counted and four exempt. All 78 window tests fail and neither anchored side contains a heptagon. The independent replay recovers a stationary heptagon from the certificate in each drawing. The two walls also share the explicit convex cycle on labels 28, 1, 15, 16, 20, 26 and 27. [Boundary controls](check_three_crossing_exceptions.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -552,6 +560,7 @@ python3 "$research_dir/check_stationary_two_crossings.py" --rebuild
 python3 "$research_dir/check_row_column.py"
 python3 "$research_dir/check_stationary_crossing_exceptions.py"
 python3 "$research_dir/check_crossing_capacity_walls.py"
+python3 "$research_dir/check_stationary_three_ranked.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

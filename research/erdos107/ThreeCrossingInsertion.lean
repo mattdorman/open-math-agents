@@ -2,8 +2,8 @@ import ThreeCrossingCounter
 
 /-! # Geometric interpretation of the masked three-crossing formula
 
-Each counted difference labels a distinct intersection of open segments
-outside the eleven exempt flank/observer ranks. When the sorted geometric
+Each counted difference identifies a flank-to-opposite segment that meets
+the open anchor chord outside the eleven exempt rank pairs. When the sorted geometric
 prefix is satisfied under avoidance, a refutation of its concatenation
 with the three-crossing counter proves the specified geometric conclusion. -/
 namespace E107ThreeCrossingInsertion
