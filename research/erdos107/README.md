@@ -330,6 +330,12 @@ Fix the order type of the two anchors and seventeen flanks. Place thirteen arbit
 
 The 16,501 geometric clauses consist of 13,685 radial orientation constraints, 2,455 cyclic heptagon exclusions and 361 four-point affine constraints. Every one omits the moving point. An additional 1,981 clauses record disagreements between the two anchors and encode the bound of two. The pinned Lean kernel checks the correspondence with the complete signed input and the 67,522 deductions leading to contradiction. The independent replay rebuilds the proof byte for byte and extracts a stationary heptagon in all sixteen realizable residual patterns. [Geometric input](TwoCrossingPhysicalPrefix.lean) · [Clause comparison](TwoCrossingSourceMatch.lean) · [Refutation](TwoCrossingRefutation.lean) · [Exact replay](check_stationary_two_crossings.py)
 
+### Crossing counts on one flank and one old point
+
+When every crossing uses flank 4 or a single marked old point, there are at most 29 crossings. The full flank row contributes thirteen, the old column contributes seventeen, and they share one segment. A real wall with the prescribed seed attains 29. It loses 60 heptagons and retains 92,014 stationary ones. [Bound](FourColumnGate.lean) · [Attaining wall](FourColumnExample.lean)
+
+Beyond the two-crossing theorem, the radial and four-point affine tests admit a stationary sign table with 19 crossings in such a row and column. An exact enumeration verifies that it contains no convex seven. Nine of its labels force incompatible inequalities between products of determinants. The Lean proof excludes a real realization of this particular table. Finding a universal heptagon for the entire row-and-column family remains open. [Nine-label obstruction](RowColumnBracket.lean) · [Independent checks](check_row_column.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -521,6 +527,7 @@ python3 "$research_dir/check_flank_four.py" --rebuild
 python3 "$research_dir/check_two_crossing_pattern.py"
 python3 "$research_dir/check_matched_crossing_order.py"
 python3 "$research_dir/check_stationary_two_crossings.py" --rebuild
+python3 "$research_dir/check_row_column.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
