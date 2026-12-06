@@ -234,6 +234,14 @@ For any realization with the required stationary comparisons, **six further gene
 
 The proof excludes every orientation assignment for the six additional points. The 6,324 geometric clauses consist of radial determinant identities, positive cyclic orders and 21 half-plane conditions. Six conditions place the new vertices across the line, and fifteen sort their rays at the first anchor. Any six points on that side can be relabeled in this order. The kernel replays 19,861 deductions and transfers the resulting seven through the wall using stationary orientations. [Geometric certificate](SixWedgeCertificate.lean) · [Angular relabeling](ManyWedgeRayOrder.lean) · [Wall transfer](ManyWedgeWall.lean)
 
+### Two anchor segments for thirteen arbitrary old points
+
+In each of twelve fixed seventeen-point flank layouts, either a single old point completes one of two stationary hexagons, or all thirteen old points see the same positive triple, numbered 2, 14 and 17. The secant of the swapped pair divides them into two groups. On its positive side an observer sees the four vertices 1, 2, 14 and 17 in that order. On its negative side it sees 2, 14, 17 and 0. At least seven observers belong to one group and see its four-point chain. For the triple and the corresponding four, visibility of just cap edge (15,16) suffices. [Anchored triple and thirteen-point theorem](TwinObserverFrames.lean) · [Independent half-plane replay](check_twin_observer_frames.py)
+
+If the two endpoints of that chain see the seven observers in the same order, a positive observer triple joins the four flanks, or the seven observers themselves form a cap. Consequently a configuration avoiding every stationary heptagon must contain two old points on the same side of the swapped secant whose line separates the endpoints of its designated segment. Those endpoints are labels 1 and 17 on the positive side and 2 and 0 on the negative side. Together the two segment tests give a sufficient condition with all thirteen old positions free. [Endpoint proof](SevenFrameSecant.lean) · [Two-segment criterion](TwinFrameSeparator.lean)
+
+An exact zero-crossing wall realizes the 7–6 split with both segments clear. The seed and the thirteen old points each avoid a convex seven by themselves. All 26,629 stationary heptagons are mixed, and each contains at least two old points. [Exact wall replay](check_twin_frame_separator.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -410,6 +418,8 @@ python3 "$research_dir/check_variable_observer_cuts.py"
 python3 "$research_dir/check_mandatory_cap_edges.py"
 python3 "$research_dir/check_wedge_two_insertions.py"
 python3 "$research_dir/check_wedge_six_insertions.py"
+python3 "$research_dir/check_twin_observer_frames.py"
+python3 "$research_dir/check_twin_frame_separator.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
