@@ -226,6 +226,14 @@ Remove one designated old point from the losing ten-observer drawing. Add two ar
 
 The kernel derives the result from 2,695 clauses on 841 orientation signs and a 1,062-step resolution proof. Of the 247 convex-cycle clauses, 46 use both new points. The rule interpretation also handles radial identities centered at a new point and applies to any finite number of insertions. The independent replay reconstructs every input literal from integer determinants, verifies each deduction, and can regenerate the stored trace with the pinned solver. [Geometric rules](JointInsertionRules.lean) · [Checked certificate](JointWedgeCertificate.lean) · [Independent replay](check_wedge_two_insertions.py)
 
+### A sharp six-point completion of five observers in one wedge
+
+Retain the seventeen flank points, the anchors and five specified old points in the crowded wedge. In their forward angular order the first four old points form a cup. The fifth lies to the right of all six directed chords of that cup. Each old point sees the nineteen stationary seed labels in the order 1, 0, 4, 2, 3, 5 through 18. The two anchors and seed label 4 see the old points forward, and the other sixteen seed points see them backward. These tests and the seed order type identify the stationary pattern from ray orders and turns. [Ray-order test](WedgeObserverProfile.lean)
+
+For any realization with the required stationary comparisons, **six further general-position points anywhere on the old side force a surviving heptagon**. The same seven labels are convex at both endpoints of every compatible single wall move, and at least one of the six new points belongs to that seven. Thus six of the eight remaining old vertices suffice whenever the 33-point wall contains this pattern. The fixed five alone can lose their only heptagon. Five more points can still lose all 41 with every flank retained and zero anchor crossings. The lower example has exactly the same five-point signature, making six sharp. [Survival and matching obstruction](SixWedgeSurvival.lean) · [Exact replay](check_wedge_six_insertions.py)
+
+The proof excludes every orientation assignment for the six additional points. The 6,324 geometric clauses consist of radial determinant identities, positive cyclic orders and 21 half-plane conditions. Six conditions place the new vertices across the line, and fifteen sort their rays at the first anchor. Any six points on that side can be relabeled in this order. The kernel replays 19,861 deductions and transfers the resulting seven through the wall using stationary orientations. [Geometric certificate](SixWedgeCertificate.lean) · [Angular relabeling](ManyWedgeRayOrder.lean) · [Wall transfer](ManyWedgeWall.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -401,6 +409,7 @@ python3 "$research_dir/check_five_wedge_frames.py"
 python3 "$research_dir/check_variable_observer_cuts.py"
 python3 "$research_dir/check_mandatory_cap_edges.py"
 python3 "$research_dir/check_wedge_two_insertions.py"
+python3 "$research_dir/check_wedge_six_insertions.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

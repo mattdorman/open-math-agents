@@ -25,12 +25,14 @@ def insertion_atoms(base, size):
     return {triple: number for number, triple in enumerate(triples, 1)}
 
 
-def interpret(rule, fixed, atoms, ambiguous):
+def interpret(rule, fixed, atoms, ambiguous, ordered_free=False):
     kind, *data = rule
     if kind == 2:
         a, b, z = data
-        assert (a, b) == (0, 1) and z in (29, 30)
-        return [-atoms[a, b, z]]
+        if (a, b) == (0, 1) and z >= len(fixed):
+            return [-atoms[a, b, z]]
+        assert ordered_free and a == 0 and len(fixed) <= z < b
+        return [atoms[0, z, b]]
     if kind == 0:
         o, a, b, c, d, mask = data
         assert len({o, a, b, c, d}) == 5 and 0 <= mask < 64
