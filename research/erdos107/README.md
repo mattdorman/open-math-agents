@@ -254,7 +254,7 @@ Fix the order type of the two anchors and the seventeen flanks of the losing ten
 
 Each of the 221 missing crossings permits identification of a pair of mixed orientation signs. The old points can be numbered in angular order from the first anchor. The certificate uses 23,779 geometric clauses, comprising 21,010 radial determinant identities and 2,769 exclusions of positive cyclic orders, followed by 75,270 unit-propagation deductions. Candidate assignments were tested for violated geometric conditions and the resulting proof was reduced to these source clauses. The checker enforces the physical sign identifications, verifies the normalized literal rows and every fixed orientation they require, and rules out the simultaneous absence of all the indicated heptagons. Resolving demands at the moving vertex through its two stationary anchors uses 930 distinct unordered stationary triples. [Checked refutation](ZeroCrossingRefutation.lean) · [Geometric sources](ZeroCrossingSources.lean) · [Independent reconstruction and replay](check_zero_crossing_thirteen.py)
 
-An exact 33-point wall satisfies every hypothesis and the corresponding 30-point restriction, with ten old points and every flank retained, loses all 41 heptagons. For this fixed flank pattern, the threshold with arbitrary zero-crossing old positions is therefore between eleven and thirteen inclusive. Coverage of other flank order types and positive-crossing walls remains open. [Realization and lower control](ZeroCrossingExample.lean)
+An exact 33-point wall satisfies every hypothesis and the corresponding 30-point restriction, with ten old points and every flank retained, loses all 41 heptagons. For this fixed flank pattern, the threshold with arbitrary zero-crossing old positions is therefore between eleven and thirteen inclusive. The following one-crossing and protected-flank results extend this conclusion for the same flank order type. [Realization and lower control](ZeroCrossingExample.lean)
 
 ### Counting one crossing in a real configuration
 
@@ -309,6 +309,12 @@ Keep the same two-anchor and seventeen-flank order type. Of the two rays that in
 The bound on the number of possible crossings in this family is sharp. At each old point the clear segment to flank 4 gives a common mixed sign at the anchors. In one direction only the first two anchor-0 rays can cross. In the other only the thirteen later anchor-1 rays can cross. The total is therefore at most 169. An explicit legal wall attains 169, loses 75 heptagons, creates zero, and has 100,161 stationary heptagons. Every window fails and adding one old point to the full stationary seed still gives no seven. [Capacity](FlankFourCapacity.lean) · [Wall attaining the maximum](FlankFourExampleWall.lean)
 
 The certificate uses 31,564 radial clauses, 3,072 cyclic clauses and 205 affine sign restrictions. The kernel checks all 34,841 source rows and 79,408 deductions. The independent replay begins with 82,220 untrimmed inputs and regenerates the retained matrix and proof byte for byte. [Refutation](FlankFourRefutation.lean) · [Physical post-wall conclusion](FlankFourPost.lean) · [Reconstruction](check_flank_four.py)
+
+### The exact shape a two-crossing obstruction would need
+
+Combine the one-active-observer and protected-flank theorems. Any wall of the prescribed order type that loses every common heptagon containing an old vertex must have a crossing at the first swapped flank (label 4) **and a second crossing ending at a different old vertex**. With at most two crossings, the incidence set must be exactly {(4,z),(r,w)}, with distinct old points z and w and with r different from label 5. A crossing at 5 would also force one at 4 ending at the same old point. In particular, a common heptagon exists at every wall with at most two crossings and any crossing on flank 5. [Incidence proof](TwoCrossingPattern.lean) · [Real-wall consequence](TwoCrossingWall.lean)
+
+All sixteen remaining choices of r can actually occur. An integer replay realizes them by varying a single old point in a common 33-point wall. In each case all 78 flank-window tests fail, the move loses 50 heptagons and creates zero, and both anchored sides avoid sevens. The two crossing observers together with all nineteen seed vertices still have no heptagon. The full drawings have stationary survivors. The necessity theorem leaves open whether every realization of these residual patterns has a survivor or a replacement, as well as the unrestricted 33-point bound. [Two-crossing controls](check_two_crossing_pattern.py)
 
 ## Exact Extension Threshold
 
@@ -498,6 +504,7 @@ python3 "$research_dir/check_one_crossing_thirteen.py" --rebuild
 python3 "$research_dir/check_stationary_one_crossing.py" --rebuild
 python3 "$research_dir/check_single_observer_thirteen.py" --rebuild
 python3 "$research_dir/check_flank_four.py" --rebuild
+python3 "$research_dir/check_two_crossing_pattern.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

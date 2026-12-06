@@ -9,6 +9,7 @@ from check_angular_exceptions import integer_scale, separated
 from check_controls import determinant
 from check_failed_windows import chart
 from check_short_swap_obstruction import chain_audit
+from check_opposite_pair_lines import radial_order
 from check_total_crossings import audit_flip, window_failure_count
 
 
@@ -45,6 +46,7 @@ def check(source):
     stationary_counts = []
     for r, q in zip(cases, alternatives):
         fixed = [*common, q]
+        assert radial_order(fixed[0], fixed[19:])[-1] == 12
         result = audit_flip(fixed, before, after, side, range(19, 32))
         assert result['slot'] == 2 and result['degrees'] == [int(i==r) for i in side]
         hits = [(i,j) for i in side for j in range(19,32)
