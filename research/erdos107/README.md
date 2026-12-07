@@ -492,6 +492,14 @@ For a specified disappearing heptagon, its four old vertices have disjoint sets 
 
 Four exact 33-point controls attain the sufficient crossing totals 186, 150, 114 and 105. The first has a unique supported old four, loses one heptagon, gains none and preserves 28,469 stationary heptagons. The next two admit respectively two and three disjoint supported fours. The final control admits a fractional perfect cover. Every control has a heptagon-free anchored seed side and a heptagon-free anchored old side. Each also meets an earlier local forcing condition. These examples witness the stated totals; the minimum sufficient totals in the plane remain open. [Reconstruction and hull replay](check_window_crossing_threshold.py) · [Boundary-count drawings](window_crossing_threshold.json)
 
+### Two-point extensions in every polygon size
+
+Take a convex polygon with an edge AB and r ≥ 1 other vertices, in positive order from B back to A. To insert two opposite points X,Y between A and B, only the first and last of those r vertices enter the four orientation tests: AXY, XYB, AX(last) and YB(first). The proof applies to any r, including a triangular starting polygon. In normalized chord coordinates this is the same open rectangle as in the pentagon case. Naming the opposite pair in increasing angular order at A gives an equivalence with ordinary convex independence in general position. [Size-independent four-turn criterion](TwoPointPolygon.lean)
+
+Suppose the r vertices come from m flanks sorted at A. For any finite family of such positive anchored chains, larger rectangles preserve both opposite points of a successful test. It therefore suffices to keep the distinct maximal rectangles. At most **max(0,m−r+1)** remain, since a fixed last-ray threshold gives at most one maximal rectangle and the first r−1 flank ranks cannot end a chain. A passing rectangle comes from an actual convex polygon on r+4 points. This bounds the number of tests for an opposite pair after the candidate chains have been identified. [Maximal rectangles](PolygonWindowFrontier.lean) · [Bound and real convex witnesses](PolygonExtensionSearch.lean)
+
+The integer replay compares the rectangle tests to convex hulls in 32,629 extensions of different sizes. Nine flanks on a concave parabola attain all the maximal-rectangle counts from nine down to one. Nine flanks of the critical drawing give eight, seven, two and then zero rectangles as the required chain grows. [Exact replay](check_polygon_extension_frontier.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -705,6 +713,7 @@ python3 "$research_dir/check_residual_pentagon_frontier.py"
 python3 "$research_dir/check_residual_pentagons.py"
 python3 "$research_dir/check_window_incidence_bound.py"
 python3 "$research_dir/check_window_crossing_threshold.py"
+python3 "$research_dir/check_polygon_extension_frontier.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
