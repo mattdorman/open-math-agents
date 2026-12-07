@@ -452,6 +452,14 @@ Within the fourteen-sign family, exactly 200 labeled profiles occur without a he
 
 The same thirteen opposite points can be appended to every representative. Each 32-point configuration is ordinary, has exactly three nonexempt crossings and contains the same mixed seven on labels 3, 6, 7, 23, 29, 31 and 19 in compact numbering. The given realizations illustrate the boundary. For universal forcing, the positions of the thirteen opposite points must be allowed to vary. [Exact 32-point controls](GuardedSeedExtensions.lean) · [Full integer and isomorphism replay](check_guarded_seed_realizations.py)
 
+### Forty-eight seed profiles remain when the mover may complete a hexagon
+
+Consider any legal upward crossing of the anchor chord in the fourteen-sign family. If the post endpoint has no convex heptagon, its seed word belongs to a set of just 48 profiles. Conversely, outside that set the post endpoint always has a heptagon. These statements impose no limit on the number or location of opposite-side points. [Unrestricted post-wall implication](ChordWallFrontier.lean)
+
+Among the 200 heptagon-free seed profiles, 152 support a convex hexagon on the anchor chord. Changing (6,7,8), (9,10,11) or (10,11,12) supplies a specified six-vertex cycle. Across the legal wall the mover turns this cycle into a new convex heptagon. The same seven were nonconvex before the crossing. The other 48 profiles have neither a seed heptagon nor a supporting hexagon, and each of those profiles is realized. Four candidate states on two bits reduce to three compatible states; four independent bits supply another sixteen choices, giving 48. [Three supported hexagons](ChordRepairHexagons.lean) · [Actual gain across the wall](ChordRepairWall.lean) · [Exact classification](GuardedChordClassification.lean)
+
+The integer replay examines all 476,000 choices of four flanks in the 200 real seed drawings. It counts 48 drawings with no supporting hexagon, 32 with four, 72 with seven and 48 with eleven. Three explicit wall moves activate the three different repairs with ten counted crossings on ten distinct opposite points in each case. [Census](check_guarded_chord_hexagons.py) · [High-crossing controls](check_supporting_chord_moves.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -659,6 +667,8 @@ python3 "$research_dir/check_heptagon_fan.py"
 python3 "$research_dir/check_extremal_seed.py"
 python3 "$research_dir/check_guarded_sign_census.py"
 python3 "$research_dir/check_guarded_seed_realizations.py"
+python3 "$research_dir/check_guarded_chord_hexagons.py"
+python3 "$research_dir/check_supporting_chord_moves.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

@@ -390,6 +390,12 @@ MODULES = (
     'GuardedSeedCoordinates',
     'GuardedSeedAvoidance',
     'GuardedSeedExtensions',
+    'ChordRepairHexagons',
+    'ChordRepairWall',
+    'GuardedChordBlockers',
+    'GuardedChordCensus',
+    'GuardedChordClassification',
+    'ChordWallFrontier',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
