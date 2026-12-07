@@ -512,6 +512,14 @@ In the second case nine seed comparisons can vary. Each has an ordinary SAT colu
 
 An independent verifier reconstructs every signed row, checks the packed proof and regenerates it from the pinned solver. All 200 boundary controls have exactly three counted crossings and realize a mixed convex seven taken directly from the certificate. The unrestricted 33-point bound requires further seed families, crossing patterns and the cases where the mover is essential. [Independent replay](check_guarded_seed_ranked.py)
 
+### A common heptagon with up to three active opposite points
+
+Keep the nineteen-vertex seed and move the external point across the anchor chord in a compatible single wall move. If every crossing ends at one of at most three of the thirteen opposite points, the same set of seven labels is convex before and after. It contains an opposite vertex. Each active point can cross all seventeen flanks, and its angular rank is unrestricted. The seven selected by the theorem may include the mover. A wall without this common heptagon requires at least four distinct active opposite points. [Real-wall theorem, contrapositive and 51-crossing control](ThreeObserverSurvival.lean) · [Registered post-wall theorem](GroupedObserverSurvival.lean)
+
+The solver source contains 76,397 radial clauses, 11,900 cyclic heptagon exclusions and 1,742 four-point affine clauses. The 1,157 endpoint-count clauses are checked against the actual set of old endpoints. Lean proves every geometric source in four independent blocks, compares the entire signed formula, and replays 346,644 deductions. The independent replay reconstructs the geometry and regenerates the same canonical proof trace. [Source and conclusion](GroupedObserverResult.lean) · [Kernel replay](GroupedObserverRefutation.lean) · [Independent replay](check_grouped_observers.py)
+
+Both the 34-crossing two-endpoint wall and the 51-crossing three-endpoint wall realize the bound of seventeen crossings per active point. An open-cell construction also permits finite populations of prescribed sizes in two open regions while preserving old incidences and general position after a sufficiently small legal move. [Cell construction](OpenObserverCells.lean) · [Integer controls](check_full_observer_columns.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -727,6 +735,7 @@ python3 "$research_dir/check_window_incidence_bound.py"
 python3 "$research_dir/check_window_crossing_threshold.py"
 python3 "$research_dir/check_polygon_extension_frontier.py"
 python3 "$research_dir/check_guarded_seed_ranked.py" --rebuild
+python3 "$research_dir/check_grouped_observers.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
