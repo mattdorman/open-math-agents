@@ -319,6 +319,10 @@ MODULES = (
     'GroupedObserverWall',
     'BalancedBracketRows',
     'ElevenBracketObstruction',
+    'TenObserverGateData',
+    'TenObserverGateRefutation',
+    'TenObserverInsertion',
+    'TenObserverCrossingMinimum',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

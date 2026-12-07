@@ -378,6 +378,12 @@ An abstract stationary table with sixteen crossing pairs on two old endpoints av
 
 The exact replay verifies the sign table, the earlier tests and the contradiction. After deleting each of the eleven labels, explicit integer potentials satisfy every remaining product inequality of this form. The eleven-label obstruction is deletion-minimal for this test. [Data and replay](check_eleven_bracket.py)
 
+### Saturation of the ten-observer avoiding order type
+
+Keep the nineteen seed labels and ten opposite points of the known avoiding drawing, with their full 29-point order type. Any additional point in general position across the anchor line either makes a stationary seven or crosses each of flanks 2, 3 and 4. In the avoiding case the crossed flanks form an initial segment beginning with those three. The exact minimum is three. An ordinary realization with precisely those three crossings still avoids every heptagon. The smaller certificates verify 39 and 312 deductions for the two end comparisons. [Insertion proof](TenObserverInsertion.lean) · [Sharp minimum](TenObserverCrossingMinimum.lean) · [Independent replay](check_ten_observer_saturation.py)
+
+This settles the extension of the specified 29-point order type by a noncrossing eleventh observer. The threshold for eleven or twelve freely placed clean observers with arbitrary mutual order type remains open.
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -574,6 +580,7 @@ python3 "$research_dir/check_stationary_crossing_exceptions.py"
 python3 "$research_dir/check_crossing_capacity_walls.py"
 python3 "$research_dir/check_stationary_three_ranked.py" --rebuild
 python3 "$research_dir/check_eleven_bracket.py"
+python3 "$research_dir/check_ten_observer_saturation.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
