@@ -384,6 +384,10 @@ Keep the nineteen seed labels and ten opposite points of the known avoiding draw
 
 This settles the extension of the specified 29-point order type by a noncrossing eleventh observer. The threshold for eleven or twelve freely placed clean observers with arbitrary mutual order type remains open.
 
+### Why the prior certificates fix the full seed
+
+The nineteen stationary vertices have 969 unordered triples. The two-crossing certificate asks directly for 871 of their signs, and the three-crossing certificate asks for 936. For each certificate, four-point affine identities and five-point determinant identities force all remaining signs. Lean proves that its fixed geometric premises are equivalent to matching the entire signed order type of the seed. Extending these results to a different order type therefore requires a different geometric input. [Closure of signed demands](SeedTurnClosure.lean) · [Two-crossing equivalence](TwoCrossingSeedRigidity.lean) · [Three-crossing equivalence](ThreeCrossingSeedRigidity.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
