@@ -60,15 +60,22 @@ def main():
     parser.add_argument("--recheck", action="append", default=[], help="Compile this module even if its audited object is cached")
     parser.add_argument("--sources-only", action="store_true", help="Audit every source file, without invoking Lean")
     parser.add_argument("--fourth-slice", action="store_true", help="Also verify the fourth slice and combined band")
+    parser.add_argument("--transfer-test", action="store_true", help="Also verify the residual bound and ten-width theorem")
     args = parser.parse_args()
     base_manifest = HERE/"manifest.json"
     spec = json.loads(base_manifest.read_text())
-    if args.fourth_slice:
-        extension = json.loads((HERE/"fourth-slice"/"manifest.json").read_text())
-        require(file_key(base_manifest) == extension["baseManifestSHA256"], "Fourth-slice base manifest mismatch")
-        require(spec["entry"] == extension["baseEntry"], "Fourth-slice base theorem mismatch")
+    extensions = []
+    if args.fourth_slice or args.transfer_test:
+        extensions.append(HERE/"fourth-slice"/"manifest.json")
+    if args.transfer_test:
+        extensions.append(HERE/"fourth-slice"/"transfer"/"manifest.json")
+    for extension_path in extensions:
+        extension = json.loads(extension_path.read_text())
+        require(file_key(base_manifest) == extension["baseManifestSHA256"], "Extension base manifest mismatch")
+        require(spec["entry"] == extension["baseEntry"], "Extension base theorem mismatch")
         spec["modules"].extend(extension["modules"])
         spec["entry"] = extension["entry"]
+        base_manifest = extension_path
     checkout, handoff, build = (p.resolve() for p in (args.checkout, args.handoff, args.build))
     archive = HERE/relative(spec["archive"])
     require(file_key(archive) == spec["archiveSHA256"], "Finite certificate archive digest mismatch")
@@ -164,6 +171,9 @@ def main():
             "compiled":sum(x["state"]=="compiled" for x in results),
             "cached":sum(x["state"]!="compiled" for x in results)}
     (build/"band-verification.json").write_text(json.dumps(result,indent=2)+"\n")
+    if args.transfer_test:
+        print(f"Verified {spec['entry']} on ten consecutive third dimensions.",flush=True)
+        return
     width = "four" if args.fourth_slice else "three"
     print(f"Verified the exact generic rank across the {width}-slice band.",flush=True)
 

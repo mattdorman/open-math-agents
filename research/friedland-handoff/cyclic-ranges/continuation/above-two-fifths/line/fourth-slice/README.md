@@ -12,6 +12,8 @@ The three exceptional progressions have `b = 120t+270+e`, with `e = 0, 1, 2`. Th
 
 The full packets on those progressions have intercepts 198, 199, and 200 in the relation `b = 24h+K`. The published construction already handles 198. The unit grid handles 199. For 200, the large-height construction uses 26 tiles and a square with eight extra coordinates. A separate interpolation argument supplies that square at every remaining odd parameter. [Intercept 199](FourthFull199.lean) · [Odd square](FourthEightSquare.lean) · [Intercept 200](FourthFull200.lean)
 
+On one progression the residual construction extends two offsets farther and proves one rank for ten consecutive third dimensions. [Proof and replay](transfer/README.md)
+
 ## Reproduce The Proof
 
 Use the prepared `formal-conjectures` checkout and Lean 4.33.1 described in the [base replay instructions](../README.md). From the directory containing the existing `replay.py`, run the same command with `--fourth-slice`.

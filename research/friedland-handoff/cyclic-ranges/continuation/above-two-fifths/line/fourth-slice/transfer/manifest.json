@@ -1,0 +1,63 @@
+{
+  "baseEntry": "FriedlandFourSliceBand.band",
+  "baseManifestSHA256": "d4781d7d77513723216230526164f64b5a4e9941c7ff4b09f2004d903f370abf",
+  "entry": "FriedlandThinSlack.plateau",
+  "modules": [
+    {
+      "name": "ResidualRoomTransfer",
+      "sourceSHA256": "80e1f546326fb74287f6c3a00fd65fa651025899272836b903b69535c8e3107d",
+      "objectSHA256": "44d039fc9f834e28d1d263a231c73da12777879efb248bb92187b4b003fffdd1",
+      "bytes": 5676,
+      "imports": [
+        "FourthResidualGeometry"
+      ],
+      "audits": [
+        "FriedlandTransferRoom.room_identity",
+        "FriedlandTransferRoom.grid",
+        "FriedlandTransferRoom.of_remainders",
+        "FriedlandTransferRoom.of_bounded_loss",
+        "FriedlandTransferRoom.eventually_partial"
+      ],
+      "surface": "release",
+      "path": "fourth-slice/transfer/ResidualRoomTransfer.lean"
+    },
+    {
+      "name": "TransferFull204",
+      "sourceSHA256": "18ae944cec15b65f1ac27435202246cac8bde7ba51eddcc213ac6c38a55857ff",
+      "objectSHA256": "e4e2b90c68767a6228b3147c52c1147af3d4460a1db97f7a543fd69c43cc5a31",
+      "bytes": 1854,
+      "imports": [
+        "FriedlandRaisedGrid",
+        "FriedlandCorrectionCap"
+      ],
+      "audits": [
+        "FriedlandTransferFull.full204",
+        "FriedlandTransferFull.stress_packet"
+      ],
+      "surface": "release",
+      "path": "fourth-slice/transfer/TransferFull204.lean"
+    },
+    {
+      "name": "FriedlandThinSlack",
+      "sourceSHA256": "dcd16e43357e86223c4a4b0397cde9085cba20f414c14e33a31ef92c4b1271e3",
+      "objectSHA256": "70dfef1b455de41cb024fbab49e3261f8f6ea75ca765e059668c5a15afad2379",
+      "bytes": 4436,
+      "imports": [
+        "ResidualRoomTransfer",
+        "TransferFull204",
+        "FourthPackets"
+      ],
+      "audits": [
+        "FriedlandThinSlack.offset",
+        "FriedlandThinSlack.count",
+        "FriedlandThinSlack.surplus",
+        "FriedlandThinSlack.old_grid_limit",
+        "FriedlandThinSlack.residual",
+        "FriedlandThinSlack.rank",
+        "FriedlandThinSlack.plateau"
+      ],
+      "surface": "release",
+      "path": "fourth-slice/transfer/FriedlandThinSlack.lean"
+    }
+  ]
+}

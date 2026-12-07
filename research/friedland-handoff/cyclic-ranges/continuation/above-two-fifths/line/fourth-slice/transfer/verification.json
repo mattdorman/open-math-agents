@@ -1,0 +1,110 @@
+{
+  "entry": "FriedlandThinSlack.plateau",
+  "baseCommit": "2974e5d7195fa0748277a1b30377f09e5d7b45f1",
+  "baseManifestSHA256": "d4781d7d77513723216230526164f64b5a4e9941c7ff4b09f2004d903f370abf",
+  "extensionManifestSHA256": "6ef9833978def2c7584d3a2fd9cb3f362e6353785889146f8d6b016e9fd0312b",
+  "compiler": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checkedUTC": "2026-12-07T03:10:01.932660+00:00",
+  "sourceDigestsVerified": 224,
+  "prerequisiteObjectsDigestVerified": 221,
+  "extensionModulesRecompiled": 3,
+  "allObjectsMatched": true,
+  "warningsAsErrors": true,
+  "workers": 1,
+  "modules": [
+    {
+      "name": "ResidualRoomTransfer",
+      "state": "compiled",
+      "objectSHA256": "44d039fc9f834e28d1d263a231c73da12777879efb248bb92187b4b003fffdd1",
+      "sourceSHA256": "80e1f546326fb74287f6c3a00fd65fa651025899272836b903b69535c8e3107d",
+      "seconds": 5.71,
+      "axioms": {
+        "FriedlandTransferRoom.room_identity": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FriedlandTransferRoom.grid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTransferRoom.of_remainders": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTransferRoom.of_bounded_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTransferRoom.eventually_partial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "TransferFull204",
+      "state": "compiled",
+      "objectSHA256": "e4e2b90c68767a6228b3147c52c1147af3d4460a1db97f7a543fd69c43cc5a31",
+      "sourceSHA256": "18ae944cec15b65f1ac27435202246cac8bde7ba51eddcc213ac6c38a55857ff",
+      "seconds": 5.83,
+      "axioms": {
+        "FriedlandTransferFull.full204": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTransferFull.stress_packet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandThinSlack",
+      "state": "compiled",
+      "objectSHA256": "70dfef1b455de41cb024fbab49e3261f8f6ea75ca765e059668c5a15afad2379",
+      "sourceSHA256": "dcd16e43357e86223c4a4b0397cde9085cba20f414c14e33a31ef92c4b1271e3",
+      "seconds": 6.26,
+      "axioms": {
+        "FriedlandThinSlack.offset": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FriedlandThinSlack.count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThinSlack.surplus": [
+          "propext"
+        ],
+        "FriedlandThinSlack.old_grid_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThinSlack.residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThinSlack.rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandThinSlack.plateau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}
