@@ -412,6 +412,10 @@ The certificate directly queries 931 of the 969 seed triangles. Thirty-five furt
 
 The same thirteen integer opposite points work at all eight corners. Each example has three nonexempt crossings on three distinct opposite points. Neither side contains a heptagon on its own, and a single mixed seven is convex in all eight examples. Lean verifies the 23,240 geometric clauses and 80,497 deductions, and the independent replay reconstructs the full proof. [Mixed control](SeedFamilyMixedExample.lean) · [Pure-side exclusions](SeedFamilyPureExclusion.lean) · [Exact replay](check_seed_family_ranked.py)
 
+### Adding a real nine-point determinant obstruction to the sign search
+
+For nine named points, at least one of the nine specified determinant-product sign equalities fails. One marker per equality encodes that alternative. Lean verifies the projected clauses and extends a real orientation assignment across any number of these blocks, preserving the previous clauses. The first abstract stationary table found under a two-endpoint bound is excluded by a 34-literal clause and a 69-row instance. A later table passes 384 such tests and is eliminated by the eleven-label balanced comparison proof. [Parity encoding](NineParityGadget.lean) · [Physical interpretation](NineParityPhysical.lean) · [Concrete cut](NineParityExample.lean) · [Replay](check_nine_parity.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -613,6 +617,7 @@ python3 "$research_dir/check_full_observer_columns.py"
 python3 "$research_dir/check_packed_rup.py"
 python3 "$research_dir/check_deleted_flank_eight.py" --rebuild
 python3 "$research_dir/check_seed_family_ranked.py" --rebuild
+python3 "$research_dir/check_nine_parity.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
