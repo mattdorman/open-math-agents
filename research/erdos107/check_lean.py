@@ -417,9 +417,16 @@ MODULES = (
     'TwoPointPolygon',
     'PolygonWindowFrontier',
     'PolygonExtensionSearch',
+    'OrdinarySourceQuarters',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+
+
+def fresh_imports(modules, build):
+    """Load large numerical objects first during the joint native readback."""
+    ordered = sorted(modules, key=lambda name: (build / (name + '.olean')).stat().st_size, reverse=True)
+    return ''.join('import '+name+'\n' for name in ordered)
 
 
 def check(arguments, directory, environment, source=None):
@@ -493,7 +500,7 @@ def main():
             declarations = check(['-o', str(target), module + '.lean'], directory, environment)
             expected.update(declarations)
             print(f'{module}: {len(declarations)} declarations', flush=True)
-        imports = ''.join(f'import {module}\n' for module in MODULES)
+        imports = fresh_imports(MODULES, Path(temp))
         body = '/-! Independent readback of the declared research results. -/\n'
         body += ''.join(f'#print axioms {name}\n' for name in sorted(expected))
         if check(['--stdin'], temp, environment, imports + body) != expected:

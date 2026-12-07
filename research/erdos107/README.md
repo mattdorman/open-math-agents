@@ -500,6 +500,10 @@ Suppose the r vertices come from m flanks sorted at A. For any finite family of 
 
 The integer replay compares the rectangle tests to convex hulls in 32,629 extensions of different sizes. Nine flanks on a concave parabola attain all the maximal-rectangle counts from nine down to one. Nine flanks of the critical drawing give eight, seven, two and then zero rectangles as the required chain grows. [Exact replay](check_polygon_extension_frontier.py)
 
+### Independent checking of large geometric sources
+
+A balanced geometric clause list can be checked in four separate Lean modules. The join verifies that their formulas and rule lists give exactly the original input. The packed refutations also share an independent integer replay: it checks every unit-propagation hint and can compare each retained deduction with a fresh run of the pinned solver. The published 318-step control exercises this reader across four parts, including a mathematically incorrect but structurally well-formed hint. [Kernel block assembly](OrdinarySourceQuarters.lean) · [Independent replay and regeneration](packed_rup_replay.py) · [Positive and damaged controls](check_packed_rup.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.

@@ -12,6 +12,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from packed_rup import MAGIC, additions, pack, pack_file, unpack_file
+from packed_rup_replay import check_packed_proof
 
 
 def rejects(action):
@@ -28,6 +29,10 @@ def verify_python(folder, reference):
     real = folder/'prior.rup'
     parts, _, steps = pack_file(reference, real, chunk_bytes=4000)
     assert len(parts) == 4 and steps == 318
+    lines = data['cnf'].splitlines()
+    records = [[int(value) for value in line.split()] for line in lines[1:] if line.strip()]
+    assert len(records) == int(lines[0].split()[-1]) and all(r[-1] == 0 for r in records)
+    assert check_packed_proof([r[:-1] for r in records], real) == steps
     text = folder/'replayed.lrat'
     unpack_file(real, text)
     assert text.read_bytes() == original.encode()
@@ -54,6 +59,13 @@ def verify_python(folder, reference):
     # A well-encoded, in-range hint sequence can still be mathematically wrong.
     pack(['3 0 1 1 0'], folder/'invalid-hint.rup',2)
     assert list(additions(folder/'invalid-hint.rup')) == [(3, [], [1,1])]
+    assert check_packed_proof([[1], [-1]], good) == 1
+    try:
+        check_packed_proof([[1], [-1]], folder/'invalid-hint.rup')
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('invalid unit deduction was accepted')
     (folder/'reordered.rup').write_bytes(parts[1].read_bytes())
     saved = parts[1].read_bytes()
     parts[1].unlink()
