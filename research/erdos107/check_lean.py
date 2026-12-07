@@ -329,6 +329,22 @@ MODULES = (
     'FullObserverColumns',
     'FullObserverColumnWalls',
     'PackedRup',
+    'ExteriorSecantExtension',
+    'DeletedFlankSupport',
+    'DeletedFlankLabels',
+    'DeletedFlankCrossings',
+    'DeletedFlankTransport',
+    'DeletedFlankMask',
+    'DeletedFlankExample',
+    'DeletedFlankAddBack',
+    'MaskedTwoCrossing',
+    'DeletedRankedData',
+    'DeletedRankedRefutation',
+    'DeletedRankedRows',
+    'DeletedRankedAudit',
+    'DeletedRankedMatch',
+    'DeletedRankedKernel',
+    'DeletedRankedResult',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

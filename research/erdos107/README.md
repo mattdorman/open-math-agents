@@ -396,6 +396,14 @@ Two exact 33-point walls attain all 34 and all 51 crossings allowed with two and
 
 Large refutations use consecutive deduction identifiers. The packed format omits those identifiers and stores signed changes in the antecedent indices as variable-length integers. Each part declares its place in the chain. The reader checks the source projections, every unit-propagation deduction and the closing empty clause in Lean. A test round-trips a previously published proof through four parts and checks that malformed traces are rejected. [Lean reader](PackedRup.lean) · [Independent packer and replay](check_packed_rup.py)
 
+### A stationary seven on 31 points after removing an entire flank
+
+Delete flank 8 and keep the induced order type of the two anchors and sixteen other flanks. Place thirteen points across the anchor line, with all 31 in general position. If at most two segments cross outside the eleven specified opposite-rank pairs, these 31 points contain a convex seven with an opposite vertex. The proof chooses one witness entirely on the retained labels. Both the deleted flank and an external moving point may be placed arbitrarily afterward. In the original numbering the count can discard all thirteen incidences of flank 8 together with the eleven previous exemptions. [31-point and Euclidean theorems](DeletedRankedResult.lean) · [Two-label support proof](DeletedFlankSupport.lean)
+
+Every geometric source omits both spare labels. The source has 18,563 geometric clauses, followed by 1,948 crossing clauses, and 67,510 verified deductions. The existence of a generic spare flank and mover lets the certificate apply to the original 31 points with no completion hypothesis. [Geometric extension](ExteriorSecantExtension.lean) · [Independent replay](check_deleted_flank_eight.py)
+
+A 31-point integer drawing has ten actual crossings and two counted ones. Its 4,857 stationary heptagons each use at least two opposite vertices. One restoration gives a different single-swap order type with all 78 windows failing. Another places flank 8 on the flank side and creates thirteen more crossings for a total of 23. The latter drawing reverses the angular order of flank 8 with every other flank. The same seven remain convex. [Exact compact example](DeletedFlankExample.lean) · [Unrestricted add-back](DeletedFlankAddBack.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -595,6 +603,7 @@ python3 "$research_dir/check_eleven_bracket.py"
 python3 "$research_dir/check_ten_observer_saturation.py" --rebuild
 python3 "$research_dir/check_full_observer_columns.py"
 python3 "$research_dir/check_packed_rup.py"
+python3 "$research_dir/check_deleted_flank_eight.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
