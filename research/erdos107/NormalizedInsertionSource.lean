@@ -103,16 +103,18 @@ private meta def readData (path : String) (N base : Nat) : CommandElabM (FileDat
   unless clauses.size == rules.length && clauses.size > 0 do throwError "inconsistent geometric rule count"
   return ⟨coords.map (fun p => (p[0]!,p[1]!)),rules.toArray,clauses⟩
 
-/-- Introduce the coordinates, atoms, rule leaves and matching balanced CNF
-from an in-memory regular source block. -/
-meta def emitData {N : Nat} (ns : Name) (base : Nat) (d : FileData N) : MetaM Unit := do
+/-- Introduce an ordinary block with its supplied physical interpretation of SAT variables. -/
+meta def emitDataWithAtoms {N : Nat} (ns : Name) (atoms : Atoms N) (d : FileData N) : MetaM Unit := do
   E107MutationCertificate.addValue (ns ++ `coords) d.coords
-  E107MutationCertificate.addValue (ns ++ `variables)
-    (E107ManyWedgeCertificate.atomTable (E107ManyWedgeCertificate.inputTriples N base))
+  E107MutationCertificate.addValue (ns ++ `variables) atoms
   let f := Mathlib.Tactic.Sat.buildConj d.clauses 0 d.clauses.size
   addDecl <| .defnDecl {name:=ns ++ `formula,levelParams:=[],type:=mkConst ``Sat.Fmla,value:=f,hints:=.regular 0,safety:=.safe}
   let data ← ruleData ns d.rules 0 d.rules.size
   addDecl <| .defnDecl {name:=ns ++ `rules,levelParams:=[],type:=(← inferType data),value:=data,hints:=.regular 0,safety:=.safe}
+
+/-- Introduce the standard table grouped by the number of inserted vertices. -/
+meta def emitData {N : Nat} (ns : Name) (base : Nat) (d : FileData N) : MetaM Unit :=
+  emitDataWithAtoms ns (E107ManyWedgeCertificate.atomTable (E107ManyWedgeCertificate.inputTriples N base)) d
 
 /-- Kernel-check a previously introduced regular block against a substitution. -/
 meta def emitChecks {N : Nat} (ns : Name) (base : Nat) (d : FileData N) (σ : Expr) : MetaM Unit := do

@@ -442,6 +442,10 @@ Free fourteen specified flank-only triangle signs and keep the other stationary 
 
 Nine explicit determinant incompatibilities restrict the 16,384 binary words. In the order of the fourteen labels in the formal statement, the allowed combinations are independent sets of a graph consisting of paths on four, three and five vertices plus two isolated vertices. This leaves 2,080 words passing those tests. In any drawing avoiding a seed heptagon the five repair bits vanish. The remaining graph consists of two three-vertex paths and three isolated vertices, giving at most 200 labeled seed signatures. Eight of those appeared in the first mutation cube. The difference of 192 records the coverage of that earlier theorem. [Geometric incompatibilities](SeedGuardCompatibility.lean) · [Exact counts](SeedGuardCandidates.lean) · [Reduction from real points](SeedGuardReduction.lean)
 
+### Retaining variable stationary turns inside the geometric clauses
+
+Nine stationary triangle orientations can occupy unused positions of the 4,316-variable sign table. The positions previously indexed triangles containing the spare label 19. No physical source uses that label, and all 221 anchor comparisons keep their original indices. The other known seed orientations and the opposite-point angular order still simplify their respective literals. Lean proves that an actual drawing supplies a compatible valuation, including both signs at each freely varying triangle. A cyclic source must contain a genuine opposite point as well as omit the spare label. [Physical sign table](GuardedSeedProjection.lean) · [Source interpretation](GuardedStationaryPrefix.lean) · [Geometric implication](GuardedSeedPhysical.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
