@@ -366,6 +366,12 @@ The geometric proof uses 21,410 radial orientation constraints, 3,422 candidate 
 
 Two real walls share 31 stationary points and the same mover. Each has seven crossing segments, three counted and four exempt. All 78 window tests fail and neither anchored side contains a heptagon. The independent replay recovers a stationary heptagon from the certificate in each drawing. The two walls also share the explicit convex cycle on labels 28, 1, 15, 16, 20, 26 and 27. [Boundary controls](check_three_crossing_exceptions.py)
 
+### Counting the opposite points that see crossings
+
+Group the 221 open flank-to-opposite segments by their thirteen opposite endpoints. Seventeen crossings at the same endpoint contribute one to this count. The Boolean counter has thirteen marker variables. Two clauses per segment mark its endpoint whenever its anchor signs differ, and one clause per group of $(t+1)$ markers excludes groups that are too large. Lean proves both that every admissible physical assignment extends over the counter and that every satisfying assignment has at most  $t$ active endpoints. The two- and three-endpoint bounds use 728 and 1,157 clauses respectively. [Counter](GroupedObserverCounter.lean) · [Physical endpoints](GroupedObserverInsertion.lean)
+
+Sorting the opposite rays preserves the number of distinct active endpoints. The count also stays fixed when the external point moves. There are at most seventeen times as many crossing segments as active endpoints, with equality precisely when every active endpoint crosses all seventeen flanks. [Sorting, sharp counting and wall transfer](GroupedObserverWall.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
