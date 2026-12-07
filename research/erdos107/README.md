@@ -372,6 +372,12 @@ Group the 221 open flank-to-opposite segments by their thirteen opposite endpoin
 
 Sorting the opposite rays preserves the number of distinct active endpoints. The count also stays fixed when the external point moves. There are at most seventeen times as many crossing segments as active endpoints, with equality precisely when every active endpoint crosses all seventeen flanks. [Sorting, sharp counting and wall transfer](GroupedObserverWall.lean)
 
+### A nonrealizable eleven-point restriction in the stationary search
+
+An abstract stationary table with sixteen crossing pairs on two old endpoints avoids every convex seven and passes 384 nine-label determinant-product tests used in the search. Eleven of its labels nevertheless give an impossible system. Thirty strict comparisons between products of triangle determinants have the same sixty absolute factors on either side after multiplication. A real drawing would make the product strictly smaller than itself. The balanced-product theorem applies to every finite collection of such comparisons. [General product argument](BalancedBracketRows.lean) · [Eleven-label obstruction](ElevenBracketObstruction.lean)
+
+The exact replay verifies the sign table, the earlier tests and the contradiction. After deleting each of the eleven labels, explicit integer potentials satisfy every remaining product inequality of this form. The eleven-label obstruction is deletion-minimal for this test. [Data and replay](check_eleven_bracket.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -567,6 +573,7 @@ python3 "$research_dir/check_row_column.py"
 python3 "$research_dir/check_stationary_crossing_exceptions.py"
 python3 "$research_dir/check_crossing_capacity_walls.py"
 python3 "$research_dir/check_stationary_three_ranked.py" --rebuild
+python3 "$research_dir/check_eleven_bracket.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
