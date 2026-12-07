@@ -21,6 +21,8 @@ width 4,825, the rank is 43,224 with 41,564 slices and 43,225 with
 41,565 slices. Friedland’s conjecture for arbitrary tensor formats remains
 open. [First raised level](FriedlandThreeSliceBand.lean#L28) · [Second raised level](FriedlandThreeSliceBand.lean#L33) · [Three-slice theorem](FriedlandThreeSliceBand.lean#L39) · [All raised widths](FriedlandThreeSliceBand.lean#L52)
 
+The December 6 continuation extends this theorem through `T(b)+3` at every critical width. [Four-slice result and replay](fourth-slice/README.md)
+
 ## The Final Step
 
 The earlier donor constructions settle 114 first-level classes. The six

@@ -1,4 +1,4 @@
-"""Verify and replay the three-slice Friedland band with pinned Lean and mathlib."""
+"""Verify and replay the Friedland band with pinned Lean and mathlib."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
@@ -59,8 +59,16 @@ def main():
     parser.add_argument("--cache", type=Path, help="Optional flat cache of already checked objects, validated by digest")
     parser.add_argument("--recheck", action="append", default=[], help="Compile this module even if its audited object is cached")
     parser.add_argument("--sources-only", action="store_true", help="Audit every source file, without invoking Lean")
+    parser.add_argument("--fourth-slice", action="store_true", help="Also verify the fourth slice and combined band")
     args = parser.parse_args()
-    spec = json.loads((HERE/"manifest.json").read_text())
+    base_manifest = HERE/"manifest.json"
+    spec = json.loads(base_manifest.read_text())
+    if args.fourth_slice:
+        extension = json.loads((HERE/"fourth-slice"/"manifest.json").read_text())
+        require(file_key(base_manifest) == extension["baseManifestSHA256"], "Fourth-slice base manifest mismatch")
+        require(spec["entry"] == extension["baseEntry"], "Fourth-slice base theorem mismatch")
+        spec["modules"].extend(extension["modules"])
+        spec["entry"] = extension["entry"]
     checkout, handoff, build = (p.resolve() for p in (args.checkout, args.handoff, args.build))
     archive = HERE/relative(spec["archive"])
     require(file_key(archive) == spec["archiveSHA256"], "Finite certificate archive digest mismatch")
@@ -156,7 +164,8 @@ def main():
             "compiled":sum(x["state"]=="compiled" for x in results),
             "cached":sum(x["state"]!="compiled" for x in results)}
     (build/"band-verification.json").write_text(json.dumps(result,indent=2)+"\n")
-    print("Verified the exact generic rank across the three-slice band.",flush=True)
+    width = "four" if args.fourth_slice else "three"
+    print(f"Verified the exact generic rank across the {width}-slice band.",flush=True)
 
 
 if __name__=="__main__":
