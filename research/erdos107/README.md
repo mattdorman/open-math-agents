@@ -486,6 +486,12 @@ Every old point's crossing set is the intersection of a near prefix and a far su
 
 Two disjoint supported old fours give a sufficient total of **150** crossings, and three give **114**. A fractional perfect cover of all thirteen old points by supported fours gives **105**. Double counting gives the general inequality 4C ≤ 13q when every supported four has cap q and C counts all crossings in an avoiding wall. [Weighted and disjoint covers](CrossingPacking.lean) · [Geometric specializations](WindowWallThreshold.lean)
 
+### Covering opposite points with the four pentagons
+
+For a specified disappearing heptagon, its four old vertices have disjoint sets of successful pentagon windows if there is no stationary repair of the prescribed kind. Thus k of the windows together can contain at most 9+k of the thirteen old points in such a configuration. Eleven in one, twelve in two, or thirteen in three force an explicit stationary seven. The four common labels with the disappearing heptagon are the two anchors and the two selected old points. [Lost-core overlap and coverage](LostCoreFronts.lean)
+
+Four exact 33-point controls attain the sufficient crossing totals 186, 150, 114 and 105. The first has a unique supported old four, loses one heptagon, gains none and preserves 28,469 stationary heptagons. The next two admit respectively two and three disjoint supported fours. The final control admits a fractional perfect cover. Every control has a heptagon-free anchored seed side and a heptagon-free anchored old side. Each also meets an earlier local forcing condition. These examples witness the stated totals; the minimum sufficient totals in the plane remain open. [Reconstruction and hull replay](check_window_crossing_threshold.py) · [Boundary-count drawings](window_crossing_threshold.json)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -698,6 +704,7 @@ python3 "$research_dir/check_supporting_chord_moves.py"
 python3 "$research_dir/check_residual_pentagon_frontier.py"
 python3 "$research_dir/check_residual_pentagons.py"
 python3 "$research_dir/check_window_incidence_bound.py"
+python3 "$research_dir/check_window_crossing_threshold.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
