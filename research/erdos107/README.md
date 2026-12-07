@@ -466,6 +466,12 @@ For each of the 48 remaining seed profiles, fix any two opposite points in gener
 
 Write the pentagon in positive order as A,B,U,V,W. For opposite points X,Y the extended order A,X,Y,B,U,V,W is convex with positive turns precisely when the four determinants AXY, XYB, AXW and YBU are positive. Exchanging X and Y covers the other order. A quartet area identity recovers the cyclic order from neighboring rays whenever the original seven points are convex and in general position. [Four-turn extension](OppositePentagonPair.lean) · [Order from convexity](ConvexRayNeighbors.lean)
 
+### Opposite-point rectangles and their limits
+
+Choose coordinates that send the anchors to A=(0,0) and B=(1,0). For an opposite point P let s(P)=−Pₓ/Pᵧ and t(P)=(1−Pₓ)/Pᵧ. The frontier pentagon A,B,U,V,W defines the rectangle s>s(W), t<t(U). Two points in this rectangle complete the pentagon exactly when they increase together in the two coordinates, in either pair order. Otherwise one lies inside the triangle formed by A, B and the other point. For arbitrary anchors and any number of opposite points, avoiding all stationary sevens of this form is equivalent to having an antichain in each of the four rectangles. [Rectangle and triangle equivalences](PentagonRectangle.lean) · [Arbitrary chords and populations](ResidualPentagonRectangles.lean)
+
+Each of the four tests can succeed alone. For every test one explicit placement of thirteen points makes exactly one pair work in every one of the 48 integer seeds. A second placement makes all 78 pairs work in all four windows; every one of its 221 cross-side segments meets the chord. A placement with nested anchor triangles reaches fourteen flanks from each of its thirteen points and evades every window. Its ordinary wall at the reference profile has 27,596 stationary sevens and no post-move seven containing both anchors. A separate wall with zero crossings loses 147 heptagons and gains none while also evading all four tests. [Exact comparison with convex hulls](check_residual_pentagons.py) · [Nested placement](nested_pentagon_wall.json)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -676,6 +682,7 @@ python3 "$research_dir/check_guarded_seed_realizations.py"
 python3 "$research_dir/check_guarded_chord_hexagons.py"
 python3 "$research_dir/check_supporting_chord_moves.py"
 python3 "$research_dir/check_residual_pentagon_frontier.py"
+python3 "$research_dir/check_residual_pentagons.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
