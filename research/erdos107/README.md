@@ -446,6 +446,12 @@ Nine explicit determinant incompatibilities restrict the 16,384 binary words. In
 
 Nine stationary triangle orientations can occupy unused positions of the 4,316-variable sign table. The positions previously indexed triangles containing the spare label 19. No physical source uses that label, and all 221 anchor comparisons keep their original indices. The other known seed orientations and the opposite-point angular order still simplify their respective literals. Lean proves that an actual drawing supplies a compatible valuation, including both signs at each freely varying triangle. A cyclic source must contain a genuine opposite point as well as omit the spare label. [Physical sign table](GuardedSeedProjection.lean) · [Source interpretation](GuardedStationaryPrefix.lean) · [Geometric implication](GuardedSeedPhysical.lean)
 
+### All 200 heptagon-free seed profiles have real representatives
+
+Within the fourteen-sign family, exactly 200 labeled profiles occur without a heptagon on the nineteen seed vertices. Each has integer coordinates and any real drawing with that profile avoids a seed-only seven. A common collection of 1,522 nonconvex quartets rules out all seven-subsets in all 200 profiles. Canonicalizing the complete orientation word from each possible hull root and both handednesses distinguishes all 200 representatives up to relabeling and reflection. [Realizations](GuardedSeedCoordinates.lean) · [Geometric characterization](GuardedSeedAvoidance.lean) · [Independent census](check_guarded_sign_census.py)
+
+The same thirteen opposite points can be appended to every representative. Each 32-point configuration is ordinary, has exactly three nonexempt crossings and contains the same mixed seven on labels 3, 6, 7, 23, 29, 31 and 19 in compact numbering. The given realizations illustrate the boundary. For universal forcing, the positions of the thirteen opposite points must be allowed to vary. [Exact 32-point controls](GuardedSeedExtensions.lean) · [Full integer and isomorphism replay](check_guarded_seed_realizations.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -651,6 +657,8 @@ python3 "$research_dir/check_nine_parity.py"
 python3 "$research_dir/check_seed_secant_wedges.py"
 python3 "$research_dir/check_heptagon_fan.py"
 python3 "$research_dir/check_extremal_seed.py"
+python3 "$research_dir/check_guarded_sign_census.py"
+python3 "$research_dir/check_guarded_seed_realizations.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
