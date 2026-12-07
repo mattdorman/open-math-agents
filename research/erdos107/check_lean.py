@@ -345,6 +345,22 @@ MODULES = (
     'DeletedRankedMatch',
     'DeletedRankedKernel',
     'DeletedRankedResult',
+    'SeedFamilyMasks',
+    'SeedFamilyTransfer',
+    'SeedFamilyCoordinates',
+    'SeedFamilyCube',
+    'SeedFamilyWalls',
+    'SeedFamilyClassification',
+    'SeedFamilyMixedExample',
+    'SeedFamilyPureExclusion',
+    'SeedFamilySourceData',
+    'SeedFamilyOrdinarySources',
+    'SeedFamilySourceAudit',
+    'SeedFamilyRefutation',
+    'SeedFamilySourceMatch',
+    'SeedFamilyKernelResult',
+    'SeedFamilyExact',
+    'SeedFamilyStationaryResult',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}

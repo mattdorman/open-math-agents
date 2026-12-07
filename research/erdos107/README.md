@@ -404,6 +404,14 @@ Every geometric source omits both spare labels. The source has 18,563 geometric 
 
 A 31-point integer drawing has ten actual crossings and two counted ones. Its 4,857 stationary heptagons each use at least two opposite vertices. One restoration gives a different single-swap order type with all 78 windows failing. Another places flank 8 on the flank side and creates thirteen more crossings for a total of 23. The latter drawing reverses the angular order of flank 8 with every other flank. The same seven remain convex. [Exact compact example](DeletedFlankExample.lean) · [Unrestricted add-back](DeletedFlankAddBack.lean)
 
+### One stationary proof for eight different seed order types
+
+On the nineteen seed vertices, keep the orientations of every triangle except (2,7,8), (4,6,12) and (8,9,18). For thirteen arbitrary opposite points in general position, at most three crossings outside the eleven ranked exceptions force a stationary convex heptagon containing an opposite point. All eight choices of the three signs are realized. The eight order types remain distinct under relabeling and reflection. [Planar theorem](SeedFamilyStationaryResult.lean) · [Classification](SeedFamilyClassification.lean)
+
+The certificate directly queries 931 of the 969 seed triangles. Thirty-five further signs are forced by determinant identities. Its fixed premises are equivalent to the resulting 966 signs, and each of the remaining three may vary independently. In an explicit rectangular family one horizontal displacement changes the first of three signs, another horizontal displacement changes the second, and a vertical displacement changes the third. Thus the proof covers entire order types, including all the ordinary regions in this family. [Exact source closure](SeedFamilyExact.lean) · [Realizations and inequivalence](SeedFamilyCube.lean) · [Wall positions](SeedFamilyWalls.lean)
+
+The same thirteen integer opposite points work at all eight corners. Each example has three nonexempt crossings on three distinct opposite points. Neither side contains a heptagon on its own, and a single mixed seven is convex in all eight examples. Lean verifies the 23,240 geometric clauses and 80,497 deductions, and the independent replay reconstructs the full proof. [Mixed control](SeedFamilyMixedExample.lean) · [Pure-side exclusions](SeedFamilyPureExclusion.lean) · [Exact replay](check_seed_family_ranked.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -604,6 +612,7 @@ python3 "$research_dir/check_ten_observer_saturation.py" --rebuild
 python3 "$research_dir/check_full_observer_columns.py"
 python3 "$research_dir/check_packed_rup.py"
 python3 "$research_dir/check_deleted_flank_eight.py" --rebuild
+python3 "$research_dir/check_seed_family_ranked.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
