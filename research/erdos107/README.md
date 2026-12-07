@@ -416,6 +416,12 @@ The same thirteen integer opposite points work at all eight corners. Each exampl
 
 For nine named points, at least one of the nine specified determinant-product sign equalities fails. One marker per equality encodes that alternative. Lean verifies the projected clauses and extends a real orientation assignment across any number of these blocks, preserving the previous clauses. The first abstract stationary table found under a two-endpoint bound is excluded by a 34-literal clause and a 69-row instance. A later table passes 384 such tests and is eliminated by the eleven-label balanced comparison proof. [Parity encoding](NineParityGadget.lean) · [Physical interpretation](NineParityPhysical.lean) · [Concrete cut](NineParityExample.lean) · [Replay](check_nine_parity.py)
 
+### Where one opposite point can go for the reference coordinates
+
+For the literal nineteen reference points, the 169 nonhorizontal secants have one fixed order across the opposite half-plane. The remaining flank secant, through 12 and 13, is parallel to the anchor chord and has a fixed sign there. Every one of the 170 open regions occurs. Exact enumeration finds 57 in which adding one point leaves the seed without a convex seven. The Lean proof also gives a three-sign exclusion when two opposite points lie on specified sides of two ordered secants. [Secant order and two-point restriction](SeedSecantWedges.lean) · [Coordinate-specific replay](check_seed_secant_wedges.py)
+
+These restrictions use the coordinates of the reference seed. A stationary sign table with no convex seven passes the applicable 285,402 two-observer clauses. The geometric realizability of that table remains a separate question.
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -618,6 +624,7 @@ python3 "$research_dir/check_packed_rup.py"
 python3 "$research_dir/check_deleted_flank_eight.py" --rebuild
 python3 "$research_dir/check_seed_family_ranked.py" --rebuild
 python3 "$research_dir/check_nine_parity.py"
+python3 "$research_dir/check_seed_secant_wedges.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
