@@ -392,6 +392,10 @@ The nineteen stationary vertices have 969 unordered triples. The two-crossing ce
 
 Two exact 33-point walls attain all 34 and all 51 crossings allowed with two and three active opposite points. In both walls every flanking window fails, neither anchored side contains a seven, and adding any one old point to the seed still leaves it without a seven. The two walls share 31 stationary points and the mover. The 51-crossing wall loses 41 heptagons, creates none, and retains 1,349 stationary ones. Every stationary survivor uses at least two of the three active old points. [Physical crossing sets](FullObserverColumns.lean) · [Registered walls](FullObserverColumnWalls.lean) · [Exact replay](check_full_observer_columns.py)
 
+### Compact certificate replay
+
+Large refutations use consecutive deduction identifiers. The packed format omits those identifiers and stores signed changes in the antecedent indices as variable-length integers. Each part declares its place in the chain. The reader checks the source projections, every unit-propagation deduction and the closing empty clause in Lean. A test round-trips a previously published proof through four parts and checks that malformed traces are rejected. [Lean reader](PackedRup.lean) · [Independent packer and replay](check_packed_rup.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -590,6 +594,7 @@ python3 "$research_dir/check_stationary_three_ranked.py" --rebuild
 python3 "$research_dir/check_eleven_bracket.py"
 python3 "$research_dir/check_ten_observer_saturation.py" --rebuild
 python3 "$research_dir/check_full_observer_columns.py"
+python3 "$research_dir/check_packed_rup.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
