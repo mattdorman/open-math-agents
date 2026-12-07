@@ -422,6 +422,12 @@ For the literal nineteen reference points, the 169 nonhorizontal secants have on
 
 These restrictions use the coordinates of the reference seed. A stationary sign table with no convex seven passes the applicable 285,402 two-observer clauses. The geometric realizability of that table remains a separate question.
 
+### Thirteen triangle signs can certify a convex heptagon
+
+For seven real points in general position, a single conjunction of thirteen prescribed positive triangle signs forces all 35 turns of the intended convex cyclic order. The five tests on the first directed edge and four successive ray comparisons establish its angular order. Four consecutive inner turns then propagate to all the remaining triangles. For a prescribed convex order of $n$ points, the same argument uses $(3n-8)$ signs for $n\ge3$. [Heptagon proof](HeptagonFan.lean) · [General fan](PolygonFan.lean)
+
+Thirteen is minimal for this kind of test. For every choice of at most twelve increasing triples, the kernel proves there is an ordinary real nonconvex seven-point drawing that passes them. Diagonal exchanges give 259 distinct valid thirteen-test sets. Lean checks all 259, and an independent integer enumeration exhausts the thirteen-test supports using the supplied drawings. The number 259 also occurs in the established enumeration of maximal weakly separated collections for Gr(3,7). [Minimality](HeptagonFanMinimum.lean) · [Checked catalogue](HeptagonFanCatalogue.lean) · [Exact replay](check_heptagon_fan.py) · [Early’s enumeration](https://files-www.mis.mpg.de/mpi-typo3/events-files/slides_719.pdf#page=38)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -625,6 +631,7 @@ python3 "$research_dir/check_deleted_flank_eight.py" --rebuild
 python3 "$research_dir/check_seed_family_ranked.py" --rebuild
 python3 "$research_dir/check_nine_parity.py"
 python3 "$research_dir/check_seed_secant_wedges.py"
+python3 "$research_dir/check_heptagon_fan.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
