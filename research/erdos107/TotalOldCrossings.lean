@@ -141,10 +141,9 @@ def fourHits {m : ℕ} (c a : Fin m) (D : Fin m → Fin m → Fin m → ℝ) (r 
     (Z : Fin 4 ↪ Fin m) : Finset (Fin 4) := by
   classical exact univ.filter fun j => Reaches D c a r (Z j)
 
-/-- Every anchored old hexagon supplies a budget of 34 incidences when a
-flip has neither a survivor nor a replacement. The same budget applies to
-each choice of four, so overlapping choices can be combined. -/
-theorem four_incidence_bound {m : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+/-- On an aligned deletion at most thirteen flanks meet two or more core
+points and at most two meet three. Every flank reaches at most three. -/
+theorem four_row_bounds {m : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
     (order : StrictMono x) (ab : a<b) (bc : b<c) (rise : y b<v)
     (positive : 0<turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c})
     (P : Fin 17 → Fin m) (discard : Fin 17)
@@ -156,7 +155,11 @@ theorem four_incidence_bound {m : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v 
     (zc : ∀ i j, i<j → 0<turn b false (x,y,v) a (Z i) (Z j))
     (hex : Polygon b (x,y,v) (insert a (insert c (univ.map Z))))
     (no : ¬SurvivesOrGains a b c x y v) :
-    ∑ i : Fin 17, (fourHits c a (turn b false (x,y,v)) (P i) Z).card ≤ 34 := by
+    (∀ i, (fourHits c a (turn b false (x,y,v)) (P i) Z).card ≤ 3) ∧
+    (((univ.erase discard).filter fun i =>
+      2 ≤ (fourHits c a (turn b false (x,y,v)) (P i) Z).card)).card ≤ 13 ∧
+    (((univ.erase discard).filter fun i =>
+      3 ≤ (fourHits c a (turn b false (x,y,v)) (P i) Z).card)).card ≤ 2 := by
   classical
   obtain ⟨p,q,wall,signs,old,new⟩ := rational_model order ab bc rise positive single
   let M := (univ.erase b).map p
@@ -248,7 +251,27 @@ theorem four_incidence_bound {m : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v 
     rcases result with ⟨T,_,seven,was,still⟩|gained
     · exact no (Or.inl ⟨T,seven,was,still⟩)
     · exact no (Or.inr gained)
-  exact sum_34 F discard short two three
+  exact ⟨short,two,three⟩
+
+/-- Every anchored old hexagon supplies a budget of 34 incidences when a
+flip has neither a survivor nor a replacement. The same budget applies to
+each choice of four, so overlapping choices can be combined. -/
+theorem four_incidence_bound {m : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v : ℝ}
+    (order : StrictMono x) (ab : a<b) (bc : b<c) (rise : y b<v)
+    (positive : 0<turn b false (x,y,v) a b c) (single : Single b (x,y,v) {a,b,c})
+    (P : Fin 17 → Fin m) (discard : Fin 17)
+    (pb : ∀ i, P i≠b) (above : ∀ i, 0<turn b false (x,y,v) c a (P i))
+    (pa : ∀ i j, i<j → 0<turn b false (x,y,v) c (P i) (P j))
+    (pc : ∀ i j, i≠discard → j≠discard → i<j → 0<turn b false (x,y,v) a (P i) (P j))
+    (Z : Fin 4 ↪ Fin m) (ground : ∀j, Z j∈oldSide a b c (turn b false (x,y,v)))
+    (za : ∀ i j, i<j → 0<turn b false (x,y,v) c (Z i) (Z j))
+    (zc : ∀ i j, i<j → 0<turn b false (x,y,v) a (Z i) (Z j))
+    (hex : Polygon b (x,y,v) (insert a (insert c (univ.map Z))))
+    (no : ¬SurvivesOrGains a b c x y v) :
+    ∑ i : Fin 17, (fourHits c a (turn b false (x,y,v)) (P i) Z).card ≤ 34 := by
+  obtain ⟨short,two,three⟩ := four_row_bounds order ab bc rise positive single P discard pb above pa pc
+    Z ground za zc hex no
+  exact sum_34 _ discard short two three
 
 /-- A heptagon surviving the flip or a newly convex heptagon is forced whenever
 at least 188 of the 221 cross-side segments pass through the open anchor edge.
@@ -291,6 +314,7 @@ theorem total_crossing_bound {m : ℕ} {a b c : Fin m} {x y : Fin m → ℝ} {v 
       ((old S).mp hept))⟩)
 
 #print axioms reaches_middle
+#print axioms four_row_bounds
 #print axioms four_incidence_bound
 #print axioms total_crossing_bound
 end

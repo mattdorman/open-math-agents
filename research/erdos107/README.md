@@ -478,6 +478,14 @@ Suppose a convex set contains the two anchors and a collection of points on the 
 
 Lean checks an ordinary legal 33-point move with 182 crossings at the reference residual seed. All fourteen nonseed points at the post endpoint, including the mover, lie in strictly nested triangles on the anchor chord. A convex seven containing both anchors would use at most one of those fourteen points, hence would contain an anchored six in the seed. This seed has none. The stationary cycle (2,3,5,1,20,21,22) supplies a heptagon at both endpoints. The numerical control also verifies that this particular move loses none. [Set-level obstruction](NestedAnchorObstruction.lean) · [Exact 33-point wall](NestedPentagonWall.lean)
 
+### A 32-incidence budget for a disappearing heptagon
+
+Consider a legal wall with seventeen flanks and thirteen opposite points. Starting with the near angular order, the far order swaps the third and fourth flanks. The four flank triples (2,3,4), (4,6,7), (8,9,10) and (12,13,14), using stationary labels 2 through 18, form positive pentagons with the anchors. These conditions hold across the full fourteen-sign family and can be checked directly on other seeds. If a preexisting heptagon is lost with no survivor or replacement, its four nonmoving, nonanchor vertices form an old convex hexagon with the anchors. Every such supported four receives at most **32 crossings** from the seventeen flanks. The nine other old points account for at most 153. Thus **186 crossings** suffice for a survivor or a replacement. The previous 188-crossing test still applies to its broader single-swap hypotheses. [Actual 33-point wall](WindowWallThreshold.lean) · [Lost core and exact seven labels](LostCorePentagons.lean)
+
+Every old point's crossing set is the intersection of a near prefix and a far suffix. There are 153 distinct sets at the level of these rank constraints. Two members of the same supported four cannot both cross the endpoint flanks of the same pentagon in an avoiding wall. The corresponding finite calculation shows that a total of 33 hits without a full row forces stationary flanks 14 through 18 all to reach the same old triple. The geometry rules this out. Ordered abstract masks attain 32; sharpness for an actual losing wall remains open. [Real crossing masks](CrossingWindowMasks.lean) · [Kernel-checked finite bound](WindowIncidenceBound.lean) · [Independent enumeration](check_window_incidence_bound.py)
+
+Two disjoint supported old fours give a sufficient total of **150** crossings, and three give **114**. A fractional perfect cover of all thirteen old points by supported fours gives **105**. Double counting gives the general inequality 4C ≤ 13q when every supported four has cap q and C counts all crossings in an avoiding wall. [Weighted and disjoint covers](CrossingPacking.lean) · [Geometric specializations](WindowWallThreshold.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -689,6 +697,7 @@ python3 "$research_dir/check_guarded_chord_hexagons.py"
 python3 "$research_dir/check_supporting_chord_moves.py"
 python3 "$research_dir/check_residual_pentagon_frontier.py"
 python3 "$research_dir/check_residual_pentagons.py"
+python3 "$research_dir/check_window_incidence_bound.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
