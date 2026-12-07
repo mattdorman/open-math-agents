@@ -504,6 +504,14 @@ The integer replay compares the rectangle tests to convex hulls in 32,629 extens
 
 A balanced geometric clause list can be checked in four separate Lean modules. The join verifies that their formulas and rule lists give exactly the original input. The packed refutations also share an independent integer replay: it checks every unit-propagation hint and can compare each retained deduction with a fresh run of the pinned solver. The published 318-step control exercises this reader across four parts, including a mathematically incorrect but structurally well-formed hint. [Kernel block assembly](OrdinarySourceQuarters.lean) · [Independent replay and regeneration](packed_rup_replay.py) · [Positive and damaged controls](check_packed_rup.py)
 
+### One heptagon theorem across the fourteen-sign family
+
+Keep the orientations of the nineteen-point seed outside the fourteen listed triangles. Place thirteen arbitrary opposite points in general position with it and sort their rays at anchor 0. Whenever at most three crossings occur among the 210 nonexempt pairs, seven stationary points are convex. This conclusion holds for arbitrary original labels and at every height of an external mover. If a trigger sign changes, the seed supplies a seven itself. Otherwise the conclusion supplies a seven containing an opposite point. [Registered planar and wall theorems](SeedGuardFourteenResult.lean) · [Two geometric alternatives](SeedGuardFourteenTransfer.lean)
+
+In the second case nine seed comparisons can vary. Each has an ordinary SAT column interpreted as its actual orientation. The certificate can still use conditional rows involving those triangles. The kernel checks the complete sign interpretation and 70,011 geometric clauses, followed by 2,386 counting clauses and a 252,961-deduction refutation. This one proof covers every heptagon-free seed profile in the fourteen-sign family, including all 200 inequivalent integer realizations. [Guarded geometric source](GuardedSeedSourceAudit.lean) · [Sorted mixed-witness theorem](GuardedSeedResult.lean) · [Kernel refutation](GuardedSeedRefutation.lean)
+
+An independent verifier reconstructs every signed row, checks the packed proof and regenerates it from the pinned solver. All 200 boundary controls have exactly three counted crossings and realize a mixed convex seven taken directly from the certificate. The unrestricted 33-point bound requires further seed families, crossing patterns and the cases where the mover is essential. [Independent replay](check_guarded_seed_ranked.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -718,6 +726,7 @@ python3 "$research_dir/check_residual_pentagons.py"
 python3 "$research_dir/check_window_incidence_bound.py"
 python3 "$research_dir/check_window_crossing_threshold.py"
 python3 "$research_dir/check_polygon_extension_frontier.py"
+python3 "$research_dir/check_guarded_seed_ranked.py" --rebuild
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```

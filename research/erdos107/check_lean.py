@@ -418,6 +418,19 @@ MODULES = (
     'PolygonWindowFrontier',
     'PolygonExtensionSearch',
     'OrdinarySourceQuarters',
+    'GuardedSeedSourceData',
+    'GuardedSeedQuarterOne',
+    'GuardedSeedQuarterTwo',
+    'GuardedSeedQuarterThree',
+    'GuardedSeedQuarterFour',
+    'GuardedSeedSourceAudit',
+    'GuardedSeedOrdinarySources',
+    'GuardedSeedRefutation',
+    'GuardedSeedRowMatch',
+    'GuardedSeedResult',
+    'SeedGuardFourteenTransfer',
+    'SeedGuardNineTransfer',
+    'SeedGuardFourteenResult',
 )
 AXIOM_REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)")
 PERMITTED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
