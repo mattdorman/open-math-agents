@@ -436,6 +436,12 @@ For another nineteen-vertex seed, an actual 33-point wall with an interior swap 
 
 The coordinate census examines fifty named 32-point avoiding controls, which may repeat an order type. It checks both handednesses and all ordered anchor pairs. Fourteen of the 4,694 oriented 17/13 frames have exactly one adjacent swap. None matches the full reference seed.
 
+### Which seed changes can still require the thirteen opposite points
+
+Free fourteen specified flank-only triangle signs and keep the other stationary signs fixed. Switching any one of (2,3,5), (13,14,15), (14,15,16), (15,16,17) or (16,17,18) already gives a convex seven on the seed itself. A named seven and thirteen orientation comparisons certify each case with all thirteen other mutable signs unrestricted. In particular the previous three mixed signs and these five repair signs can all vary under the ranked three-crossing theorem. [Five pure repairs and the eight-sign result](SeedGuardRepair.lean) · [Reading an actual drawing](SeedGuardReadback.lean)
+
+Nine explicit determinant incompatibilities restrict the 16,384 binary words. In the order of the fourteen labels in the formal statement, the allowed combinations are independent sets of a graph consisting of paths on four, three and five vertices plus two isolated vertices. This leaves 2,080 words passing those tests. In any drawing avoiding a seed heptagon the five repair bits vanish. The remaining graph consists of two three-vertex paths and three isolated vertices, giving at most 200 labeled seed signatures. Eight of those appeared in the first mutation cube. The difference of 192 records the coverage of that earlier theorem. [Geometric incompatibilities](SeedGuardCompatibility.lean) · [Exact counts](SeedGuardCandidates.lean) · [Reduction from real points](SeedGuardReduction.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
