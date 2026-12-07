@@ -460,6 +460,12 @@ Among the 200 heptagon-free seed profiles, 152 support a convex hexagon on the a
 
 The integer replay examines all 476,000 choices of four flanks in the 200 real seed drawings. It counts 48 drawings with no supporting hexagon, 32 with four, 72 with seven and 48 with eleven. Three explicit wall moves activate the three different repairs with ten counted crossings on ten distinct opposite points in each case. [Census](check_guarded_chord_hexagons.py) · [High-crossing controls](check_supporting_chord_moves.py)
 
+### Four windows for stationary heptagons with two opposite points
+
+For each of the 48 remaining seed profiles, fix any two opposite points in general position. A convex seven containing both anchors, exactly these two points and three flanks exists if and only if one of four flank triples works. In increasing flank order these are (2,3,4), (4,6,7), (8,9,10) and (12,13,14). Every other usable anchored pentagon has weaker reach at the two ends of the chord than one of these four. Between 218 and 224 of the 680 flank triples are usable in each of the checked integer seeds. [Four extremal chains](ResidualPentagonFrontier.lean) · [All unordered convex witnesses](ResidualPentagonPairs.lean) · [Integer census](check_residual_pentagon_frontier.py)
+
+Write the pentagon in positive order as A,B,U,V,W. For opposite points X,Y the extended order A,X,Y,B,U,V,W is convex with positive turns precisely when the four determinants AXY, XYB, AXW and YBU are positive. Exchanging X and Y covers the other order. A quartet area identity recovers the cyclic order from neighboring rays whenever the original seven points are convex and in general position. [Four-turn extension](OppositePentagonPair.lean) · [Order from convexity](ConvexRayNeighbors.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -669,6 +675,7 @@ python3 "$research_dir/check_guarded_sign_census.py"
 python3 "$research_dir/check_guarded_seed_realizations.py"
 python3 "$research_dir/check_guarded_chord_hexagons.py"
 python3 "$research_dir/check_supporting_chord_moves.py"
+python3 "$research_dir/check_residual_pentagon_frontier.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
