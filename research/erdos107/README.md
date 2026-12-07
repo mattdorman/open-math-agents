@@ -388,6 +388,10 @@ This settles the extension of the specified 29-point order type by a noncrossing
 
 The nineteen stationary vertices have 969 unordered triples. The two-crossing certificate asks directly for 871 of their signs, and the three-crossing certificate asks for 936. For each certificate, four-point affine identities and five-point determinant identities force all remaining signs. Lean proves that its fixed geometric premises are equivalent to matching the entire signed order type of the seed. Extending these results to a different order type therefore requires a different geometric input. [Closure of signed demands](SeedTurnClosure.lean) · [Two-crossing equivalence](TwoCrossingSeedRigidity.lean) · [Three-crossing equivalence](ThreeCrossingSeedRigidity.lean)
 
+### Two and three active opposite points can see every flank
+
+Two exact 33-point walls attain all 34 and all 51 crossings allowed with two and three active opposite points. In both walls every flanking window fails, neither anchored side contains a seven, and adding any one old point to the seed still leaves it without a seven. The two walls share 31 stationary points and the mover. The 51-crossing wall loses 41 heptagons, creates none, and retains 1,349 stationary ones. Every stationary survivor uses at least two of the three active old points. [Physical crossing sets](FullObserverColumns.lean) · [Registered walls](FullObserverColumnWalls.lean) · [Exact replay](check_full_observer_columns.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -585,6 +589,7 @@ python3 "$research_dir/check_crossing_capacity_walls.py"
 python3 "$research_dir/check_stationary_three_ranked.py" --rebuild
 python3 "$research_dir/check_eleven_bracket.py"
 python3 "$research_dir/check_ten_observer_saturation.py" --rebuild
+python3 "$research_dir/check_full_observer_columns.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
