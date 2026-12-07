@@ -472,6 +472,12 @@ Choose coordinates that send the anchors to A=(0,0) and B=(1,0). For an opposite
 
 Each of the four tests can succeed alone. For every test one explicit placement of thirteen points makes exactly one pair work in every one of the 48 integer seeds. A second placement makes all 78 pairs work in all four windows; every one of its 221 cross-side segments meets the chord. A placement with nested anchor triangles reaches fourteen flanks from each of its thirteen points and evades every window. Its ordinary wall at the reference profile has 27,596 stationary sevens and no post-move seven containing both anchors. A separate wall with zero crossings loses 147 heptagons and gains none while also evading all four tests. [Exact comparison with convex hulls](check_residual_pentagons.py) · [Nested placement](nested_pentagon_wall.json)
 
+### Lost hexagons and the two anchors
+
+Suppose a convex set contains the two anchors and a collection of points on the old side. Distinct old vertices of this convex set increase in the same order in the two intercept coordinates. Two of them in one of the four rectangles therefore produce a stationary heptagon. Equivalently, the segments from each of the two old points to both of the rectangle's endpoint flanks cross the open anchor chord. In a configuration avoiding this heptagon each named rectangle contains at most one vertex of the old convex core. [Convex-core capacity](PentagonCoreCapacity.lean) · [Geometric crossing test](PentagonCrossingWindows.lean)
+
+Lean checks an ordinary legal 33-point move with 182 crossings at the reference residual seed. All fourteen nonseed points at the post endpoint, including the mover, lie in strictly nested triangles on the anchor chord. A convex seven containing both anchors would use at most one of those fourteen points, hence would contain an anchored six in the seed. This seed has none. The stationary cycle (2,3,5,1,20,21,22) supplies a heptagon at both endpoints. The numerical control also verifies that this particular move loses none. [Set-level obstruction](NestedAnchorObstruction.lean) · [Exact 33-point wall](NestedPentagonWall.lean)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
