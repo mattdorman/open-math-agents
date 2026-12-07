@@ -473,6 +473,46 @@ def check(arguments, directory, environment, source=None):
     return declarations
 
 
+def check_fresh(directory, build, environment, reports):
+    """Reimport every reported declaration, keeping dependent results together."""
+    batches = [list(reports)]
+    verified = {}
+    completed = 0
+    while batches:
+        batch = batches.pop()
+        expected = {name: axioms for module in batch for name, axioms in reports[module].items()}
+        source = fresh_imports(batch, build) + '/-! Read back the checked research declarations. -/\n'
+        source += ''.join(f'#print axioms {name}\n' for name in sorted(expected))
+        try:
+            actual = check(['--stdin'], build, environment, source)
+        except RuntimeError as error:
+            # The native loader may fail to map two multi-gigabyte certificate
+            # objects in one process. All declarations still need a fresh import.
+            failure = re.fullmatch(r"<stdin>:\d+:\d+: error: failed to read file '([^'\n]+\.olean)'\s*", str(error))
+            if len(batch) == 1 or failure is None:
+                raise
+            obj = Path(failure.group(1))
+            if obj.parent != build or obj.stem not in reports or obj.stat().st_size < 2**31:
+                raise
+            dependent = {obj.stem}
+            for module in reports:
+                imports = re.findall(r'^import ([\w.]+)$', (directory / (module + '.lean')).read_text(), re.M)
+                if dependent.intersection(imports):
+                    dependent.add(module)
+            separate = [module for module in batch if module in dependent]
+            other = [module for module in batch if module not in dependent]
+            if not separate or not other:
+                middle = len(batch) // 2
+                separate, other = batch[:middle], batch[middle:]
+            batches.extend([other, separate])
+            continue
+        if actual != expected:
+            raise RuntimeError('Fresh import disagreed with the compilation reports.')
+        verified.update(actual)
+        completed += 1
+    return verified, completed
+
+
 def check_original(path, module, theorem, build, environment):
     """Audit an unmodified submission and reimport its entry point by name."""
     source = build.joinpath(*module.split('.')).with_suffix('.lean')
@@ -519,18 +559,14 @@ def main():
     with TemporaryDirectory() as temp:
         environment = {**os.environ, 'LEAN_PATH': os.pathsep.join([temp, *libraries])}
         check_reductions(directory, Path(temp), environment)
-        expected = {}
+        reports = {}
         for module in MODULES:
             target = Path(temp) / (module + '.olean')
             declarations = check(['-o', str(target), module + '.lean'], directory, environment)
-            expected.update(declarations)
+            reports[module] = declarations
             print(f'{module}: {len(declarations)} declarations', flush=True)
-        imports = fresh_imports(MODULES, Path(temp))
-        body = '/-! Independent readback of the declared research results. -/\n'
-        body += ''.join(f'#print axioms {name}\n' for name in sorted(expected))
-        if check(['--stdin'], temp, environment, imports + body) != expected:
-            raise RuntimeError('Fresh import disagreed with the compilation reports.')
-        print(f'Fresh import verified {len(expected)} declarations.')
+        verified, batches = check_fresh(directory, Path(temp), environment, reports)
+        print(f'Fresh import verified {len(verified)} declarations in {batches} batches.')
 
 
 if __name__ == '__main__':

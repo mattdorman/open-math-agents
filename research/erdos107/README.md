@@ -520,6 +520,10 @@ The solver source contains 76,397 radial clauses, 11,900 cyclic heptagon exclusi
 
 Both the 34-crossing two-endpoint wall and the 51-crossing three-endpoint wall realize the bound of seventeen crossings per active point. An open-cell construction also permits finite populations of prescribed sizes in two open regions while preserving old incidences and general position after a sufficiently small legal move. [Cell construction](OpenObserverCells.lean) · [Integer controls](check_full_observer_columns.py)
 
+### Fresh imports of large certificates
+
+The research checker compares every declaration's axiom report with a fresh import. It first tries all modules together. If the native loader cannot map a multi-gigabyte proof object in that process, it reads its dependent results in a separate fresh process and requires the same reports for every declaration. Individual module failures and differing reports fail the check. [Pinned research checker](check_lean.py)
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
