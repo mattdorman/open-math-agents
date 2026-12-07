@@ -428,6 +428,14 @@ For seven real points in general position, a single conjunction of thirteen pres
 
 Thirteen is minimal for this kind of test. For every choice of at most twelve increasing triples, the kernel proves there is an ordinary real nonconvex seven-point drawing that passes them. Diagonal exchanges give 259 distinct valid thirteen-test sets. Lean checks all 259, and an independent integer enumeration exhausts the thirteen-test supports using the supplied drawings. The number 259 also occurs in the established enumeration of maximal weakly separated collections for Gr(3,7). [Minimality](HeptagonFanMinimum.lean) · [Checked catalogue](HeptagonFanCatalogue.lean) · [Exact replay](check_heptagon_fan.py) · [Early’s enumeration](https://files-www.mis.mpg.de/mpi-typo3/events-files/slides_719.pdf#page=38)
 
+### A six-point obstruction and a wall where the mover is essential
+
+Any nonempty subset of a decomposable point set is decomposable. For the signed split-tree condition, Lean verifies inheritance even when the host may choose its leaf order. With the two anchors and both swapped flanks retained, the other fifteen labels of the reference seed fall into four blocks of sizes two, three, four and six. A selection lies in a split host exactly when every additional label lies in one block. At most ten of the nineteen can then be retained, and ten are attained. The forbidden six labels 0, 1, 2, 4, 5 and 6 persist in all eight seed order types above and after deleting flank 8. The only single-triangle sign change that can repair the full seed to a split type is (0,4,5), and an actual displacement realizes it. [Split inheritance](SplitInheritance.lean) · [Exact retained blocks](SeedSplitMinor.lean) · [Repair](SeedSplitRepair.lean) · [Connection to the heptagon families](RetainedSplitMinor.lean) · [Baek and Balko on decomposable sets](https://drops.dagstuhl.de/storage/00lipics/lipics-vol332-socg2025/html/LIPIcs.SoCG.2025.13/LIPIcs.SoCG.2025.13.html)
+
+For another nineteen-vertex seed, an actual 33-point wall with an interior swap at position thirteen fails all 198 window tests. Its 32 stationary points have no convex seven. Thus every heptagon on either side of the move uses the moving point. The wall loses 60, gains 194 and preserves 330. The proof identifies a supporting hexagon and a particular newly gained seven. [Gained witness](DistinctSeedExchange.lean) · [Necessity of the mover](DistinctSeedStationary.lean) · [Coordinate census and replay](check_extremal_seed.py)
+
+The coordinate census examines fifty named 32-point avoiding controls, which may repeat an order type. It checks both handednesses and all ordered anchor pairs. Fourteen of the 4,694 oriented 17/13 frames have exactly one adjacent swap. None matches the full reference seed.
+
 ## Exact Extension Threshold
 
 Fix a nonempty core of $m$ rational points. Call two additional points compatible when they form a convex set together with the core. If every pair among at least $m+3$ additional points is compatible, the union contains $m+3$ points in convex position. The number $m+3$ is sharp for every positive $m$.
@@ -632,6 +640,7 @@ python3 "$research_dir/check_seed_family_ranked.py" --rebuild
 python3 "$research_dir/check_nine_parity.py"
 python3 "$research_dir/check_seed_secant_wedges.py"
 python3 "$research_dir/check_heptagon_fan.py"
+python3 "$research_dir/check_extremal_seed.py"
 python3 "$research_dir/check_skew_wall_blocks.py"
 python3 "$research_dir/check_chain_bottleneck.py" 15
 ```
