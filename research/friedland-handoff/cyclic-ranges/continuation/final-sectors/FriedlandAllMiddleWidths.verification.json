@@ -1,0 +1,14 @@
+{
+  "source": "FriedlandAllMiddleWidths.lean",
+  "sha256": "2e9545324552abfc8c38f5df6be96a60bbf97f2b026742ab47f2db1e0b097085",
+  "exit": 0,
+  "lean": "4.33.1",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 7.76,
+  "verifiedUTC": "2026-12-03T03:16:28.842351+00:00",
+  "axioms": [
+    "'FriedlandCompleteLine.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "8d782916cb2d6c59c887011104891801286a92003a97bb789b2ab6bbd9dcc65e"
+}

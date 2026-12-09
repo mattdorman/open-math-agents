@@ -1,0 +1,59 @@
+{
+  "shape": [
+    10,
+    670,
+    5830
+  ],
+  "prime": 30011,
+  "root": 32,
+  "alphaLast": 4439,
+  "originalVerifierSHA256": "bec6a916e76624659ad06a89dfe26a32a1d9889feabf78b931292aadd7647d92",
+  "parameterSHA256": "9c0a8f7174af733a2f6600413e572feadc2760f91b5ffe489b12575ab54ba3ab",
+  "ordinaryRank": [
+    680,
+    680
+  ],
+  "before": [
+    [
+      10,
+      9,
+      133,
+      180
+    ],
+    [
+      2,
+      1,
+      20,
+      20
+    ]
+  ],
+  "after": [
+    [
+      10,
+      9,
+      180,
+      180
+    ],
+    [
+      2,
+      1,
+      20,
+      20
+    ]
+  ],
+  "beforeCoupledRank": 119241,
+  "afterCoupledRank": 120040,
+  "finalSquareMinor": 16046,
+  "changedExponents": [
+    [
+      275,
+      2464,
+      2463
+    ],
+    [
+      276,
+      2473,
+      2472
+    ]
+  ]
+}

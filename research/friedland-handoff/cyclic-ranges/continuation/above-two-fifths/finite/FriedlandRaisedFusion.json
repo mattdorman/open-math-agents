@@ -1,0 +1,18 @@
+{
+  "source": "FriedlandRaisedFusion.lean",
+  "sha256": "5e2f650893a864ad9d7fe33ed546a92f137646af12b4b517c0bee9b48e0a4888",
+  "exit": 0,
+  "seconds": 4.89,
+  "peakMiB": 5921,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "checkedUTC": "2026-12-03T04:33:19.729700+00:00",
+  "oleanSHA256": "b3efd79f620a9203c95aa351ceffd4981cd20dab2ae0782219b77b6d54ae6fd2",
+  "axioms": {
+    "FriedlandRaisedFinite.fusion_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

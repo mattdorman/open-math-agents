@@ -1,0 +1,16 @@
+{
+  "FriedlandKnownUnbalanced": {
+    "source": "4ef438f2447edd612d8bd1bf0d78dfa616c72088e84f05a50eee6debcac62ca8",
+    "exit": 0,
+    "seconds": 6.3,
+    "axioms": []
+  },
+  "FriedlandSmallSeventy": {
+    "source": "2b2b6e12467d79b42534e120b8ceca6899c64a63a59d3ffdce52da2d5a56647b",
+    "exit": 0,
+    "seconds": 4.15,
+    "axioms": [
+      "'FriedlandSmallSeventy.rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}

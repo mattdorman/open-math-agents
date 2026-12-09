@@ -1,0 +1,74 @@
+{
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "modules": [
+    {
+      "source": "FriedlandTwoFifthsPropagation.lean",
+      "sourceSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "objectSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+      "exit": 0,
+      "reuse": "Previously checked exact public base"
+    },
+    {
+      "source": "SharpGluingObstruction.lean",
+      "sourceSHA256": "d383556ef3ca5989122ec92bbaee27cb46250d96d866614d0aa3528e9d4cfbae",
+      "objectSHA256": "d43879a02cbf5591bb9b89eb08f5ade0f24714ad54f653dde85e5d30262d1487",
+      "axioms": {
+        "FriedlandSharpGluing.classification": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.small_widths": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.negative_values": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.pure_volume": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.strict_potential": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.deficient_child": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.no_pure_split": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.negative_ancestor": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.class71_iff_seed": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.missed_beyond": "propext, Classical.choice, Quot.sound"
+      },
+      "exit": 0,
+      "seconds": 6.25
+    },
+    {
+      "source": "NegativeSeedBound.lean",
+      "sourceSHA256": "fb857ac4978962228208aa9619e0f3125190753d583fd697eaa38190eddd4543",
+      "objectSHA256": "049434e57fdc553e18688aedd7a3d03d5515cf5d261c82c581cbaceb3c639173",
+      "axioms": {
+        "FriedlandSharpGluing.edge_growth": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.bounded_ancestor": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.finite_seed_bound": "propext, Classical.choice, Quot.sound"
+      },
+      "exit": 0,
+      "seconds": 4.67
+    },
+    {
+      "source": "OffRayGluing.lean",
+      "sourceSHA256": "06d1ce3027f54d54597b2fd510aac759be115219c25f9eddb98363ef37726ad5",
+      "objectSHA256": "5e3d7c0c173e2ec519bea5f3464b043a3e99c497e0403a77961a30743334cf38",
+      "axioms": {
+        "FriedlandSharpGluing.feasible_minimum": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.deficient_off_ray_child": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.no_off_ray_pure_split": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.class70_negative_source": "propext, Classical.choice, Quot.sound"
+      },
+      "exit": 0,
+      "seconds": 4.92
+    },
+    {
+      "source": "OffRaySeedBound.lean",
+      "sourceSHA256": "6abf5d36e5d924f73845218d66fab7f60052fc4c616d916bfc602c113bf79817",
+      "objectSHA256": "39403671f2554be24da88b8cf07bc5c792074e5bc16201f86c7dc016b967f1b5",
+      "axioms": {
+        "FriedlandSharpGluing.feasible_low_potential_is_sharp": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.off_ray_children_are_sharp": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.off_ray_bounded_ancestor": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.finite_off_ray_seed_bound": "propext, Classical.choice, Quot.sound",
+        "FriedlandSharpGluing.missed_off_ray_in_class": "propext, Classical.choice, Quot.sound"
+      },
+      "exit": 0,
+      "seconds": 5.81
+    }
+  ],
+  "verifiedUTC": "2026-12-02T22:02:15.480233+00:00"
+}

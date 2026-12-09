@@ -1,0 +1,28 @@
+{
+  "source": "FriedlandRaisedFiniteCore.lean",
+  "sha256": "58677257a91e959a8e6e75459070d0848ba6eb21b585237c957cc2857ab21dca",
+  "exit": 0,
+  "seconds": 4.94,
+  "peakMiB": 5921,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "checkedUTC": "2026-12-03T04:21:32.019772+00:00",
+  "oleanSHA256": "978d106f3e3f07150dfa4aa7e2e6a194df4508ce5a29d095ef830adbf2f06f20",
+  "axioms": {
+    "FriedlandRaisedFinite.direct_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedFinite.small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedFinite.heterogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "source": "Friedland743.lean",
+  "sourceSHA256": "d8ce2d79d1109ee957b8696ff6d13ab2e81d185b3325055954aa092c67285837",
+  "bytes": 591200,
+  "compilerInputSHA256": "d51e2666977c82599a173fea254f45ee2581894cf6bb108e174aec720f828126",
+  "logicalModule": "Friedland743",
+  "objectSHA256": "b40db6f1287afff2a09f7674e9116952f8290c3893f3225978c37043d1057a77",
+  "auditAppend": "\n#print axioms Friedland743.rank\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "exit": 0,
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 515.64,
+  "peakMiB": 7151,
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "verifiedUTC": "2026-12-02T22:16:05.909674+00:00",
+  "theorem": "Friedland743.rank",
+  "shape": [
+    10,
+    743,
+    6458,
+    6656
+  ],
+  "standalone": "Friedland743Standalone.lean",
+  "standaloneBytes": 718223,
+  "standaloneSHA256": "cef4ab0edf3fb2551c2552739769a89bc309e0f6bb16f1c8caaf97c7d1fdc8ba",
+  "foundation": "FriedlandCyclicBase.lean",
+  "foundationSHA256": "64076d34e7481ef57f151f3aca51a776f4e354097accca532ac480f1a927460e",
+  "canonicalSHA256": "3375c6f13279f15c31d81048c25a0bb982ff937575d49789bc52d28fb04d2d33",
+  "forestSHA256": "6549652d989d4db1e67a36f0fb695bc163c0bc49d830a73f5edf599ffb642ad7",
+  "finiteQuotientSHA256": "02cf56c5901a47bb87e866724b457404e2ae48b6a28479b56b5a62bc623d54e4",
+  "p": 13313,
+  "omega": 9,
+  "h": 23,
+  "D": 774,
+  "m": 33,
+  "onlyImport": "FriedlandCyclicBase",
+  "foundationOnlyImport": "FormalConjectures.Arxiv.«0805.3777».TensorRank",
+  "foundationObjectSHA256": "75a9f07e4029350b912d1cf69948bf53f7163130d34e0f2d9919faa0ff2fe697",
+  "foundationReceiptSHA256": "7799c395facb8f519db083ea00fab1696dcccd7ab9a3f06a47e85a106ad109c8",
+  "standaloneVerification": "Identical scoped declarations combined with the checked foundation; this receipt records the two-module kernel replay.",
+  "packetSchedule": [
+    {
+      "copies": 1,
+      "groups": 6,
+      "shared": 2,
+      "marked": 200,
+      "width": 194,
+      "minor": 4520
+    },
+    {
+      "copies": 24,
+      "groups": 8,
+      "shared": 5,
+      "marked": 269,
+      "width": 261,
+      "minor": 10360
+    }
+  ],
+  "ordinaryMinor": 2687,
+  "parameterCount": {
+    "numerator": 47982940,
+    "denominator": 7209,
+    "ceiling": 6656,
+    "slack": 164
+  }
+}

@@ -1,0 +1,18 @@
+
+open Arxiv.«0805.3777»
+example : IsGenericRank [31,121,3600] 3601 := FriedlandIntegerWidths.five_bound 31 6 121 (by decide) (by decide) (by decide) (by decide)
+example : IsGenericRank [48,429,18050] 20064 := FriedlandIntegerWidths.five_bound 48 9 429 (by decide) (by decide) (by decide) (by decide)
+example : IsGenericRank [53,473,22008] 24486 := FriedlandIntegerWidths.five_bound 53 10 473 (by decide) (by decide) (by decide) (by decide)
+example : IsGenericRank [384,13431,5000306] 5143296 := FriedlandIntegerWidths.five_bound 384 21 13431 (by decide) (by decide) (by decide) (by decide)
+example : IsGenericRank [38,274,8990] 10065 := FriedlandIntegerWidths.every_funded 38 8 274 (by decide) (by decide) (by decide)
+example : IsGenericRank [47,169,7704] 7729 := FriedlandIntegerWidths.every_funded 47 10 169 (by decide) (by decide) (by decide)
+example : IsGenericRank [406,2764,966240] 1118517 := FriedlandIntegerWidths.every_funded 406 100 2764 (by decide) (by decide) (by decide)
+
+#print axioms FriedlandFullRelation.packet
+#print axioms FriedlandStrideRescue.packet
+#print axioms FriedlandIntegerWidths.normal_price
+#print axioms FriedlandIntegerWidths.five_bound
+#print axioms FriedlandIntegerWidths.from_square
+#print axioms FriedlandCyclicSquare.pure_square
+#print axioms FriedlandIntegerWidths.every_funded
+#print axioms FriedlandIntegerWidths.every_critical

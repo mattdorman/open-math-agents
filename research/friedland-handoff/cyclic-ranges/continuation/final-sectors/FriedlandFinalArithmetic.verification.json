@@ -1,0 +1,15 @@
+{
+  "source": "FriedlandFinalArithmetic.lean",
+  "sha256": "b95e1cc91242ad5790a76d67228fb983205a7a7b8e24e546c11228e6277c2708",
+  "exit": 0,
+  "lean": "4.33.1",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 7.53,
+  "verifiedUTC": "2026-12-03T03:05:54.723246+00:00",
+  "axioms": [
+    "'FriedlandCompleteLine.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCompleteLine.count_period' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "4f4f3830daedd6ff3612eb1b6b6e78c0da572af08cf26c41dab6e3cc26bf3bf7"
+}

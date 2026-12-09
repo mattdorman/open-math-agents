@@ -1,0 +1,23 @@
+{
+  "source": "RaisedTwoSliceCoordinates.lean",
+  "sourceSHA256": "2f745c90ebb781b6366438f3656321de755a2deac0eda9b28612914125f08a58",
+  "objectSHA256": "6968282664609e8e1636559fec60173b0136cfd244ac8506705d69b719d3b32c",
+  "seconds": 8.0,
+  "peakMiB": 6099,
+  "exit": 0,
+  "lean": "4.33.1",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": [
+    "'FriedlandRaisedTwo.all_counts_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.partial_balance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.partial_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.shift_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.initial_height' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.second_tally' does not depend on any axioms"
+  ],
+  "verifiedUTC": "2026-12-03T04:44:30.760993+00:00"
+}

@@ -1,0 +1,21 @@
+Period-120 propagation on Friedland's two-fifths line
+
+Let b=120m+s with m≥2 and 0≤s<120. The tensor format is 10×b×c with c=floor(43(b+8)/5).
+Set t=ceil(43s/5), v=9s−floor(s/24)=ceil(215s/24), and E={23,70,71,95}.
+On the original line the parameter-count ceiling is 1075m+v for s outside E and 1075m+v−1 for s in E.
+
+The results hold simultaneously for every scale m≥2.
+
+• For the 66 residues with 25t≤24v and 100+1152v≤1152+9245s+125t, the generic complex rank of 10×b×c is the ceiling 1075m+v. For example, 10×435×3809 has generic rank 3897.
+• For the 50 residues with 25t>24v, the generic rank of 10×b×(c−1) is 1075m+v. The ceiling at the missing third slice c is exactly the same. For example, 10×437×3826 has rank 3915, and 10×437×3827 has predicted rank 3915.
+• For the four residues in E, a dense open set of tensors on the original ray has rank between the ceiling and the ceiling plus one. At the sharp residual charge v−1 the pure middle interaction has fewer available parameters than coordinates. A separate cyclic certificate already attains the lower number at b=430.
+
+The middle increment 120, third increment 1032 and rank increment 1075 have ratios 1032/120=43/5 and 1075/120=215/24. A pure 24×24 interaction square with transverse counts 25 and 215 supplies the full neutral rectangle by five middle copies and 43 third copies. At residual width s, the middle part saves floor(s/24) fibres. The opposite part can carry at most floor(24v/25) third coordinates. It uses min(t,floor(24v/25)), which equals t in the first and last groups and t−1 in the middle group. Checked seeds at scales two and three, followed by repeatedly adding the scale-two core, cover both parities and every remaining scale.
+
+The earlier possible interaction with dimensions 430 and 3697 repeats a different slope. At middle width 430k with offset 69 it reaches third width 3697k+69; the precise floor line has third width 3698k+68. The difference grows to k−1 slices.
+
+FriedlandTwoFifthsPropagation.lean is the self-contained proof. Its sole upstream import is FormalConjectures.Arxiv.«0805.3777».TensorRank at formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53. A prepared checkout with Lean 4.33.1 replays the file using
+
+  lake env lean -j1 -M15000 -DElab.async=false -DwarningAsError=true /path/to/FriedlandTwoFifthsPropagation.lean
+
+Primary declarations in that file are FriedlandPeriod120.price (line 26951), rank (26971), one_below (26981), four_residual (26998) and partition (27019). The small authoring source is FriedlandPeriod120.lean. To reproduce the single-file assembly, supply FriedlandNeighborWidths.lean of SHA-256 08a96f1b87f21ef6bc43f5e67cc8b3294b93cb55fc5de04846c2580877f85fbf to replay.py --base, along with --project and --lean if running outside the original checkout. verification.json records the source hash, all 120 classifications and the axiom reports.

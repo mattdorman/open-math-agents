@@ -1,0 +1,33 @@
+{
+  "source": "FriedlandRaisedBands.lean",
+  "sha256": "4476587d914af11ce5153d5c74458ec8f3137e6cbb6c63359ad1a3fa2fb58452",
+  "exit": 0,
+  "seconds": 4.98,
+  "peakMiB": 6011,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "checkedUTC": "2026-12-03T04:41:59.385397+00:00",
+  "oleanSHA256": "7be6a09a2a0fb4b15451fe7681b814d6c16d01ea069fdecdf5c43800f8a9fa27",
+  "axioms": {
+    "FriedlandRaisedFinite.band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedFinite.first_lift_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedFinite.eight_lifts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedFinite.selected_through_1199": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

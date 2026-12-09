@@ -1,0 +1,32 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H3.R2.H2.R1",
+  "sourceSHA256": "0eae491e693ef659a18202b991b636698a84e1bb59c40c8e1f771a1a13a0b5a0",
+  "bytes": 23829,
+  "checkedUTC": "2026-12-02T19:48:17.410624+00:00",
+  "checkerCommit": "1b7d935b71078a3c644f51d99552481e35387303",
+  "checkerExit": 0,
+  "seconds": 49.93,
+  "parentSHA256": "cb58e014b364a4a8be5caf0a22f61910ae6e7ffb525c60d711d1842c0b8fdc37",
+  "parentOnVerifiedMain": false,
+  "sameBatchReductionsCheckedInParallel": true,
+  "verdict": {
+    "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H3.R2.H2.R1.lean",
+    "type": "reduction",
+    "hypotheses": [
+      "∀ a b r : ℕ, 4 ≤ a → a ≤ b → 0 < r → r < (a-1)*(b-1) →\n    let S:=a+b-2\n    let N:=min ((a-1)*(b-1)) (r*S/(a*b-r))\n    let H:=(a-1)*(b-1)+1-r\n    b ≤ N → a*b*N ⌈/⌉ (a+b+N-2)=r →\n    let pencil (i j w : ℕ) := ∃ k m : ℕ, w=2*k ∧ k*m ≤ r ∧ 2 ≤ m ∧\n      m ≤ i ∧ m ≤ j ∧ m ≤ r ∧ 2*(i*j-r) ≤ m*(i+j-2)\n    ¬(pencil a b N ∨ pencil b N a ∨ pencil a N b) →\n    ¬(3 ≤ H ∧ H+2 ≤ S ∧ r ≤ (r-N)*(1+S/H)) →\n    let q:=r-N\n    let D:=a*b-r\n    let m:=D/H\n    let s:=D%H\n    let g:=H.gcd s\n    let k:=H/g\n    let e:=s/g\n    q*D-H*r < H → k < q →\n    let u:=q%k\n    ∀ M K : ℕ, M < r → ((M=k*m+e ∧ K=k) ∨ (M=u*m+u*e/k ∧ K=u)) →\n    ∃ A : Matrix (Fin K) (Fin M) ℂ, Function.Surjective A.mulVec ∧\n    ∃ mark : (Fin M) ↪ Fin r, ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ,\n    (∀ F : Fin M → Fin a × Fin b → ℂ,\n      (∀ t s, ∑ ij : Fin a × Fin b, ((x) s ij.1 * (y) s ij.2) * F t ij=0) →\n      (∀ t i, ∑ j, (y) ((mark) t) j * F t (i,j)=0) →\n      (∀ t j, ∑ i, (x) ((mark) t) i * F t (i,j)=0) →\n      (∀ rowIndex, ∑ t, (A) rowIndex t • F t=0) → F=0)",
+      "∀ a b r : ℕ, 4 ≤ a → a ≤ b → 0 < r → r < (a-1)*(b-1) →\n    let S:=a+b-2\n    let N:=min ((a-1)*(b-1)) (r*S/(a*b-r))\n    let H:=(a-1)*(b-1)+1-r\n    b ≤ N → a*b*N ⌈/⌉ (a+b+N-2)=r →\n    let pencil (i j w : ℕ) := ∃ k m : ℕ, w=2*k ∧ k*m ≤ r ∧ 2 ≤ m ∧\n      m ≤ i ∧ m ≤ j ∧ m ≤ r ∧ 2*(i*j-r) ≤ m*(i+j-2)\n    ¬(pencil a b N ∨ pencil b N a ∨ pencil a N b) →\n    ¬(3 ≤ H ∧ H+2 ≤ S ∧ r ≤ (r-N)*(1+S/H)) →\n    let q:=r-N\n    let D:=a*b-r\n    let s:=D%H\n    let g:=H.gcd s\n    let k:=H/g\n    H ≤ q*D-H*r ∨ q ≤ k →\n    ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ,\n  ∃ A : Matrix (Fin (q)) (Fin r) ℂ, Function.Surjective A.mulVec ∧\n    (∀ F : Fin r → Fin a × Fin b → ℂ,\n      (∀ t s, ∑ ij : Fin a × Fin b, ((x) s ij.1 * (y) s ij.2) * F t ij=0) →\n      (∀ t i, ∑ j, (y) ((fun i : Fin r => i) t) j * F t (i,j)=0) →\n      (∀ t j, ∑ i, (x) ((fun i : Fin r => i) t) i * F t (i,j)=0) →\n      (∀ rowIndex, ∑ t, (A) rowIndex t • F t=0) → F=0)"
+    ],
+    "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R3_H3_R2_H2_R1.main",
+    "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R3_H3_R2.H2",
+    "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H3.R2",
+    "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H3.R2.lean",
+    "errors": [],
+    "verdict": "accepted"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "upstreamParentPR": "https://github.com/lefttosolve2/open-math-agents/pull/185044"
+}

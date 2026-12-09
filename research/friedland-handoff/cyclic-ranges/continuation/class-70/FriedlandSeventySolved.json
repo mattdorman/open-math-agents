@@ -1,0 +1,19 @@
+{
+  "source": "FriedlandSeventySolved.lean",
+  "sha256": "65d8a2e50ab287d2ab6bb74cadd6ce7f9f8169356801ef768c4be078fa0fd16e",
+  "bytes": 1666,
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 4.78,
+  "peakMiB": 6022,
+  "verifiedUTC": "2026-12-03T01:11:14.863091+00:00",
+  "oleanSHA256": "9cb884685263071d914a7977d9180962953f129142f928a7ddb825d6bb21e74a",
+  "axioms": [
+    "'FriedlandSeventySolved.rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventySolved.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventySolved.exact_117_classes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventySolved.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventySolved.rounded_193_790' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

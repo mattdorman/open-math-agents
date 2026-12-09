@@ -1,0 +1,50 @@
+{
+  "layout": "cyclic-ranges/continuation/endpoints, with prior build at cyclic-ranges/cache",
+  "verifiedUTC": "2026-12-02T22:15:57.952024+00:00",
+  "previousReceiptSHA256": "6dc070988360ab59903dd70f946d3e8ce6ac33a3ffe3919d1b4978fb6badc03b",
+  "sameObjects": true,
+  "freshRanges": {
+    "FriedlandRangeExtension": {
+      "sourceSHA256": "bdc3249e073065256e12e0d728ca40ea4e326b3b554c9c39c6df4fed76d089f9",
+      "objectSHA256": "7a5aa861e6dce28c726462f8d1a16a110a7c688388d23936f4b432172937b16d",
+      "dependencies": {
+        "FriedlandFiveTops": "1b3ffc3af50c216f0ae44413bf3e9f830789edae1a5ffde544fec697f3be8d26"
+      },
+      "reports": [
+        "FriedlandCyclicRanges.rounded_to_742",
+        "FriedlandCyclicRanges.top_to_536"
+      ],
+      "seconds": 5.0
+    },
+    "FriedlandRounded742": {
+      "sourceSHA256": "cb977e9e0e697708177d2533ce2e420cae5158c321000f71ca9f5293d8ad6714",
+      "objectSHA256": "eb90dbcec3b627234d007bf86c8da71eab18fea159f26b239b71a56de00902b8",
+      "dependencies": {
+        "FriedlandRangeExtension": "7a5aa861e6dce28c726462f8d1a16a110a7c688388d23936f4b432172937b16d",
+        "Friedland670": "38459923981951b66c0df8fab565a3fdbbcec7b2ad78b87b2c9c30a9b0f903b2",
+        "Friedland671": "fe3de761f5263ddc04ecc22031e5046a0789f00540c700d6a6e9af28c4315401",
+        "Friedland695": "e870c59ae71fea52f97b8192a804b227df4987795440363b04baef846ec68cee"
+      },
+      "reports": [
+        "FriedlandCyclicRanges.rounded_193_742"
+      ],
+      "seconds": 4.18
+    },
+    "FriedlandPlateaus536": {
+      "sourceSHA256": "3d24a1bb15d3e64c7834530a16f366a20a9940fab44e8376b671673767c0acdc",
+      "objectSHA256": "77311e7d258244d573970f91528e47ca05ee0b3698f1e6ce9bf3461c7983c1be",
+      "dependencies": {
+        "FriedlandRangeExtension": "7a5aa861e6dce28c726462f8d1a16a110a7c688388d23936f4b432172937b16d",
+        "Friedland520": "3a3d71e4832016e9f3f805dec3e9482574da10e36e2bb6c3e998c1cf62a51b29",
+        "Friedland521": "0899cabedda472545c617e59b156f9bed9f454eff7d2989669e0eeec0a30a2b5",
+        "Friedland522": "e2169af0a42755ca9272818b891d62577dd17cc3a547306944183c3df23f1b41",
+        "Friedland523": "c4966c81ed1209580b81e4ea5112677ad28c89cc2d57a911dede06af66c6f82c",
+        "Friedland524": "afa48179b3949dbfccc13ddf264f4bfeb06ccc5fcbeb97d170b3baad551856a4"
+      },
+      "reports": [
+        "FriedlandCyclicRanges.plateaus_193_536"
+      ],
+      "seconds": 4.09
+    }
+  }
+}

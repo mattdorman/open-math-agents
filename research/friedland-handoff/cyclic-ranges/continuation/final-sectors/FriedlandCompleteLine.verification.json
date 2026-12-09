@@ -1,0 +1,17 @@
+{
+  "source": "FriedlandCompleteLine.lean",
+  "sha256": "a647dbee248ebbcb1602386c180980481afc7057815dbb8eeb2a5729a37ccdfd",
+  "exit": 0,
+  "lean": "4.33.1",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 5.54,
+  "verifiedUTC": "2026-12-03T03:16:02.548262+00:00",
+  "axioms": [
+    "'FriedlandCompleteLine.critical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCompleteLine.explicit_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCompleteLine.period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandCompleteLine.project' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "8dec3db1bcafdd09c6e5b9f0d739eedddb70f419b84d8416d58a2eb2561235ad"
+}

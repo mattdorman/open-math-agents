@@ -1,0 +1,432 @@
+{
+  "checked": true,
+  "lean": "4.33.1",
+  "case": "d2-j7-a1",
+  "module": "RaisedFiniteCapD2J7A1Ranks",
+  "exports": [
+    "RaisedFiniteCapD2J7A1Ranks.localKernel",
+    "RaisedFiniteCapD2J7A1Ranks.globalKernel"
+  ],
+  "chart": "RaisedFiniteCapD2J7A1.chart",
+  "local": {
+    "count": 77,
+    "rows": 363,
+    "columns": 362
+  },
+  "globalRows": 1131,
+  "globalColumns": 1131,
+  "inputRowsSHA256": "71971c19d3567e544f46965cd66313b4ae70639378d648f9bbf42a3a3fb063ab",
+  "inverseSelectorsSHA256": "b0daf594d139799cd1418e3897a0175f3e87db2cf9f7a1349791c5c0ec17b070",
+  "localRowsSHA256": [
+    "564308f47ef22d5261c8f3f07cb808e6fe05f378703df9389eca15c10f2ad925",
+    "4c3e692f0cee33e4ea965817413ff260cbe1a8560f8afe440ab1f0f5444e48ff",
+    "abbcb34c2bf76c7e1fe5a7170f64de31dd7b1e8dc4190fcf096c8635b48bd30a",
+    "8be7b5f352855a5e52a801aca995014c01b9133b29adc87384e371a6ba629f5a",
+    "b9dccd9e24fa3a28590eedef88ddd418e1680bad268260a0f7e6654204cf237c",
+    "1f1e4c9823519f48b4390ec0010673ca86d46e2b60e83c2b5aec72789ceb5a18",
+    "74740ec7df7321043d7c5fe3a0bdc954212011b106bcb27817100cb1a9446663",
+    "b0a0c97adcefdb72571080b3941f904c2cd6e4ebe21f696aa2fe8bbced0e0300",
+    "f6883b9c94b18ae4a3b2e2fd6ef5e994e6f92d1837ef79fb6ef5f59bc1265a30",
+    "0396a998aea97c5290757bf0fb7082263674655cf2ab6b9581cf1365375adb70",
+    "4132a5287deb41dcc4be564b83d36215005ba50fc4340788836d76c87b007650",
+    "89b29a855974ae2dcc561cdfe09ee6677fc98669791ef049d2b44387d4fd9938",
+    "09f75479a41e9021863498e94f48ae19ee57e9f48f4d01813fe5eb547b988111",
+    "6c56756839203ae789039f7e8425af1558b940dd0fd9d89f5e17c4d923c8ed99",
+    "49dce66d6ea56ba19143374737ccc2081e795ad056388e6490c8bba558e6774a",
+    "edab0c64ffa4f990899e7446f897c6b1230ff1623ad3fc8d0c387c9742eb0383",
+    "9fe532a2e7b22d5c7290da659b1561d7d53c14c20aa52bda844f0f67fab2b39f",
+    "5f732402e8ec9e207b072b0ff6d1207274f62eb7c649158a1835466f8d9e37bb",
+    "9738bf5455878883a39e17786666608a04ba87688dfdffa246851ce85ed7017b",
+    "fd88270db1567eed674e7c37f70d19f98166d0e5cd3b4bedf8c7b5501c995fe4",
+    "801f3b77f78127046b0c83b6af7174e35ccb6c2bc6a2aa32953542f814ac1a89",
+    "6cd72f0ec3f0d942b855b7e8eb9bfd1f543a826d5da4d34c17c839098d9fdca9",
+    "1488c08f68d4114c1d7ece5e507407b81d5360344d7de353164754ddbb27bd36",
+    "3c3325f1b2e1a61db311f63a84a0f0bdfc9fa0942b7d9b5eca18734e006cf0ad",
+    "18a95796ec01deb8ef8d0ea86ab1f6ae9edd67fa9a63de7fe3787a8bcc5be191",
+    "f7734c9b558743c79e279fdf693d777d78c0fd6c6300c2a55e7c79bfd1582096",
+    "574d255494789f2e103bd993b4fdb4f185aeb9dfcef4ac269ef98254b38e972e",
+    "219b7ae8c8ada1ad3e324e3fe358099466f5e20d8aa21958e48873913f68e8af",
+    "e1d1e01c614fc9b5cf9379d81657f9b7e6eac744f052f9ffe905a3f1da0a2100",
+    "160bb1bafaf8405c6e07f80aaa0fba0ff394299febbb7d25fb185c87b94c223e",
+    "5c8f192dff601329e0c2760411a1829385ff72fe271dce86b6a52d60a2843869",
+    "65812ba82e91c3f12e7be87a38314f943c6fc57068e72fa1db2e1e5696acda22",
+    "96b60f24e6533903cca5cc760a1793b43d547cb5cc068a708d606f0062e046a5",
+    "b8e86a4823ab581f1392b6e21d82a706c183712606fcf3e72226df30efe47a0d",
+    "e6c7c5b44faa9b6fc8c67d9ef8771050facd6c2f74d369b25bfd5757df103d3c",
+    "9b6bd0f1e5f79366451eb1f1cde26609665c48cfbbc502073905cb038b311459",
+    "f227b1c65879c51f3dbb271cffb0b1ca3b0effa12c28245a24a3a9bee5b44af1",
+    "19596bb3ffe080ea219dd3947d275e91fe3d405dd6a5b89d4b514122a3064c43",
+    "a86a51d549b43ea4b224961afca2e643f8d219e5e1ac4da0d1a5f6c76fae46ca",
+    "1a0cad8badec8486c8bf924798661b8faf1cdb60249eb198b2df14fc7afb891d",
+    "e1d7dcae5a1716019021dbdce712f85d4f60fca16e298faef89af5b1cf4b35f9",
+    "6102a820f48dfc0a267d0c1475c077a702a3a4809560786e3deb9bf18c28ceb6",
+    "cc449fae93fc3fd49ea21f4ef60b9fcb5048a9ff4933d75899a091973af0c641",
+    "9f9964db3c19ebbef1d2ec96575de630d467a26b819f4ed880e29daf7965b2c8",
+    "d647a2ad27357776d606b59223e224e7da6aa208422868712fbbec4803a1f107",
+    "fb1a047ccac874da998bf8bd6e3c4ab28342d08595f7d5bc1d7890a4c7da1520",
+    "c095334885080741648406030596e2ffbf8c89ff1766f271c28194776b7ee649",
+    "c610510cb9dd76c80948333cc3dbea7ffacf7a04e5edd93e1389b3a4fa867e07",
+    "db8be50c8d068ce724b857aea4828caf633a702304b0a341dca29c0a65028328",
+    "7b9891aac2a3c1f78acfc9c7f0e4e2ca66b3e37789a1180163639b77b3cb733c",
+    "85a551d3faca686f94fbffe30b51cb160b2db9ce002b01057281e31a864bceff",
+    "991a53a96b606bc2102dd5646e932a401634a7c132c1ba785bcf4554b1b8a351",
+    "aeab7f61c9b8785e160bbf02749f6f42c699df6874b4e5185a009faf9579c72c",
+    "6e34b5234ac1c049907b55399632d0ba854c04046a83ffe610373aac311fcb0e",
+    "55a81781b7a0bde4a289042597c861ee108c62d0e96800df71b9e44d03d22761",
+    "6d8a04c8c78cc0363b40dc63a4c3172f94f1a66cb02c80a2ea53eac85aea7bd2",
+    "33fb4ff95b8a4805600a46e2cec96d6568b2aed41eadf6da28f0407f09aeb21d",
+    "17c2ffe4c163217a894b34b5098b6721a12d656a141aa560a907b2d85e0c4a9c",
+    "d341362783d0302d5d3731b0d051ecce040b5bdcd71c4a88289ddfffa64cec9f",
+    "86a27b1247382beb23132d5aec30503d56f447b7c8ad5f08d2e63eddff5110df",
+    "f9579c2a5b7d104c82353125e3777719ac0de0445813b8ed16dd8d12be584ed1",
+    "630ea56cbc23b6760ac50f621f1bd50f3bcc4e3ea87c159aa17b32118e5c0a94",
+    "f75c213238d36b30d9752c31da2278c340998ccc1fda4119736118ddf1f19de8",
+    "18a3ed536598b85eeb54e7f83ec9fe55178f23d7e5ef4ab69560a99d48c6d2ac",
+    "62f2cd9a7e1bafcef9315d739d63b73b61ac940a215207d4bfe1717b69b169c5",
+    "c897af8591bc7d6d183ecbc51082ca961ee2942e56e857c415a19094c9c39a85",
+    "1beb41667b81686d71d6140bff7b5762d0b2009b331f2921e81f1a64b5d30a72",
+    "9a122a25f39c104869556287e38f809457055852addaacf2c2d5dda380d6dc14",
+    "61b5fef340fc55db52b19534d0566407968bc361affa0bfe308bd5419c912da5",
+    "57eb24c0f1a414b4429d16b580870d53460caba299702961419868fc9037087c",
+    "a08e73a6cd06e9e70565354337f65da85bac127c720b4ade264853b9256d380a",
+    "11003cb8897f8011c003eb3d5f039b692b830641c0add4494cf60f55c6480139",
+    "e8f1ec99179a9f2cef227a8ce1d15fcd274675be3807e54b9f559976c0ad660b",
+    "46d44314ed6c0f49cbb69497724daa2cae847c603196788684f1d53c93edd592",
+    "9f8e3e200e688a45669b89165af03921c1d120c8b4988f7e16e74c58b5b50641",
+    "1df552b7b8eca6546cc942110bcc634c8349dd0263a13e8510059768b60eece4",
+    "9a727e7ab6a13b04ad66165e4ca98440d479146593e346e442e7b10a00150cfb"
+  ],
+  "inputRowsPerTile": 192,
+  "outputLanesPerTile": 128,
+  "inputs": {
+    "d2-j7-a1.json": "69d12501c4b3250185faa9a1f10f738499ae422401a8c067bb0569565d400713",
+    "d2-family-7.json": "299b6f82168a51464e1f2e0975dc321c38c1bb74faab9180e509eae0a8c9f48c"
+  },
+  "dependencies": {
+    "FriedlandCapPackedDefs": {
+      "lean": "a25941dc000b77346ccde534d0310cdcf6f2a92f58d5f874845fc7d07c97dc5c",
+      "olean": "997d9102e9d01cf38d99b82bfe71326c8b3523ed18cdea5bb810ba44bbc470f4"
+    },
+    "FriedlandCapPackedSound": {
+      "lean": "91bbab4e2b9611811bd150bb1764b93c39bb80e02c19057e63306e44ce4f9d98",
+      "olean": "961c7f81e5cd89f79ffde201ee836a37ee57cbbbc06f1a13da80f681bfc933cb"
+    },
+    "FriedlandPackedTiles": {
+      "lean": "426137ab907d52a1af30bdb30f52c8b8fec4b67233583bb6a678f0d5e9a43f1b",
+      "olean": "39aca165f6904aba7771c039c9261f577f017568ea6335a131de13232583f377"
+    },
+    "FriedlandPackedRanges": {
+      "lean": "29343a1e0e04789526319ab581f1f6eeab2f9295bd750ee152e2b2c87a55c14c",
+      "olean": "961287d9725bbd74d5ca0085d098a4281142ff25dd00854483fa174bb51d41cd"
+    },
+    "FriedlandPackedDefs": {
+      "lean": "e1ddf66a9e59130d57c58b76e116b77737f85dfc919e13f25b776a31179ae34b",
+      "olean": "d663cab704acfe10188b15af6a2629570df84cad5d0093015467d3fccadd7738"
+    },
+    "FriedlandBinaryRows": {
+      "lean": "68336e013647f28735edc031a48ff3ab84574bded374fd6afa530135808eb4af",
+      "olean": "14289686c72c0a7c25b42f307c7020a2327d74f8316673fc127d401cd4a7d6fb"
+    },
+    "FriedlandPackedRows": {
+      "lean": "baac4a367062c6a15a45b807a08924f871ff41d0ff2b4f0ee28c4cfc814b99f3",
+      "olean": "c20756867e2442a2462d170313757aea6ce22537a509bc57bd369d6fdf4e22a3"
+    },
+    "FriedlandPackedDiagonal": {
+      "lean": "c58b1719b2318d88c2f90815d66ea6302692ea88f68f33930b01b6033bdd01e5",
+      "olean": "b564bc3b39115b7123cf27f742a55adb9520ab85d156096dd4f476a2cd3b31e1"
+    },
+    "FriedlandPacketData": {
+      "lean": "a64438230de97d482e31734c9244203f9593d38e88b3690d78ae9e92ceaf6bba",
+      "olean": "984577ce83c73658d25e736b1ee1b6bb35327cddb27ce2bf3ce8c69db7a0c2ef"
+    },
+    "RaisedFiniteCapD2J7A1": {
+      "lean": "e6e3cc6187b74846d330e97d31e6d1da2b0156213d49c454c5c86e9125da3b9e",
+      "olean": "abc4e9c6bf7875edc9ae43d4259296832238035242fc9f2fe6486ff7a01f5c78"
+    },
+    "RaisedFiniteCapD2J7": {
+      "lean": "ac07e5e150edfef0d33cdd3742041cc0fb158586a5505f9287877ebbf34d2406",
+      "olean": "13ab30d578139edc8b7be9705981a64494d9ca42bb5426a7552f1e1b0241580e"
+    }
+  },
+  "records": {
+    "RaisedFiniteCapD2J7A1Rows": {
+      "module": "RaisedFiniteCapD2J7A1Rows",
+      "sourceSHA256": "fc75d0d66bce0b1c38b7a2cbb082ac7e20c7217c44a7c27b5f095825be489b1b",
+      "bytes": 326388,
+      "exit": 0,
+      "seconds": 0.87,
+      "peakMiB": 432,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:37:01.683918+00:00",
+      "objectSHA256": "7fbe7a05442603e9c2eac9b8c3db949ef92e0521500809ced582445ca4e15928",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Tiles0": {
+      "module": "RaisedFiniteCapD2J7A1Tiles0",
+      "sourceSHA256": "454096afe88c58d6a8ebcd26af820258d0af4ca9d0e2411eff526288c5f07e85",
+      "bytes": 452338,
+      "exit": 0,
+      "seconds": 13.94,
+      "peakMiB": 1050,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:37:15.629178+00:00",
+      "objectSHA256": "ecfee84b214b70423f37bc9c38dc87ad736f191f45df2454f94c352d4dec2597",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Tiles.p0' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1Tiles256": {
+      "module": "RaisedFiniteCapD2J7A1Tiles256",
+      "sourceSHA256": "3562afa2c4e59b9c5945b3a1d767c003fdac871a77c05e4a5ea1aa26e7f35299",
+      "bytes": 452745,
+      "exit": 0,
+      "seconds": 13.94,
+      "peakMiB": 1048,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:37:38.039072+00:00",
+      "objectSHA256": "5ade1f45bd15794996e3678a51a82505912c1b60276bec00728d8decd2d8698b",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Tiles.p256' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1Tiles512": {
+      "module": "RaisedFiniteCapD2J7A1Tiles512",
+      "sourceSHA256": "c22583ea00cffec817134f47f1de4221dd1332625fe7912604e6ff88e956716f",
+      "bytes": 452750,
+      "exit": 0,
+      "seconds": 13.95,
+      "peakMiB": 1055,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:37:51.987783+00:00",
+      "objectSHA256": "8f7598b0f7f929c9b98153243cdcc7b30ae1bbdeaeb87459fcfb405d990a3516",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Tiles.p512' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1Tiles768": {
+      "module": "RaisedFiniteCapD2J7A1Tiles768",
+      "sourceSHA256": "81a323c7aaddc92ba11c29e9ff53b50c57ed690eb4206b87e8a8721a0297954d",
+      "bytes": 452748,
+      "exit": 0,
+      "seconds": 13.9,
+      "peakMiB": 1072,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:38:05.894358+00:00",
+      "objectSHA256": "5674f814602310bef54651842fafe55cec673a96eee379c1d87fd06e67e47b40",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Tiles.p768' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1Tiles1024": {
+      "module": "RaisedFiniteCapD2J7A1Tiles1024",
+      "sourceSHA256": "6d9c449ea4a1772bf8114430b48b6c86775c481653dba7cd10e908ae866c786c",
+      "bytes": 191356,
+      "exit": 0,
+      "seconds": 6.47,
+      "peakMiB": 949,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:38:12.361735+00:00",
+      "objectSHA256": "9afdf4ba2babac74bf7ae166f3b6e6729674020b82444d9b16c9a005c78c06c9",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Tiles.p1024' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1PhysicalRows": {
+      "module": "RaisedFiniteCapD2J7A1PhysicalRows",
+      "sourceSHA256": "15c1766ce6b24048112bd551a477cd63f89eb8269f34e6772d151942c982a824",
+      "bytes": 7776,
+      "exit": 0,
+      "seconds": 8.47,
+      "peakMiB": 6059,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:37:24.101281+00:00",
+      "objectSHA256": "4262b3c0b19d12520ced0cfe1f1423d3552e6d2f09ccd3dcfad0cf3e2213beee",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Tiles.globalRows' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1Global": {
+      "module": "RaisedFiniteCapD2J7A1Global",
+      "sourceSHA256": "cefd7eb21ced3ad425af8792a496811b7aa5721b57684433f8df7fb5b17ba0a4",
+      "bytes": 2304,
+      "exit": 0,
+      "seconds": 4.61,
+      "peakMiB": 5914,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:38:16.968394+00:00",
+      "objectSHA256": "217f376eb83f0a7fb603bc63d86efeb5fdc44d59dd741d10d7266eab74160b9b",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Tiles.globalKernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1Locals0": {
+      "module": "RaisedFiniteCapD2J7A1Locals0",
+      "sourceSHA256": "fd45eb4e18a5aceba7700a48f44cbe43f797fbd761118e575e6ad31473589220",
+      "bytes": 275028,
+      "exit": 0,
+      "seconds": 20.14,
+      "peakMiB": 6522,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:15:23.860851+00:00",
+      "objectSHA256": "0c85e1114c5ae16b7f827b783e5b5e0d41a00ff67af97e333ba61f17deed80b3",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals8": {
+      "module": "RaisedFiniteCapD2J7A1Locals8",
+      "sourceSHA256": "8cb82fe864a8a674f3dedd32455014fc78610847420666b77d5acaf933e65516",
+      "bytes": 273394,
+      "exit": 0,
+      "seconds": 20.43,
+      "peakMiB": 6519,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:15:44.293248+00:00",
+      "objectSHA256": "23d11172af86783f001736df35b40aa9df33a69d9bb7496b8b1cdb9a237f2f38",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals16": {
+      "module": "RaisedFiniteCapD2J7A1Locals16",
+      "sourceSHA256": "17e67bf16d3a8bf0725c560fee1683af1def064f71fc731126a86eb89f0627e5",
+      "bytes": 272992,
+      "exit": 0,
+      "seconds": 20.21,
+      "peakMiB": 6528,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:16:04.505135+00:00",
+      "objectSHA256": "9e29aac4b87837a52b100c5c5e5e735a5184abb5694827142ef154112b20849a",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals24": {
+      "module": "RaisedFiniteCapD2J7A1Locals24",
+      "sourceSHA256": "a1782f7187fe9ea97074e72677dbe0cabd96561ccf82a42b1d31bd611c291192",
+      "bytes": 273138,
+      "exit": 0,
+      "seconds": 20.65,
+      "peakMiB": 6517,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:16:25.159866+00:00",
+      "objectSHA256": "7e23f5796c1cd1ebb55b9d11e29694e0a1d5e6c62f98140526237820d55524d6",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals32": {
+      "module": "RaisedFiniteCapD2J7A1Locals32",
+      "sourceSHA256": "0f794d4290c66b298169efc5137b4fa824ede067fb473bca8c70ebecf7690f1e",
+      "bytes": 273613,
+      "exit": 0,
+      "seconds": 22.24,
+      "peakMiB": 6535,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:16:47.398054+00:00",
+      "objectSHA256": "286e2054c4f4de009d6e6c213c1b89660d9e5c4c778c0ed936cbfd2ba8ac525d",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals40": {
+      "module": "RaisedFiniteCapD2J7A1Locals40",
+      "sourceSHA256": "da0f22c5c6ae88cda152b78ede504e08889aa4d57e601db4c8a46376a1678c25",
+      "bytes": 273490,
+      "exit": 0,
+      "seconds": 22.1,
+      "peakMiB": 6540,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:17:09.496241+00:00",
+      "objectSHA256": "6ddb030064a0fe359faaf353caf7d597636ebaa0f49897e542fcab380a9d561b",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals48": {
+      "module": "RaisedFiniteCapD2J7A1Locals48",
+      "sourceSHA256": "e785b5964dba7e95c8c434279d0925a4794b34b598ced06f11e216490be2e8c9",
+      "bytes": 273415,
+      "exit": 0,
+      "seconds": 20.99,
+      "peakMiB": 6530,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:17:30.488210+00:00",
+      "objectSHA256": "6cb921a21f1157d125d55e17039a7e0f1721295457ada41c272ba43c0782b2a7",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals56": {
+      "module": "RaisedFiniteCapD2J7A1Locals56",
+      "sourceSHA256": "1721abbb9cf0a9463c3c6a6959a3ceabd04063f232515937ed90a8a8b6cd4f49",
+      "bytes": 272998,
+      "exit": 0,
+      "seconds": 23.75,
+      "peakMiB": 6544,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:17:54.243989+00:00",
+      "objectSHA256": "d10f4588dac34f77f74574ddee4f56262feada4827a33e2e474bdcd6b564b459",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals64": {
+      "module": "RaisedFiniteCapD2J7A1Locals64",
+      "sourceSHA256": "e25ff46fb39a0410254b4677411bfde70cdb654c97cf96386496bc62b98b45ef",
+      "bytes": 273131,
+      "exit": 0,
+      "seconds": 22.35,
+      "peakMiB": 6537,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:18:16.597975+00:00",
+      "objectSHA256": "c15926fa2ce7a18644e50c539425b861827f4d212289ae9fb545aefa147ce32b",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals72": {
+      "module": "RaisedFiniteCapD2J7A1Locals72",
+      "sourceSHA256": "5fe689ccab8bb8d0e76e83afb31ef36e2786c1f3559d54fb1b94133016828452",
+      "bytes": 171147,
+      "exit": 0,
+      "seconds": 15.64,
+      "peakMiB": 6519,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:18:32.237081+00:00",
+      "objectSHA256": "ec26e538422fb677aa6dbe2b7372b37991ded8befb26e964a6154a1a09b162ed",
+      "axioms": []
+    },
+    "RaisedFiniteCapD2J7A1Locals": {
+      "module": "RaisedFiniteCapD2J7A1Locals",
+      "sourceSHA256": "276ac4bdc7b41edb278d5554f94d58f40eee7da3102a1b5a66b45a19075b29b4",
+      "bytes": 4753,
+      "exit": 0,
+      "seconds": 5.24,
+      "peakMiB": 6006,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T05:18:37.477870+00:00",
+      "objectSHA256": "6cc73f560529385f44a926b8822d7dd034e512baeb4a0f02ea9dc6e71c0ebc4c",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1LocalProofs.localKernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RaisedFiniteCapD2J7A1Ranks": {
+      "module": "RaisedFiniteCapD2J7A1Ranks",
+      "sourceSHA256": "db72ffa94bb632310763902cd2ced3b43db6b847fa0138f8a57786ad3d96b3e1",
+      "bytes": 629,
+      "exit": 0,
+      "seconds": 4.88,
+      "peakMiB": 5984,
+      "workers": 1,
+      "warningsAsErrors": true,
+      "utc": "2026-12-03T12:16:44.033925+00:00",
+      "objectSHA256": "4ae01cf02cd0afdd45bc4587cba509da598dfbf483ea1293edc573e16d6c0a74",
+      "axioms": [
+        "'RaisedFiniteCapD2J7A1Ranks.localKernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'RaisedFiniteCapD2J7A1Ranks.globalKernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  }
+}

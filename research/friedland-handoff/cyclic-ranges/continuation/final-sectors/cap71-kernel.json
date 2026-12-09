@@ -1,0 +1,62 @@
+{
+  "theorem": "FriedlandCap71.verified",
+  "format": [
+    10,
+    240,
+    191
+  ],
+  "ordinary": 149,
+  "firstFibres": 0,
+  "middleFibres": 45,
+  "thirdFibres": 2001,
+  "lean": "4.33.1",
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "standardAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warningsAsErrors": true,
+  "workers": 1,
+  "finalKernel": {
+    "source": "FriedlandCap71.lean",
+    "sha256": "df62e7eac5ae0d73101f72ab4dd78cb2373c183f8035445435d3797cc60cdb39",
+    "exit": 0,
+    "seconds": 5.22,
+    "peakMiB": 5990,
+    "oleanSHA256": "24051c939cdf33ff34f4b182d157c7909973124fb60bb1f4ae19dc5a055464df"
+  },
+  "modules": [
+    {
+      "source": "FriedlandCap71.lean",
+      "sourceSHA256": "df62e7eac5ae0d73101f72ab4dd78cb2373c183f8035445435d3797cc60cdb39",
+      "oleanSHA256": "24051c939cdf33ff34f4b182d157c7909973124fb60bb1f4ae19dc5a055464df"
+    },
+    {
+      "source": "Sector71Data.lean",
+      "sourceSHA256": "6acb2dd76148de9a39f23cd98fd92198a6a973dc292494d541310b28762a0b84",
+      "oleanSHA256": "44bcc51e6c0d4c5fe456de29b85b6cc1b97e4a7d91b85a10e1881bd4e993ca44"
+    },
+    {
+      "source": "FriedlandSector71Ranks.lean",
+      "sourceSHA256": "748625f639a837f4beb51cdf8272a5b02cc48e0d50623a20b658fb5e5594555d",
+      "oleanSHA256": "39573e141f95d29bb65230701da294688d5bb08d1426a9deccb89b1b994baa57"
+    },
+    {
+      "source": "Sector71Logic.lean",
+      "sourceSHA256": "51c40dc5adc4c573b72e3e86b78293e7a21389cbbe7d1548497d3112890ae88a",
+      "oleanSHA256": "d7baf24053f69ced3d81ccdff6c4c932a0e5f232b41b301508cb562317df36ab"
+    },
+    {
+      "source": "Sector71Readbacks.lean",
+      "sourceSHA256": "9a61c29066398e8d6a08f4bbb9b8e81f15b2bed8eb7293375ab2d52dc1ed6657",
+      "oleanSHA256": "0354c19cb95706d4a2e161574d01f30c4521d0a545c330f34dbb33787a7f4e43"
+    },
+    {
+      "source": "SectorStarCap.lean",
+      "sourceSHA256": "4688f880ec19bea221a05d0f0b78ed93eab05a45f8b4d843afdca211215c9e92",
+      "oleanSHA256": "73608ea53eeee0a6529fa50f8491c867ebf6dbf9eb8e09d6f86901af282b7d27"
+    }
+  ],
+  "independentFiniteVerificationSHA256": "4d43dd54d7f5c3890dc4d7839099829dbdf11c5cef1d98dafc5c2d8ccefcdd11"
+}

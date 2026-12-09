@@ -1,0 +1,15 @@
+{
+  "source": "FriedlandSeedCover.lean",
+  "sourceSHA256": "ce4e1570417be17383ebd81d66fbfb8f8e625d8a79e515ad54ea77a836864b58",
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 8.09,
+  "peakMiB": 6627,
+  "verifiedUTC": "2026-12-02T21:39:59.580987+00:00",
+  "axioms": [
+    "'FriedlandSeedCover.below_1200' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeedCover.exact_except' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "objectSHA256": "b77bfddf30e66f44d0a978c9a7b89630dfa5f1744b2528fbbe2febb9f748c137"
+}

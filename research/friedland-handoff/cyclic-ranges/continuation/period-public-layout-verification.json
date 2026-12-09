@@ -1,0 +1,27 @@
+{
+  "layout": "cyclic-ranges/continuation/endpoints with default previous build and published CLI",
+  "verifiedUTC": "2026-12-02T22:19:03.499257+00:00",
+  "releaseManifestSHA256": "b69ca323160a77e98ec16d1ba6624ba6a6da4daf6bf78e6a52535ab1c00a07de",
+  "receiptSHA256": "ea3ebe3f79935706a82cc667aed296f795efc51032a43fbfa94f5ed41a1d0f11",
+  "sameObjects": true,
+  "freshRangeModules": {
+    "FriedlandTo789": {
+      "sourceSHA256": "37544b4c0c51df5157bb4b19f83b8c88e6e9cf12949b621d47230cf08094a691",
+      "objectSHA256": "96dd930a8d698600db499a5c5d3a116ba81be5c17fbbf943b20fff9a86891e52",
+      "reports": [
+        "FriedlandCyclicRanges.rounded_744_789",
+        "FriedlandCyclicRanges.rounded_to_789"
+      ],
+      "seconds": 5.1
+    },
+    "FriedlandRounded789": {
+      "sourceSHA256": "ba3f4bf82493800f9a8d8f6fdd4584e8917519c78e382df18edb716bdb860a7e",
+      "objectSHA256": "7ca3d722c8ed88117684f74b2c1b372399f92db6f25557e35f316125c18f83a8",
+      "reports": [
+        "FriedlandCyclicRanges.rounded_193_789",
+        "FriedlandCyclicRanges.checked_period"
+      ],
+      "seconds": 4.51
+    }
+  }
+}

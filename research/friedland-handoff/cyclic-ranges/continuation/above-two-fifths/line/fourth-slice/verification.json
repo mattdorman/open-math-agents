@@ -1,0 +1,274 @@
+{
+  "entry": "FriedlandFourSliceBand.band",
+  "baseCommit": "9ae614189e12123c29200b562b8b7354d2835255",
+  "baseManifestSHA256": "6d921695f2228bd84a81818edfd3467d979949df997155bfe99264a3b0963115",
+  "extensionManifestSHA256": "d4781d7d77513723216230526164f64b5a4e9941c7ff4b09f2004d903f370abf",
+  "compiler": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checkedUTC": "2026-12-07T02:33:38.869680+00:00",
+  "sourceDigestsVerified": 221,
+  "prerequisiteObjectsDigestVerified": 208,
+  "extensionModulesRecompiled": 13,
+  "allObjectsMatched": true,
+  "warningsAsErrors": true,
+  "workers": 1,
+  "modules": [
+    {
+      "name": "FourthPackets",
+      "state": "compiled",
+      "objectSHA256": "ab16df6d32e045644a0fb51a9c8f8fdaf712342a05e2044fd5872448aa63ac70",
+      "sourceSHA256": "563313d5a318dff7c3fb51a4663e347362f29d9cc59c744e1c0c68da2353c75f",
+      "seconds": 5.67,
+      "axioms": {
+        "FriedlandFourthPackets.assemble": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthPackets.translate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthPackets.rank_of_admitted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthResidualGeometry",
+      "state": "compiled",
+      "objectSHA256": "540a1960c6fffcf74955fedc6ea4b3f32ce67203731852c23096b5c956e30f1e",
+      "sourceSHA256": "83f121ba8614eac32c8b0d006f2571a4dbd87e20729ab017064bb2d87342830b",
+      "seconds": 8.35,
+      "axioms": {
+        "FriedlandFourthFraction.pure_row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthFraction.build": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthFraction.cofinite_grid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthExceptionalResidual",
+      "state": "compiled",
+      "objectSHA256": "31cd0dba602983117aec90f5764323ba69ae4d384698a56ad4768a636ced8557",
+      "sourceSHA256": "ab923213f199383d7c60df746ca9ced98993302b71459402693d2ddab36c6d6b",
+      "seconds": 16.82,
+      "axioms": {
+        "FriedlandFourthFraction.packet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthFraction.exceptional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthDonorLift",
+      "state": "compiled",
+      "objectSHA256": "1a701fb5b0612c87ae68eb67b58f1e886c1a574eb6f1aaefdbdbfa7768406145",
+      "sourceSHA256": "0997504ff2ea696e4ef72a26868b5cf9fc05daddafca5832ccd0353593df27b0",
+      "seconds": 10.74,
+      "axioms": {
+        "FriedlandFourthDonors.of_seed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthDonors.of_plan": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthDonor117",
+      "state": "compiled",
+      "objectSHA256": "b246440d8c961b50cf4b6be230a6324040501541af9a2cfc0ae57f3a43b07ab0",
+      "sourceSHA256": "75eba1bf68833daf451966de8b602829ec26624161c0b4d2c5171756d59db470",
+      "seconds": 7.95,
+      "axioms": {
+        "FriedlandFourthDonors.from_own_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthDonors.cofinite_117": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthDonors.classes": []
+      }
+    },
+    {
+      "name": "FourthDonorBridge",
+      "state": "compiled",
+      "objectSHA256": "3515349fd0ec6f4a660dffc02fc9eb6b653562222c7ff2b649963162e1652602",
+      "sourceSHA256": "381ff710a054df9ede4fa04c66be4fa11f0215f4643a5e7202ab64f3eb349f44",
+      "seconds": 6.27,
+      "axioms": {
+        "FriedlandFourthDonors.Bridge.class_103": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthDonors.Bridge.class_104_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthDonors.Bridge.except_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthDonors.Bridge.cofinite_117": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthPrefix",
+      "state": "compiled",
+      "objectSHA256": "8022844c587d96879927b25ce158ac71570434dbab1517911d2e93a0a4814f48",
+      "sourceSHA256": "f176f1e364c5635fde31872ef7613711d5ee85af0eef27927fb53f64b0cd4d15",
+      "seconds": 28.42,
+      "axioms": {
+        "FriedlandFourthLine.exceptional_of_full": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthLine.exceptional_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthLine.initial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthFull199",
+      "state": "compiled",
+      "objectSHA256": "7d489102d33169d7053558f487bbc0a148e1282baf291cdd63dac017d424d10e",
+      "sourceSHA256": "6717eb389bce5b086005776053cf89fd942f01232df03c7cd3efc84f7efd1f01",
+      "seconds": 10.05,
+      "axioms": {
+        "FriedlandFourthFull.full199": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthEightPacking",
+      "state": "compiled",
+      "objectSHA256": "dd2be4020de88f57dfd754fb1d2ebaa394165531ea1fc0d998b044309e8995ec",
+      "sourceSHA256": "db5f035ab1c8610f0ffeb4f5e22feccf30fee7566b08290a6b761447af9e312b",
+      "seconds": 8.81,
+      "axioms": {
+        "FriedlandEightPacking.of_squares": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthHeadDesign",
+      "state": "compiled",
+      "objectSHA256": "7c3568070a31bf96cd57bab63c4efc39500e5b7c8b6cdc8044e54f97795761df",
+      "sourceSHA256": "ae2b129d536dd99c2004cbd173b1a5fd38db2632a35d0f73bcef25ba77a10f8d",
+      "seconds": 6.92,
+      "axioms": {}
+    },
+    {
+      "name": "FourthEightSquare",
+      "state": "compiled",
+      "objectSHA256": "4e8256943a3e48d3f84fc5f6977ea03f750b63196701b1c62d88595f7d97cc1a",
+      "sourceSHA256": "9f02a3f8c06f5f67176ecd9a9ea4cf92023e4b0e406cc17048c97af696247a58",
+      "seconds": 6.21,
+      "axioms": {
+        "FriedlandFourthSquare.odd_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FourthFull200",
+      "state": "compiled",
+      "objectSHA256": "eb069b5b866c47d058fbaf3f4a612804535b46eb84738e193806ec56deedf718",
+      "sourceSHA256": "5a7249199ec86b476609306d36cee935129dec8f29aef7ab9ab1233152f2c737",
+      "seconds": 5.4,
+      "axioms": {
+        "FriedlandFourthFull.square_eight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourthFull.full200": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandFourSliceBand",
+      "state": "compiled",
+      "objectSHA256": "b62f66ae0409a17f34f953084f200510e1dff8b9a804e9041378bb4d81550305",
+      "sourceSHA256": "7595ba6b468014d6b508db05f1f8736c9c35ac3f320a9b6f319fe7f44861f2d5",
+      "seconds": 5.29,
+      "axioms": {
+        "FriedlandFourSliceBand.critical_domain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourSliceBand.fourth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourSliceBand.band": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandFourSliceBand.all_widths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "source": "FriedlandAboveDonors.lean",
+  "sha256": "96365d95dfe8fc4e0eb52d934827cf140b52fa764eee90f4688900ae88db4ef5",
+  "bytes": 88561,
+  "objectSHA256": "2a578dc40abc4c60ab4568beca926226320db3b1e6d2f9aff7090000918149a0",
+  "manifestSHA256": "9f80a75e520f32a98e504399e074e30913a68ae06505b9a016894afb738a9cf6",
+  "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "previousPublicCommit": "38ae20081790ed269b8eb2b642b21db02c6eb686",
+  "dependencies": {
+    "FriedlandCompleteLine": {
+      "source": "a647dbee248ebbcb1602386c180980481afc7057815dbb8eeb2a5729a37ccdfd",
+      "object": "8dec3db1bcafdd09c6e5b9f0d739eedddb70f419b84d8416d58a2eb2561235ad"
+    },
+    "FriedlandMultiwayCofinite": {
+      "source": "6706b56da3707411512c573b01ae637ccd5822996ae91d876dc5a2a55ad698df",
+      "object": "f712c9f9b15a062f8a30639e7070409b45d37a46a873182b80eb19ed2166935e"
+    },
+    "OffRayGluing": {
+      "source": "06d1ce3027f54d54597b2fd510aac759be115219c25f9eddb98363ef37726ad5",
+      "object": "5e3d7c0c173e2ec519bea5f3464b043a3e99c497e0403a77961a30743334cf38"
+    }
+  },
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 52.04,
+  "peakMiB": 9969,
+  "axioms": {
+    "FriedlandRaisedDonors.switched_span": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.positive_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.positive_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.rank_from_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.donor_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.favorable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandAnchorTable.cofinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandAnchorTable.rank_of_ready": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.cofinite_114": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.below_114": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.residue25_no_pure_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.transposed_no_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedDonors.arbitrary_raised_band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandAnchorTable.no_positive_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checkedUTC": "2026-12-03T04:50:18.985275+00:00"
+}

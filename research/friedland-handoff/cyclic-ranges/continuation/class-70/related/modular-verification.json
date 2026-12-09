@@ -1,0 +1,38 @@
+{
+  "source": "FriedlandSeventyOnPublished.lean",
+  "sourceSHA256": "85164dc84732c1515b4aa75162cb09d09f501b09373ee335dadbf0f43a62ad9a",
+  "objectSHA256": "2693573a77a2775c1ccbbeac3585cde71e079d3c07eea123bc7c9a543fbfd8b8",
+  "publicImports": [
+    "FriedlandMultiwayCofinite",
+    "Batteries.Tactic.OpenPrivate"
+  ],
+  "priorSourceSHA256": "6706b56da3707411512c573b01ae637ccd5822996ae91d876dc5a2a55ad698df",
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "necessarySourceSHA256": "bd3054bb041f819a7beb7198f83fc0d90f09ec916446fa3f8bacfb10fad254d9",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "exit": 0,
+  "seconds": 13.79,
+  "readbacks": [
+    "FriedlandSeventy.incidence_span",
+    "FriedlandSeventy.perfect_square",
+    "FriedlandSeventy.one_cross",
+    "FriedlandSeventy.cross",
+    "FriedlandSeventyConverse.CriticalHigher.GenericTangent.of_generic",
+    "FriedlandSeventy.negative_cross",
+    "FriedlandSeventy.transfer",
+    "FriedlandSeventy.balanced",
+    "FriedlandSeventy.cofinite_of_71",
+    "FriedlandSeventy.finite_remainder"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "simultaneousImportReports": [
+    "FriedlandSeventy.finite_remainder",
+    "FriedlandSharpGluing.seventy_necessary"
+  ],
+  "verifiedUTC": "2026-12-03T01:03:25.908643+00:00"
+}

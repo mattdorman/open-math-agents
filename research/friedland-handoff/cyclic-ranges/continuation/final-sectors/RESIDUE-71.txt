@@ -1,0 +1,11 @@
+Residue 71 of the two-fifths line
+
+Let b=120n+191, c=1032n+1711 and r=1075n+1711. A single finite cap suffices for exact generic complex rank r at every critical member of b≡71 modulo 120, with c=floor(43(b+8)/5).
+
+The cap is Aug 10 240 191 149 0 45 2001. One ordinary point is assigned to the opposite mixed interaction. Its parameter budget on the two-period step forces 6≤8g≤10, so g=1. A scalar one-point leaf plus a pure 143-coordinate rectangle certifies this mixed interaction. The pure rectangle has eight saved fibres and six surplus fibres and satisfies 8·143≤6·191.
+
+At normal height H=5n a full packet has 24H+199 third coordinates and 25H+199 ordinary points. Eight full packets and one fractional packet use the total required dimensions and point count. The fractional packet has 72n+119 third coordinates and 75n+119 ordinary points. Its two parity seeds come from scalar leaves and a three-relation packet at height five. In one induction step the prior fractional packet takes 144 more third coordinates; the right cap contributes 149 ordinary points while two additional periods add 240 middle coordinates. The common transfer and full-packet theorems work at arbitrary normal height on b=24H+191.
+
+FriedlandSeventyOneMixed.lean line 58 is the common two-period step, line 89 the full packet at every positive or zero height, line 144 the eight-packet join, and line 164 the exact rank implication for every critical b≡71. The cap is the only premise beyond the width assumptions. The file's direct mathematical import is the published FriedlandSeventyMixed.lean. Its four final axiom reports use only the three permitted Lean axioms.
+
+FriedlandSeventyOnePlateau.lean calculates the exact ten adjacent third widths c−9 through c at rank r. The arithmetic uses slack 2n and denominator 1152n+1910 at the upper endpoint. Projection gives the same generic rank throughout the ten widths under the same cap.

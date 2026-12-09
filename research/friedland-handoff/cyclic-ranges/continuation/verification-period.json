@@ -1,0 +1,84 @@
+{
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checkedUTC": "2026-12-02T22:17:07.069496+00:00",
+  "priorRangeReceiptSHA256": "9b894c85912c4e41d522261b0399045c7f31141751d38517c40de271c2a5e1e9",
+  "inputManifestSHA256": "55a59eb5594b97e239ea0b4aa425b93ba649ae9e4a2f192626a9adf0032617bb",
+  "modules": {
+    "FriedlandTo789": {
+      "objectSHA256": "96dd930a8d698600db499a5c5d3a116ba81be5c17fbbf943b20fff9a86891e52",
+      "compilerInputSHA256": "37544b4c0c51df5157bb4b19f83b8c88e6e9cf12949b621d47230cf08094a691",
+      "usedCertifiedObject": false,
+      "seconds": 4.75,
+      "peakMiB": 5948,
+      "source": "FriedlandTo789.lean",
+      "sourceSHA256": "37544b4c0c51df5157bb4b19f83b8c88e6e9cf12949b621d47230cf08094a691",
+      "dependencies": {
+        "FriedlandRangeExtension": "7a5aa861e6dce28c726462f8d1a16a110a7c688388d23936f4b432172937b16d"
+      },
+      "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "exit": 0,
+      "warningsAsErrors": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reports": [
+        "FriedlandCyclicRanges.rounded_744_789",
+        "FriedlandCyclicRanges.rounded_to_789"
+      ],
+      "verifiedUTC": "2026-12-02T22:06:00.136075+00:00"
+    },
+    "Friedland743": {
+      "objectSHA256": "b40db6f1287afff2a09f7674e9116952f8290c3893f3225978c37043d1057a77",
+      "compilerInputSHA256": "d51e2666977c82599a173fea254f45ee2581894cf6bb108e174aec720f828126",
+      "underlyingReceiptSHA256": "2951ff88f244287e64be3783ca231a664d283063a7b3dd965231edfc371a779f",
+      "seconds": 515.64,
+      "peakMiB": 7151,
+      "usedCertifiedObject": true,
+      "source": "Friedland743.lean",
+      "sourceSHA256": "d8ce2d79d1109ee957b8696ff6d13ab2e81d185b3325055954aa092c67285837",
+      "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "dependencies": {
+        "FriedlandCyclicBase": "75a9f07e4029350b912d1cf69948bf53f7163130d34e0f2d9919faa0ff2fe697"
+      },
+      "exit": 0,
+      "warningsAsErrors": true,
+      "reports": [
+        "Friedland743.rank"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "FriedlandRounded789": {
+      "objectSHA256": "7ca3d722c8ed88117684f74b2c1b372399f92db6f25557e35f316125c18f83a8",
+      "compilerInputSHA256": "ba3f4bf82493800f9a8d8f6fdd4584e8917519c78e382df18edb716bdb860a7e",
+      "usedCertifiedObject": false,
+      "seconds": 4.06,
+      "peakMiB": 6009,
+      "source": "FriedlandRounded789.lean",
+      "sourceSHA256": "ba3f4bf82493800f9a8d8f6fdd4584e8917519c78e382df18edb716bdb860a7e",
+      "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "dependencies": {
+        "FriedlandRounded742": "eb90dbcec3b627234d007bf86c8da71eab18fea159f26b239b71a56de00902b8",
+        "FriedlandTo789": "96dd930a8d698600db499a5c5d3a116ba81be5c17fbbf943b20fff9a86891e52",
+        "Friedland743": "b40db6f1287afff2a09f7674e9116952f8290c3893f3225978c37043d1057a77"
+      },
+      "exit": 0,
+      "warningsAsErrors": true,
+      "reports": [
+        "FriedlandCyclicRanges.rounded_193_789",
+        "FriedlandCyclicRanges.checked_period"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

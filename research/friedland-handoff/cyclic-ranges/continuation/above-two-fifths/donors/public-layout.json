@@ -1,0 +1,9 @@
+{
+  "flatPublicBuild": true,
+  "result": "Verified FriedlandAboveDonors.lean with 14 axiom readbacks in 51.77 seconds",
+  "sourceSHA256": "96365d95dfe8fc4e0eb52d934827cf140b52fa764eee90f4688900ae88db4ef5",
+  "publicScriptSHA256": "b8f00624491fc844c3b2e7dccaadcd85211b3d725e73dc7d12628f0d1ec83a9d",
+  "inputManifestSHA256": "9f80a75e520f32a98e504399e074e30913a68ae06505b9a016894afb738a9cf6",
+  "previousVerificationSHA256": "c18677325b70d54e123254909be746d7a4e54d3b949c9ab4245a8a330941b1ee",
+  "checkedUTC": "2026-12-03T04:53:46.051308+00:00"
+}

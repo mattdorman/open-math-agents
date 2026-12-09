@@ -1,0 +1,32 @@
+{
+  "source": "FriedlandSeventyFixed.lean",
+  "sourceSHA256": "63bb81f900a316072d8392c52877369cac04355bed0347c7f132a52f47d4b8ff",
+  "bytes": 4295,
+  "oleanSHA256": "f6e4812375c0ba49d2ac8e3e9ff31f828e307efb71bf008711b046b9102122c5",
+  "publicDependency": "FriedlandTwoFifthsPropagation.lean",
+  "publicDependencySHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+  "publicDependencyOleanSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+  "pinned": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": {
+    "FriedlandSeventyFixed.single_tangent_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandSeventyFixed.strip_volume_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandSeventyFixed.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "seconds": 9.91,
+  "verifiedUTC": "2026-12-03T01:08:25.173969+00:00"
+}

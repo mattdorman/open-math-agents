@@ -1,0 +1,86 @@
+{
+  "jointTheorem": "FriedlandFiveCertified.ranks",
+  "source": "FriedlandFiveCertified.lean",
+  "sourceSHA256": "4e7a1fff10ebbf084b415e0953196b840e3ad7d5cfbf655a2f01f65b7df746b8",
+  "compilerInputSHA256": "50ad624b33c654f8ce1ee41280c19dadadff46d25879f35b4911a77f93670d59",
+  "auditAppend": "\n#print axioms FriedlandFiveCertified.ranks\n",
+  "objectSHA256": "561d9ad5f26beefea5228aa6f7fcd0b26579f436810305891003baa4dba4fcd7",
+  "seconds": 4.81,
+  "exit": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "workersPerReplay": 1,
+  "warningsAsErrors": true,
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "cases": [
+    {
+      "shape": [
+        10,
+        464,
+        4062,
+        4157
+      ],
+      "source": "Friedland464.lean",
+      "sourceSHA256": "fc11c7248cf2006a840ddbcadf4bb607797c357659db5c74bc7372a79fda11a9",
+      "module": "Friedland464",
+      "objectSHA256": "e60d7a5041bd069ce5eb58347a105e994a1165e51bdd616628aabe185c26ad7b",
+      "receiptSHA256": "e23891b10f8a1a93ed3bff1f86a3187ae6c0ae79c84159a3dce0f253916773a1"
+    },
+    {
+      "shape": [
+        10,
+        475,
+        4161,
+        4256
+      ],
+      "source": "Friedland475.lean",
+      "sourceSHA256": "c2a3ad9f28ff8430d4a632b2021b05ca9964034b50a6f0722458717607dd932a",
+      "module": "Friedland475",
+      "objectSHA256": "b2f54f4af95da527fdf97ce53c08ae96b458d71b89e90fc0fce0c35267c4fdaa",
+      "receiptSHA256": "fce1a41d6be70c2c0d15de50278e8953b7150d889e2ab6060c911282649d86b3"
+    },
+    {
+      "shape": [
+        10,
+        507,
+        4430,
+        4542
+      ],
+      "source": "Friedland507.lean",
+      "sourceSHA256": "3488dd2dbf783e8bc2da18174ff910511eb5a8964e7e242964db567244798da1",
+      "module": "Friedland507",
+      "objectSHA256": "4708fba875768114358be73f83f6bd41ca5255156296d1f88bad925427670382",
+      "receiptSHA256": "581db1a66a67bc90ca90e5e6d5981df94be609ac2434baa03fd1e4c4262caf80"
+    },
+    {
+      "shape": [
+        10,
+        510,
+        4457,
+        4569
+      ],
+      "source": "Friedland510.lean",
+      "sourceSHA256": "879939c2f0dfe90c82fa245191019c5ce9b6c9887167ba5b3f9a5eee791b2ad3",
+      "module": "Friedland510",
+      "objectSHA256": "838b6d34c7bd796a2ea81f087f528cb1ab7f5351d37562228431d30857bbcaee",
+      "receiptSHA256": "c3f367878d68d47195af91916ce3a090b91787766230ba2110564907d1d311ed"
+    },
+    {
+      "shape": [
+        10,
+        511,
+        4466,
+        4578
+      ],
+      "source": "Friedland511.lean",
+      "sourceSHA256": "dbe7982b274115c1675589ede921245b757f5901a66bdac6a500d95f421d3db4",
+      "module": "Friedland511",
+      "objectSHA256": "63b7df7ef8aeb227bb9f34bbb38e9134b949dd7d6e0aaf3fb0186155e681e08b",
+      "receiptSHA256": "a84ba467edca789566834bee4b7a3979d712e58bfe5073bf0bb5695d8cca5798"
+    }
+  ],
+  "verifiedUTC": "2026-12-02T20:06:41.385981+00:00"
+}

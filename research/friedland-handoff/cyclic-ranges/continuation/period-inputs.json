@@ -1,0 +1,28 @@
+{
+  "baseManifestSHA256": "a10dccc9c0c4f16e20ff5d6759648730ccd033f133140e8ed17048b196322e94",
+  "modules": {
+    "FriedlandTo789": {
+      "sha256": "37544b4c0c51df5157bb4b19f83b8c88e6e9cf12949b621d47230cf08094a691",
+      "reports": [
+        "FriedlandCyclicRanges.rounded_744_789",
+        "FriedlandCyclicRanges.rounded_to_789"
+      ],
+      "kind": "range"
+    },
+    "Friedland743": {
+      "sha256": "d8ce2d79d1109ee957b8696ff6d13ab2e81d185b3325055954aa092c67285837",
+      "reports": [
+        "Friedland743.rank"
+      ],
+      "kind": "endpoint"
+    },
+    "FriedlandRounded789": {
+      "sha256": "ba3f4bf82493800f9a8d8f6fdd4584e8917519c78e382df18edb716bdb860a7e",
+      "reports": [
+        "FriedlandCyclicRanges.rounded_193_789",
+        "FriedlandCyclicRanges.checked_period"
+      ],
+      "kind": "range"
+    }
+  }
+}

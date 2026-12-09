@@ -1,0 +1,124 @@
+{
+  "scope": "Global and local right kernels for the promoted ordinary-point cap",
+  "augmentedFormat": [
+    10,
+    240,
+    191,
+    149,
+    0,
+    45,
+    2001
+  ],
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "field": "ZMod 2",
+  "priorLocalKernelsReused": 193,
+  "oldNewPaddedRowEqualities": 46513,
+  "freshOrdinaryChart": 148,
+  "localShapes": {
+    "count": 194,
+    "equationsPadded": 241,
+    "columns": 240
+  },
+  "globalShape": {
+    "equations": 750,
+    "columns": 748
+  },
+  "additionalOrdinaryNormalCoordinates": [
+    296,
+    297
+  ],
+  "rowTable": {
+    "source": "Sector71Data.lean",
+    "sha256": "6acb2dd76148de9a39f23cd98fd92198a6a973dc292494d541310b28762a0b84",
+    "exit": 0,
+    "seconds": 5.07,
+    "peakMiB": 5790,
+    "oleanSHA256": "44bcc51e6c0d4c5fe456de29b85b6cc1b97e4a7d91b85a10e1881bd4e993ca44"
+  },
+  "packedAudit": [
+    {
+      "module": "Sector71PackedInverses",
+      "source": "Sector71PackedInverses.lean",
+      "sha256": "bdd901bffec66db510e0a72c7d2f74ec346819edc89bdd611f907e1b25545f4e",
+      "bytes": 136247,
+      "exit": 0,
+      "seconds": 11.46,
+      "peakMiB": 8229,
+      "checkedUTC": "2026-12-03T03:08:56.648733+00:00",
+      "warningsAsErrors": true,
+      "workers": 1,
+      "axioms": [
+        "'FriedlandSector71Packed.freshPacked' depends on axioms: [propext]",
+        "'FriedlandSector71Packed.globalPacked' depends on axioms: [propext]"
+      ],
+      "oleanSHA256": "0a8996f4ea4aa603f5da79dfe9eae888d34a16a5d862f6ae21b1db70eb5cbf35"
+    },
+    {
+      "module": "Sector71PackedMatches",
+      "source": "Sector71PackedMatches.lean",
+      "sha256": "bf85f5d866ed3b6410625bdbc1f27b9c2a836c0e63712bd936f6d9be1e6050d9",
+      "bytes": 2894,
+      "exit": 0,
+      "seconds": 29.76,
+      "peakMiB": 6461,
+      "checkedUTC": "2026-12-03T03:09:26.414002+00:00",
+      "warningsAsErrors": true,
+      "workers": 1,
+      "axioms": [
+        "'FriedlandSector71Packed.oldRows' depends on axioms: [propext, Quot.sound]"
+      ],
+      "oleanSHA256": "ef39b5643014cb87924394ca0c8d1c8fd29a7400f40dac834acb75b039c0f867"
+    },
+    {
+      "module": "FriedlandSector71Ranks",
+      "source": "FriedlandSector71Ranks.lean",
+      "sha256": "748625f639a837f4beb51cdf8272a5b02cc48e0d50623a20b658fb5e5594555d",
+      "bytes": 1862,
+      "exit": 0,
+      "seconds": 4.48,
+      "peakMiB": 5950,
+      "checkedUTC": "2026-12-03T03:09:59.230165+00:00",
+      "warningsAsErrors": true,
+      "workers": 1,
+      "axioms": [
+        "'FriedlandSector71Ranks.localKernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandSector71Ranks.globalKernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "oleanSHA256": "39573e141f95d29bb65230701da294688d5bb08d1426a9deccb89b1b994baa57"
+    }
+  ],
+  "prior": {
+    "FriedlandPackedDefs": {
+      "sha256": "e1ddf66a9e59130d57c58b76e116b77737f85dfc919e13f25b776a31179ae34b",
+      "oleanSHA256": "d663cab704acfe10188b15af6a2629570df84cad5d0093015467d3fccadd7738"
+    },
+    "FriedlandPackedDiagonal": {
+      "sha256": "c58b1719b2318d88c2f90815d66ea6302692ea88f68f33930b01b6033bdd01e5",
+      "oleanSHA256": "b564bc3b39115b7123cf27f742a55adb9520ab85d156096dd4f476a2cd3b31e1"
+    },
+    "FriedlandPackedRows": {
+      "sha256": "baac4a367062c6a15a45b807a08924f871ff41d0ff2b4f0ee28c4cfc814b99f3",
+      "oleanSHA256": "c20756867e2442a2462d170313757aea6ce22537a509bc57bd369d6fdf4e22a3"
+    },
+    "FriedlandMixedRanks": {
+      "sha256": "cdac709e18ac5c56deb8c74205601b548da7830705016420fcecc75a9231b987",
+      "oleanSHA256": "541e63ea244c49473e669dd581330c96ce870b657bbfc6f57965029dc69e14f6"
+    },
+    "FriedlandBinaryRows": {
+      "sha256": "68336e013647f28735edc031a48ff3ab84574bded374fd6afa530135808eb4af",
+      "oleanSHA256": "14289686c72c0a7c25b42f307c7020a2327d74f8316673fc127d401cd4a7d6fb"
+    },
+    "MixedCapData": {
+      "sha256": "bf104912554949d5f1433f3c93ca85a87ac525592df4976876a05b327e61b7e5",
+      "oleanSHA256": "cc3922959a11fc771fd39202ca9260486e112a6b244010459eb082eefba5a6f6"
+    },
+    "MixedCapReadTools": {
+      "sha256": "5fa59b5fcfb8ffd922bde5306092256dbf7789ffb41305947d38dd4b7ab7614c",
+      "oleanSHA256": "7b6cb2db3ba22ded8ec7001ea55e5373d5f254bc20794653943cdb73a3002ea9"
+    }
+  },
+  "priorPackedReceiptSHA256": "903ff769d755e626c4d40ef16c2ea45e98f911e7dfd379bbcf29599128ad9326",
+  "inputReceiptSHA256": "4d43dd54d7f5c3890dc4d7839099829dbdf11c5cef1d98dafc5c2d8ccefcdd11",
+  "generatorSHA256": "646aabfaf025cbd3e07b7ee5cfc78ce6d438032b5f8d440de5b19e871163a732",
+  "checkedUTC": "2026-12-03T03:12:52.643241+00:00"
+}

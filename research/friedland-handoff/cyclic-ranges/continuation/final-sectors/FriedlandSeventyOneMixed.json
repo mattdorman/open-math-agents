@@ -1,0 +1,21 @@
+{
+  "source": "FriedlandSeventyOneMixed.lean",
+  "sha256": "966d982cf9ec859d9d6719186852b65d631ec092fab891b8a720e5eefbe3d629",
+  "bytes": 9256,
+  "exit": 0,
+  "workers": 1,
+  "warningAsErrors": true,
+  "lean": "4.33.1",
+  "frozenBaseSource": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+  "frozenBaseOlean": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+  "seconds": 6.68,
+  "peakMiB": 5943,
+  "utc": "2026-12-03T03:04:39.992801+00:00",
+  "axioms": [
+    "'FriedlandSeventyOneMixed.full_packet_h' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventyOneMixed.mixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventyOneMixed.partial_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandSeventyOneMixed.all_class71' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "oleanSHA256": "bf46c37b5af3a2a193c1ea4ec8102e6b0856e1d23cdbe85189922ce9d12f1558"
+}

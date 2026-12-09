@@ -1,0 +1,23 @@
+{
+  "source": "FriedlandCyclicBase.lean",
+  "sourceSHA256": "64076d34e7481ef57f151f3aca51a776f4e354097accca532ac480f1a927460e",
+  "bytes": 127326,
+  "compilerInputSHA256": "5889a630721bf4d5ec710b642dd1402b10934b7c00fb690be930563200760502",
+  "logicalModule": "FriedlandCyclicBase",
+  "objectSHA256": "75a9f07e4029350b912d1cf69948bf53f7163130d34e0f2d9919faa0ff2fe697",
+  "auditAppend": "\n#print axioms FriedlandCyclicFamily.Friedland430Leading.from_last\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "exit": 0,
+  "warningsAsErrors": true,
+  "workers": 1,
+  "seconds": 34.81,
+  "peakMiB": 6072,
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "verifiedUTC": "2026-12-02T21:22:32.078084+00:00",
+  "onlyImport": "FormalConjectures.Arxiv.\u00ab0805.3777\u00bb.TensorRank",
+  "theoremReadback": "FriedlandCyclicFamily.Friedland430Leading.from_last"
+}

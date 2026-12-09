@@ -1,0 +1,57 @@
+{
+  "source": "Friedland511.lean",
+  "sourceSHA256": "dbe7982b274115c1675589ede921245b757f5901a66bdac6a500d95f421d3db4",
+  "bytes": 469850,
+  "audit": "Friedland511Audit.lean",
+  "auditSHA256": "30b44c74f4eeb1d455c024b2ad31bb32777542c409a10a96f86becc76996b259",
+  "shape": [
+    10,
+    511,
+    4466,
+    4578
+  ],
+  "theorem": "Friedland511.rank",
+  "p": 9157,
+  "omega": 36,
+  "h": 13,
+  "D": 532,
+  "m": 40,
+  "canonicalSHA256": "d833ce8138f02a2a3248fec0fce542e383b6c6f7d645b3d2248479d35ecec0ac",
+  "graphSHA256": "d1d2400e81e3966c537a4f18bc762be4932eb5b9f732872a6cb8f9cbef25a7cb",
+  "quotientSHA256": "2fe27ec6168d8f14e941c24d8f7afc9f58d67182b24ee010fd3bb97d77682c2c",
+  "exit": 0,
+  "seconds": 206.46,
+  "peakMiB": 6826,
+  "onlyImport": "FormalConjectures.Arxiv.«0805.3777».TensorRank",
+  "pinnedFormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "logicalModule": "Friedland511",
+  "compilerInputSHA256": "30b44c74f4eeb1d455c024b2ad31bb32777542c409a10a96f86becc76996b259",
+  "oleanSHA256": "63b7df7ef8aeb227bb9f34bbb38e9134b949dd7d6e0aaf3fb0186155e681e08b",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "auditAppend": "\n#print axioms Friedland511.rank\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ordinaryMinor": 5374,
+  "packetSchedule": [
+    {
+      "copies": 14,
+      "groups": 8,
+      "shared": 7,
+      "points": 327,
+      "width": 319,
+      "minor": 3585
+    }
+  ],
+  "parameterCount": {
+    "numerator": 22821260,
+    "denominator": 4985,
+    "ceiling": 4578,
+    "slack": 70
+  },
+  "verifiedUTC": "2026-12-02T20:06:21.561815+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "inputs": {
+    "FriedlandTwoFifthsPropagation": {
+      "sourceSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "verifiedObject": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca"
+    },
+    "FriedlandRationalLines": {
+      "sourceSHA256": "89a88f0e6a313c076c79336fda566eef672670dcf7a93c001c2a2f9fdd24fbfd",
+      "verifiedObject": "a438bc710eac2202c1795474c8031edfb8492c5bab97f009ea81c8a2afe6a92d"
+    }
+  },
+  "sourceImportsRewrittenFrom": {
+    "FriedlandStableResidues": "aa935bfc4c663845b106442fb134155e2d09ffc0999af167c4b69c114d36b5dd",
+    "FriedlandRationalPhases": "b0559f5800fd53496372d9c097145358db1bd9f4e63b192621a7ab9f4880497d"
+  },
+  "publicModules": [
+    {
+      "source": "FriedlandStableResidues.lean",
+      "sha256": "433001327e030add55226ce37ecc09e179a8de597ce4c121d9bee45002fa7b17",
+      "oleanSHA256": "50c3c72e1e781c4815174d23fae3d2f9a6c5016ac1d56ba376ff34c75d7c347f",
+      "seconds": 4.68,
+      "peakMiB": 5940,
+      "exit": 0,
+      "axiomReadbacks": {
+        "FriedlandStableResidues.eventual_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "FriedlandRationalPhases.lean",
+      "sha256": "336ce6eab7369d50d469483661d4620da44f544137fc14d966e9f0a87a18a305",
+      "oleanSHA256": "8e227065129549fd2482137027e44d76f4e47c85391a07602ba3466c20b3fd2f",
+      "seconds": 4.35,
+      "peakMiB": 5925,
+      "exit": 0,
+      "axiomReadbacks": {
+        "FriedlandRationalPhases.periodic": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FriedlandRationalPhases.exact_on_period": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandRationalPhases.interior_phase": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FriedlandRationalPhases.two_fifths": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "verifiedUTC": "2026-12-02T22:29:42.248410+00:00"
+}

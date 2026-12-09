@@ -1,0 +1,31 @@
+Exact rank on the class b=70 modulo 120
+
+For every n≥0, the generic complex CP rank of a 10×(120n+190)×j tensor is 1075n+1702 at every third width
+
+  1032n+1693 ≤ j ≤ 1032n+1702.
+
+These ten widths are precisely the dimension-count plateau at that rank. Its upper width is the two-fifths target floor(43(b+8)/5). For example, 10×790×6862 has rank 7077, and that rank holds through the consecutive third widths 6853–6862.
+
+For all critical b≥193 the predicted generic rank is now proved outside the three residues 23, 71 and 95 modulo 120. It is also proved at every b from 193 through 790. Resolving the entire two-fifths ray is equivalent to the following three remaining families.
+
+  b=120m+23, j=1032m+266, rank=1075m+206, m≥7.
+  b=120m+71, j=1032m+679, rank=1075m+636, m≥6.
+  b=120m+95, j=1032m+885, rank=1075m+851, m≥6.
+
+Proof modules
+
+FriedlandSeventyMixed.lean uses eight complete packets and one fractional packet. Each induction over the fractional packet advances two periods. Two ordinary points in the cross sector cover its parameter deficit. The other sector is one fixed augmented tangent with dimensions (10,240,190), 148 ordinary points, 45 middle-axis fibres and 2002 third-axis fibres.
+
+FriedlandCapTwo.verified certifies this fixed tangent. Its formal reduction uses a 250-dimensional common space over the field with two elements and three groups of independent constraints of sizes 250, 250 and 246. The binary data, the rank tests, the lift to complex tensors, and the passage from the data to the required geometric tangent are checked in Lean.
+
+FriedlandSeventySolved.lean imports the actual finite-cap proof. Its rank theorem at line 13 and plateau theorem at line 16 are unconditional. The 117 resolved residue classes are at line 19, the exact remaining equivalence is at line 26, and complete coverage through 790 is at line 29.
+
+Replay
+
+With the two-fifths handoff checked out, a prepared formal-conjectures checkout at 9097e2f90e66d2f6244209cb1c07f7120d17ec53, and Lean 4.33.1, run the following from the class-70 directory, supplying the indicated paths.
+
+  python3 -B replay.py /path/to/formal-conjectures /path/to/research/friedland-handoff /path/to/build --lean /path/to/lean
+
+The runner first checks the previously published finite-seeds proof graph, then follows the 37 local modules in class-70-manifest.json. It verifies the source digest at every step, uses one worker with warnings as errors, and saves digest-bound receipts so interrupted runs can resume. A cached module is reused only if its source, directly imported proof objects, compiler, pinned upstream and own object digest all match.
+
+All five final axiom readbacks contain only propext, Classical.choice and Quot.sound. The final source SHA-256 is 65d8a2e50ab287d2ab6bb74cadd6ce7f9f8169356801ef768c4be078fa0fd16e.

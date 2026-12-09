@@ -1,0 +1,22 @@
+{
+  "source": "verify_direct.cpp",
+  "sourceSHA256": "e06695815ed79993e39978fe108f20896d91dd77f45f3d59a026e1bc651464f4",
+  "standard": "C++17",
+  "compile": [
+    "c++",
+    "-O2",
+    "-std=c++17",
+    "verify_direct.cpp",
+    "-o",
+    "verify_direct"
+  ],
+  "run": [
+    "./verify_direct"
+  ],
+  "exit": 0,
+  "stdout": [
+    "field=3853 characters=3852 identity_arm_rank=438 physical_marks_checked=3852",
+    "direct_packet_rank=2240 determinant_mod_3853=2367 last_packet_rank=440",
+    "coupled_rank=38520 coupled_rows=38528 third_dimension=3766"
+  ]
+}

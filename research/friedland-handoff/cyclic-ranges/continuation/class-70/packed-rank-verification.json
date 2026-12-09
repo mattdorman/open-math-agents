@@ -1,0 +1,216 @@
+{
+  "checker": "Lean 4.33.1, one worker, warnings as errors",
+  "charts": 193,
+  "local_columns": 240,
+  "local_tests_per_chart": 241,
+  "global_rows": 750,
+  "global_columns": 746,
+  "generator": "generate_packed_ranks.py",
+  "generator_sha256": "8f38c6f477b7b769a7c4434f5b976d8b72c38e66d2a6a3103e8145282c73b87c",
+  "reproduced_sources": 16,
+  "reproduced_bytes": 3241767,
+  "generator_readback": "regenerated from MixedCapData.lean and compared byte-for-byte",
+  "modules": [
+    {
+      "source": "FriedlandBinaryRows.lean",
+      "sha256": "68336e013647f28735edc031a48ff3ab84574bded374fd6afa530135808eb4af",
+      "exit": 0,
+      "seconds": 2.17,
+      "peakMiB": 2832,
+      "oleanSHA256": "14289686c72c0a7c25b42f307c7020a2327d74f8316673fc127d401cd4a7d6fb",
+      "axioms": [
+        "'FriedlandBinaryRows.rowZero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "FriedlandPackedDefs.lean",
+      "sha256": "e1ddf66a9e59130d57c58b76e116b77737f85dfc919e13f25b776a31179ae34b",
+      "exit": 0,
+      "seconds": 0.23,
+      "peakMiB": 403,
+      "oleanSHA256": "d663cab704acfe10188b15af6a2629570df84cad5d0093015467d3fccadd7738",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandPackedRows.lean",
+      "sha256": "baac4a367062c6a15a45b807a08924f871ff41d0ff2b4f0ee28c4cfc814b99f3",
+      "exit": 0,
+      "seconds": 2.22,
+      "peakMiB": 2838,
+      "oleanSHA256": "c20756867e2442a2462d170313757aea6ce22537a509bc57bd369d6fdf4e22a3",
+      "axioms": [
+        "'FriedlandPackedRows.selector_digit' depends on axioms: [propext, Quot.sound]",
+        "'FriedlandPackedRows.component_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandPackedRows.kernel_of_packed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "FriedlandPackedDiagonal.lean",
+      "sha256": "c58b1719b2318d88c2f90815d66ea6302692ea88f68f33930b01b6033bdd01e5",
+      "exit": 0,
+      "seconds": 2.98,
+      "peakMiB": 2825,
+      "oleanSHA256": "b564bc3b39115b7123cf27f742a55adb9520ab85d156096dd4f476a2cd3b31e1",
+      "axioms": [
+        "'FriedlandPackedRows.diagonal_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandPackedRows.kernel_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "MixedCapData.lean",
+      "sha256": "bf104912554949d5f1433f3c93ca85a87ac525592df4976876a05b327e61b7e5",
+      "exit": 0,
+      "seconds": 5.2,
+      "peakMiB": 5793,
+      "oleanSHA256": "cc3922959a11fc771fd39202ca9260486e112a6b244010459eb082eefba5a6f6",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRankData.lean",
+      "sha256": "e0d9d6a229a316bb79e49f8cc79402e28ec6932e42d79d4e84f51200a5c719f7",
+      "exit": 0,
+      "seconds": 4.25,
+      "peakMiB": 5861,
+      "oleanSHA256": "3e6af00f3f10bddec6b69f5ceee6b9e1b5ad8bf208e03fa217f861cfc2a4acac",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank00.lean",
+      "sha256": "82503a3b404102a62f21527902bf149584f9bd2ae4ff0b6188e4cc3606a959eb",
+      "exit": 0,
+      "seconds": 20.68,
+      "peakMiB": 6270,
+      "oleanSHA256": "e43d7fb2a77991482c61e49e0e0ee8b56844417eb90c2284da0f841dbfdd9c10",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank01.lean",
+      "sha256": "472f680dbb2f34eac9163bfd762ac2b459350ff8580a75131245e720e243302e",
+      "exit": 0,
+      "seconds": 20.5,
+      "peakMiB": 6303,
+      "oleanSHA256": "f1fa857799d3942bbca9ba6081644e1664a6639a528e6b1d2a203854cb7ae338",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank02.lean",
+      "sha256": "ec4fec3945ce13766b4dc88d0ddd6c5e8033ea8c424f1867bdc2084510dcc4e0",
+      "exit": 0,
+      "seconds": 20.25,
+      "peakMiB": 6291,
+      "oleanSHA256": "de1d75ecc52a849276a32ea8cfa8ac32653a9989663b60edf811dd6794708a07",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank03.lean",
+      "sha256": "e55a978cd28288729126cb0580da3a7e0de3ce25c35e3fb3650551ed700c43e6",
+      "exit": 0,
+      "seconds": 20.26,
+      "peakMiB": 6309,
+      "oleanSHA256": "f965e0e37e9bcea5925a9d68774b46ce6829de54cd2a24976860d24f7e9dc7ea",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank04.lean",
+      "sha256": "1a8299ee7e3ad2a6a0323faa0212b065092b9a9dd742e9b67f3b78111c4436c1",
+      "exit": 0,
+      "seconds": 20.33,
+      "peakMiB": 6292,
+      "oleanSHA256": "73897f6981c9d57cda3a51d3b72f889bd07849b4b0c576fb7cea36d7cf02e901",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank05.lean",
+      "sha256": "579ca8329174e55d67ef7306491f4ad287a95cdcca059f63f93bbcd7044ac5c7",
+      "exit": 0,
+      "seconds": 21.0,
+      "peakMiB": 6290,
+      "oleanSHA256": "68b8f8d7e73ce33489c25fc46708903763ad9e812301d375e90ed07d8138c85c",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank06.lean",
+      "sha256": "e698df6dd77dfc2a60ce0d42aa8503c8627464df4fdbf7dc915984ba37726d08",
+      "exit": 0,
+      "seconds": 21.53,
+      "peakMiB": 6281,
+      "oleanSHA256": "04ff47254bd2a17fc65ba910498028a14217d8bf9b9a2f4af2ef633667ad6edf",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank07.lean",
+      "sha256": "32f1f9c81227578f34e61ed18404c87a96b9e2faba263451e0a294f9e978e29d",
+      "exit": 0,
+      "seconds": 20.22,
+      "peakMiB": 6301,
+      "oleanSHA256": "4377692f3aeb56ad1b5a3c664a46e74abbc60852e8094a4f7912fe3ea3bb7122",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank08.lean",
+      "sha256": "4ceea03a21f9c744b2dd1bdb8b20cb01dc8a3b6627a3bef8f36cd645e73a1d2f",
+      "exit": 0,
+      "seconds": 20.09,
+      "peakMiB": 6286,
+      "oleanSHA256": "192428dbd4c21cb224e6592b29225be173563ec744deeddcffb7fce3222a5d46",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank09.lean",
+      "sha256": "88db25b4f73499ee2254cf283e8e4cfc19ba7792080c56051aa3d68b58bb4074",
+      "exit": 0,
+      "seconds": 19.79,
+      "peakMiB": 6277,
+      "oleanSHA256": "14226ab4017bdcaa61870c021461f7398bc564f48f47bff7bb9d8aaab9fb7cad",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank10.lean",
+      "sha256": "890540bcd56037dbb9635629ec1dbb844a52539e9b5332edbfc85db8d48ea2f6",
+      "exit": 0,
+      "seconds": 19.81,
+      "peakMiB": 6298,
+      "oleanSHA256": "b3d7f2f9f59b15301d3302cf208edc25f47b4eaa8d6dfd5602295e8895b3a0c7",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank11.lean",
+      "sha256": "3a3eff59dd14c28159655b85bd031dfd1c3faab59dfd7bf9c961be5b1b8294e4",
+      "exit": 0,
+      "seconds": 19.49,
+      "peakMiB": 6279,
+      "oleanSHA256": "1853c407bb65f5075a4c7b5ec5bfd23c27e883f6809f72b52844082dcc8d8a74",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRank12.lean",
+      "sha256": "b7e555e499e55e18ad46d69ce3b0da238b586a7a687d7607fff59a4ca29783e3",
+      "exit": 0,
+      "seconds": 5.18,
+      "peakMiB": 6128,
+      "oleanSHA256": "d6624ba3d5f0ec14508cb27fae0506ed731f229cbd9f19d6d951264e07eecafc",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedGlobalRank.lean",
+      "sha256": "ef9de8b9fda12b3fafb76b372d0df54a7f0e486c3b9510dd929ab067992d6c99",
+      "exit": 0,
+      "seconds": 10.17,
+      "peakMiB": 8181,
+      "oleanSHA256": "c35ffe229e6008b56320ec1c026c7875dbc36893d8d4888bcb6e7d37d5005a46",
+      "axioms": []
+    },
+    {
+      "source": "FriedlandMixedRanks.lean",
+      "sha256": "cdac709e18ac5c56deb8c74205601b548da7830705016420fcecc75a9231b987",
+      "exit": 0,
+      "seconds": 4.45,
+      "peakMiB": 6004,
+      "oleanSHA256": "541e63ea244c49473e669dd581330c96ce870b657bbfc6f57965029dc69e14f6",
+      "axioms": [
+        "'FriedlandMixedRanks.localKernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandMixedRanks.globalKernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ]
+}

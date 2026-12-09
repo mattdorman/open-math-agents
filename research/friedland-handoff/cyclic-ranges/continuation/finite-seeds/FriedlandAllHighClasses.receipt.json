@@ -1,0 +1,14 @@
+{
+  "source": "FriedlandAllHighClasses.lean",
+  "sourceSHA256": "0eed66c32ac27930cddc58fac0c1cc7adda0fc38fd8901d5d2d92018682a7766",
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 4.56,
+  "peakMiB": 5913,
+  "verifiedUTC": "2026-12-02T22:06:05.807097+00:00",
+  "axioms": [
+    "'FriedlandExactSectors.all_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "objectSHA256": "03b5faf2eb7dd76248187407c5b2abf7237ddb53a9ba5237d948902b6486b1e9"
+}

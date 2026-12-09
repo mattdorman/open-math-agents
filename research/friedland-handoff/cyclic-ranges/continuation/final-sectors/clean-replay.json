@@ -1,0 +1,481 @@
+{
+  "compiler": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "name": "FriedlandKnownUnbalanced",
+      "sourceSHA256": "4ef438f2447edd612d8bd1bf0d78dfa616c72088e84f05a50eee6debcac62ca8",
+      "oleanSHA256": "be43016595c762e1228be00cc73a9c2e3a413c4fc3ded4617c01c168443f17f6",
+      "seconds": 7.12,
+      "axioms": {}
+    },
+    {
+      "name": "FriedlandSeventyOneMixed",
+      "sourceSHA256": "966d982cf9ec859d9d6719186852b65d631ec092fab891b8a720e5eefbe3d629",
+      "oleanSHA256": "bf46c37b5af3a2a193c1ea4ec8102e6b0856e1d23cdbe85189922ce9d12f1558",
+      "seconds": 6.61,
+      "axioms": {
+        "FriedlandSeventyOneMixed.full_packet_h": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSeventyOneMixed.mixed_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSeventyOneMixed.partial_of_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSeventyOneMixed.all_class71": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "TwentyThreePreparation",
+      "sourceSHA256": "8b418631eeeef4087fa9ddd8f73d79e237842c673f9ab920d1d4bebf6934edbd",
+      "oleanSHA256": "7784d0f434632f989c7dd3cf332a73b5c1aa6f42a6cfdd443338b7d6965140d3",
+      "seconds": 6.24,
+      "axioms": {
+        "FriedlandTwentyThree.starts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTwentyThree.fill_right": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTwentyThree.plateau_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTwentyThree.finish": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandTwentyThreeMixed",
+      "sourceSHA256": "f34b2669f0850e4e70ff34423c72fdaf7fddc0ddf4d3e9842d4c2d125105add5",
+      "oleanSHA256": "368a60acd979391804312c304a8b90581af92f9a234b1f719ca0535cd629cccf",
+      "seconds": 4.55,
+      "axioms": {
+        "FriedlandTwentyThree.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTwentyThree.partial_of_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTwentyThree.all_ranks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTwentyThree.plateau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandTwentyThree.all_class23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandNinetyFiveMixed",
+      "sourceSHA256": "b2d22e5a51c684dfa0341bc9141a1baf171d2289e5432bdae05d2a1deb4c222d",
+      "oleanSHA256": "33b4a879d1a876ed809293df7ac4c83a5023fa40e7fb023b1b60ece218ecee6b",
+      "seconds": 5.16,
+      "axioms": {
+        "FriedlandNinetyFiveMixed.extended_right": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandNinetyFiveMixed.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandNinetyFiveMixed.top_room": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandNinetyFiveMixed.all_class95": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandThreeRemaining",
+      "sourceSHA256": "1b5b1e63fea07db54679773e87a97991bf8939a6d2e2430aeff1de5d74393646",
+      "oleanSHA256": "572025ddd38b3d5a7a215c685782f4bf340c5c38632b2410f8616d2f8a913bdd",
+      "seconds": 4.4,
+      "axioms": {
+        "FriedlandCompleteLine.critical_of_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "SectorStarGeometry",
+      "sourceSHA256": "b03741b46dda13c3d21a39b21c058ca944a13b4c51acb1753369c0b17548ed7c",
+      "oleanSHA256": "cee0388c599d6c8fc9c32c58c4051b0f64fc646d002945e8bcb73fe7589b8237",
+      "seconds": 4.64,
+      "axioms": {
+        "FriedlandSectorStar.of_reduced": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "SectorStarCap",
+      "sourceSHA256": "4688f880ec19bea221a05d0f0b78ed93eab05a45f8b4d843afdca211215c9e92",
+      "oleanSHA256": "73608ea53eeee0a6529fa50f8491c867ebf6dbf9eb8e09d6f86901af282b7d27",
+      "seconds": 4.79,
+      "axioms": {
+        "FriedlandSectorStar.cap_of_reduced": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSectorStar.class71": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "Sector71Data",
+      "sourceSHA256": "6acb2dd76148de9a39f23cd98fd92198a6a973dc292494d541310b28762a0b84",
+      "oleanSHA256": "44bcc51e6c0d4c5fe456de29b85b6cc1b97e4a7d91b85a10e1881bd4e993ca44",
+      "seconds": 5.59,
+      "axioms": {}
+    },
+    {
+      "name": "Sector71Logic",
+      "sourceSHA256": "51c40dc5adc4c573b72e3e86b78293e7a21389cbbe7d1548497d3112890ae88a",
+      "oleanSHA256": "d7baf24053f69ced3d81ccdff6c4c932a0e5f232b41b301508cb562317df36ab",
+      "seconds": 4.97,
+      "axioms": {
+        "FriedlandSector71Logic.reduced": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "Sector71ReadTools",
+      "sourceSHA256": "1c026805a17807ba3d7c16c39ead13dc89dd7b6d4bf0d3826d3278f6b830b8f6",
+      "oleanSHA256": "eb564a747029dcb074b534a472de3255b806e4dbb35190ccacd4af0c3e75ba58",
+      "seconds": 4.4,
+      "axioms": {}
+    },
+    {
+      "name": "Sector71SimpleReads",
+      "sourceSHA256": "cfe3f557c0562f9f9a91b4c547ea599d7bbd6769861660dd20fe8984f4998b1d",
+      "oleanSHA256": "3e28e5d866cdcc020c1ec1a193d005ad304c4ea2101a82ec491044a553ca6197",
+      "seconds": 167.92,
+      "axioms": {
+        "FriedlandSector71Readbacks.sampleBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.extraBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.groupBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.freeBound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.basisFree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.columnBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.weightBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.charBits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Readbacks.commonBound": []
+      }
+    },
+    {
+      "name": "Sector71LocalKills",
+      "sourceSHA256": "d6f3a6a31acfab5d8da0cef9fd7b9035de57656ceb899aa72f2aa39bd1e618f2",
+      "oleanSHA256": "253527f8f1438c26c62ab72336e374ed24edf336bf66cfe428f0b0641b216a64",
+      "seconds": 80.09,
+      "axioms": {
+        "FriedlandSector71Readbacks.basisKills": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "Sector71Readbacks",
+      "sourceSHA256": "9a61c29066398e8d6a08f4bbb9b8e81f15b2bed8eb7293375ab2d52dc1ed6657",
+      "oleanSHA256": "0354c19cb95706d4a2e161574d01f30c4521d0a545c330f34dbb33787a7f4e43",
+      "seconds": 4.47,
+      "axioms": {
+        "FriedlandSector71Readbacks.verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "Sector71PackedInverses",
+      "sourceSHA256": "bdd901bffec66db510e0a72c7d2f74ec346819edc89bdd611f907e1b25545f4e",
+      "oleanSHA256": "0a8996f4ea4aa603f5da79dfe9eae888d34a16a5d862f6ae21b1db70eb5cbf35",
+      "seconds": 11.66,
+      "axioms": {
+        "FriedlandSector71Packed.freshPacked": [
+          "propext"
+        ],
+        "FriedlandSector71Packed.globalPacked": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "name": "Sector71PackedMatches",
+      "sourceSHA256": "bf85f5d866ed3b6410625bdbc1f27b9c2a836c0e63712bd936f6d9be1e6050d9",
+      "oleanSHA256": "ef39b5643014cb87924394ca0c8d1c8fd29a7400f40dac834acb75b039c0f867",
+      "seconds": 31.12,
+      "axioms": {
+        "FriedlandSector71Packed.oldRows": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandSector71Ranks",
+      "sourceSHA256": "748625f639a837f4beb51cdf8272a5b02cc48e0d50623a20b658fb5e5594555d",
+      "oleanSHA256": "39573e141f95d29bb65230701da294688d5bb08d1426a9deccb89b1b994baa57",
+      "seconds": 4.64,
+      "axioms": {
+        "FriedlandSector71Ranks.localKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSector71Ranks.globalKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandCap71",
+      "sourceSHA256": "df62e7eac5ae0d73101f72ab4dd78cb2373c183f8035445435d3797cc60cdb39",
+      "oleanSHA256": "24051c939cdf33ff34f4b182d157c7909973124fb60bb1f4ae19dc5a055464df",
+      "seconds": 4.7,
+      "axioms": {
+        "FriedlandCap71.verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandFinalArithmetic",
+      "sourceSHA256": "b95e1cc91242ad5790a76d67228fb983205a7a7b8e24e546c11228e6277c2708",
+      "oleanSHA256": "4f4f3830daedd6ff3612eb1b6b6e78c0da572af08cf26c41dab6e3cc26bf3bf7",
+      "seconds": 4.85,
+      "axioms": {
+        "FriedlandCompleteLine.count_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandCompleteLine.count_period": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandCompleteLine",
+      "sourceSHA256": "a647dbee248ebbcb1602386c180980481afc7057815dbb8eeb2a5729a37ccdfd",
+      "oleanSHA256": "8dec3db1bcafdd09c6e5b9f0d739eedddb70f419b84d8416d58a2eb2561235ad",
+      "seconds": 4.59,
+      "axioms": {
+        "FriedlandCompleteLine.critical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandCompleteLine.explicit_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandCompleteLine.period": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandCompleteLine.project": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandSeventyOnePlateau",
+      "sourceSHA256": "bc03f19d6b325beb3d9c99bd38fd99494e0aa0e6817d1acc5e41434912b1d528",
+      "oleanSHA256": "6d89aaa8a166c9b25c055dceca037180a485e4468198a3f5f1caf6cd590cc89a",
+      "seconds": 5.21,
+      "axioms": {
+        "FriedlandSeventyOneMixed.plateau_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandSeventyOneMixed.plateau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandNinetyFivePlateau",
+      "sourceSHA256": "9dd70cefb0385582e3d9ca30537be67d1906232ca51f900f726a208f3b8deb7a",
+      "oleanSHA256": "101cc212dc106815906d21592b7e2ab97c0a64c92aabfe8091bcd07f50e988c2",
+      "seconds": 5.58,
+      "axioms": {
+        "FriedlandNinetyFiveMixed.plateau_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandNinetyFiveMixed.plateau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandNinetyFiveMixed.all_class95_plateau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandFinalPlateaus",
+      "sourceSHA256": "59515265baa52b93453fd311ed43572121d9f1d19ac2ee533644f9e6640953a4",
+      "oleanSHA256": "34e28f0f87aaefa59d3977d9ab3af52a5fe656fddf0ead9add52b1de3784b8e6",
+      "seconds": 4.56,
+      "axioms": {
+        "FriedlandCompleteLine.plateau23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandCompleteLine.plateau71": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandCompleteLine.plateau95": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandBelowRange",
+      "sourceSHA256": "f42b3e3b248d766cdf6d3b605f1d7e1dbe669cf16d3fed199b38f2e8551e2f14",
+      "oleanSHA256": "3510369f2a8625bd0c74aef303847a6597a5d5fa0e5af4d91427bb765486a0f1",
+      "seconds": 4.56,
+      "axioms": {
+        "FriedlandCompleteLine.small_middle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandCompleteLine.below_critical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "FriedlandAllMiddleWidths",
+      "sourceSHA256": "2e9545324552abfc8c38f5df6be96a60bbf97f2b026742ab47f2db1e0b097085",
+      "oleanSHA256": "8d782916cb2d6c59c887011104891801286a92003a97bb789b2ab6bbd9dcc65e",
+      "seconds": 4.98,
+      "axioms": {
+        "FriedlandCompleteLine.all_widths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "criticalLineVerified": true,
+  "smallWidthsVerified": true,
+  "cleanBuild": true,
+  "priorCacheMatched": 52,
+  "newModuleCount": 24,
+  "elapsedSeconds": 397.63,
+  "sourceManifestSHA256": "f78b49b26536963b60c78bec903780d8932bbcf31cc240f0c638123ffda48f84",
+  "replaySHA256": "d4e1d1d46046444988fe92beeee596f3679da7c7ea588d82c8514bf66edfb87f"
+}

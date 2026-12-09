@@ -1,0 +1,44 @@
+{
+  "source": "FriedlandTwentyThreeMixed.lean",
+  "sourceSHA256": "f34b2669f0850e4e70ff34423c72fdaf7fddc0ddf4d3e9842d4c2d125105add5",
+  "objectSHA256": "368a60acd979391804312c304a8b90581af92f9a234b1f719ca0535cd629cccf",
+  "directDependencies": {
+    "TwentyThreePreparation": "7784d0f434632f989c7dd3cf332a73b5c1aa6f42a6cfdd443338b7d6965140d3",
+    "FriedlandSeventyOneMixed": "bf46c37b5af3a2a193c1ea4ec8102e6b0856e1d23cdbe85189922ce9d12f1558"
+  },
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "seconds": 4.7,
+  "peakMiB": 5914,
+  "version": "4.33.1",
+  "upstream": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "axioms": {
+    "FriedlandTwentyThree.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandTwentyThree.partial_of_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandTwentyThree.all_ranks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandTwentyThree.plateau": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandTwentyThree.all_class23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checkedUTC": "2026-12-03T03:05:05.490393+00:00"
+}

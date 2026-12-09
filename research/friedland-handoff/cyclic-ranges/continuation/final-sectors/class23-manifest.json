@@ -1,0 +1,59 @@
+{
+  "scope": "Shared-cap implication for the full residue-23 two-fifths sector and its complete ten-width plateaus",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "dependencySources": {
+    "FriedlandSeventyOneMixed.lean": "966d982cf9ec859d9d6719186852b65d631ec092fab891b8a720e5eefbe3d629",
+    "FriedlandSeventyMixed.lean": "ace23848baa8cdfc5ecabefea4de42f1745fd9597dcb67a293d89ad658c29c3b",
+    "FriedlandTwoFifthsPropagation.lean": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63"
+  },
+  "modules": {
+    "TwentyThreePreparation.lean": {
+      "sha256": "8b418631eeeef4087fa9ddd8f73d79e237842c673f9ab920d1d4bebf6934edbd",
+      "objectSHA256": "7784d0f434632f989c7dd3cf332a73b5c1aa6f42a6cfdd443338b7d6965140d3",
+      "directDependencies": {
+        "FriedlandTwoFifthsPropagation": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca"
+      },
+      "readbacks": [
+        "FriedlandTwentyThree.starts",
+        "FriedlandTwentyThree.fill_right",
+        "FriedlandTwentyThree.plateau_count",
+        "FriedlandTwentyThree.finish"
+      ],
+      "receiptSHA256": "e5e9f9db564b2c5f1e0af64fb4c788b2eb7042cdab214346b746997b2f84beae"
+    },
+    "FriedlandTwentyThreeMixed.lean": {
+      "sha256": "f34b2669f0850e4e70ff34423c72fdaf7fddc0ddf4d3e9842d4c2d125105add5",
+      "objectSHA256": "368a60acd979391804312c304a8b90581af92f9a234b1f719ca0535cd629cccf",
+      "directDependencies": {
+        "TwentyThreePreparation": "7784d0f434632f989c7dd3cf332a73b5c1aa6f42a6cfdd443338b7d6965140d3",
+        "FriedlandSeventyOneMixed": "bf46c37b5af3a2a193c1ea4ec8102e6b0856e1d23cdbe85189922ce9d12f1558"
+      },
+      "readbacks": [
+        "FriedlandTwentyThree.step",
+        "FriedlandTwentyThree.partial_of_cap",
+        "FriedlandTwentyThree.all_ranks",
+        "FriedlandTwentyThree.plateau",
+        "FriedlandTwentyThree.all_class23"
+      ],
+      "receiptSHA256": "0f43fad33626d2f9612f62d150f811096ef0f5b040e766601adab236e4eaf222"
+    }
+  },
+  "finiteHypothesis": "FriedlandSeventyOneMixed.Cap = Aug 10 240 191 149 0 45 2001",
+  "main": "FriedlandTwentyThree.all_class23",
+  "plateau": "FriedlandTwentyThree.plateau",
+  "family": {
+    "startingLevel": 0,
+    "b": "120n+263",
+    "floorThird": "1032n+2330",
+    "lowerThird": "1032n+2321",
+    "rank": "1075n+2356",
+    "topDimensionSlack": "27n+56"
+  },
+  "example": {
+    "b": 863,
+    "low": 7481,
+    "top": 7490,
+    "rank": 7731
+  }
+}

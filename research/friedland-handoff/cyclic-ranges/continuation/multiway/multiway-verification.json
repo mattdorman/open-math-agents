@@ -1,0 +1,102 @@
+{
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "warningsAsErrors": true,
+  "workers": 1,
+  "frozenBaseSHA256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+  "modules": [
+    {
+      "source": "FriedlandTwoFifthsPropagation.lean",
+      "sha256": "43e3cefbef7cb7c3cc29f8313b5f6f328b2ee799451a5612ea5836471d5b7e63",
+      "bytes": 1306746,
+      "seconds": 276.18,
+      "peakMiB": 13801,
+      "exit": 0,
+      "oleanSHA256": "29fcad4aae9c627bcfb8dfb16136048288a7fcc0bbed8889d4611a673db7a9ca",
+      "axiomReadbacks": {
+        "FriedlandPeriod120.price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandPeriod120.rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandPeriod120.one_below": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandPeriod120.four_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandPeriod120.partition": []
+      }
+    },
+    {
+      "source": "FriedlandMultiway.lean",
+      "sha256": "d5e4ba9409178c7ef7881704d36168a8c9e004c9dcb7cade72e6e264bdf0b62f",
+      "bytes": 5689,
+      "seconds": 5.18,
+      "peakMiB": 5929,
+      "exit": 0,
+      "oleanSHA256": "03ba2bd3921a16993cdf6cb5944754d565ab56ba8ca2cfed8593774bd772e3a4",
+      "axiomReadbacks": {
+        "FriedlandMultiway.max_credit": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FriedlandMultiway.transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "FriedlandMultiwayCofinite.lean",
+      "sha256": "6706b56da3707411512c573b01ae637ccd5822996ae91d876dc5a2a55ad698df",
+      "bytes": 6936,
+      "seconds": 4.6,
+      "peakMiB": 5950,
+      "exit": 0,
+      "oleanSHA256": "f712c9f9b15a062f8a30639e7070409b45d37a46a873182b80eb19ed2166935e",
+      "axiomReadbacks": {
+        "FriedlandMultiway.seed_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandMultiway.cofinite_steps": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandMultiway.rank_by_width": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandMultiway.all_fifty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FriedlandMultiway.solved_classes": []
+      }
+    }
+  ],
+  "goodResidues": 116,
+  "lowerChargeResidues": [
+    23,
+    70,
+    71,
+    95
+  ],
+  "threshold": 1200,
+  "verifiedUTC": "2026-12-02T21:34:15.312195+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "case": 71,
+  "capsource": "ae951c6e8b5846575cd8ed09a48554bdaa28ad03d9573b81f6ab635ba03b3574",
+  "tableSHA256": "6acb2dd76148de9a39f23cd98fd92198a6a973dc292494d541310b28762a0b84",
+  "localRows": 241,
+  "localColumns": 240,
+  "localCharts": 194,
+  "reusedPriorLocal": 193,
+  "newLocalIndex": 148,
+  "globalRows": 750,
+  "globalColumns": 748,
+  "sharedOldGlobalColumns": 746,
+  "insertedGlobalColumns": [
+    296,
+    297
+  ],
+  "generated": {
+    "Sector71PackedInverses.lean": "bdd901bffec66db510e0a72c7d2f74ec346819edc89bdd611f907e1b25545f4e",
+    "Sector71PackedMatches.lean": "bf85f5d866ed3b6410625bdbc1f27b9c2a836c0e63712bd936f6d9be1e6050d9"
+  }
+}

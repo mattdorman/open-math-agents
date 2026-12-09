@@ -1,0 +1,154 @@
+{
+  "pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "compiler": "4.33.1",
+  "perShiftIndependentSweep": [
+    0,
+    120119
+  ],
+  "levels": {
+    "1": {
+      "criticalMiddle": 195,
+      "exceptionalSmallWidths": [
+        0,
+        1,
+        2,
+        73,
+        74,
+        193,
+        194
+      ],
+      "actualSeedWidths": [
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218
+      ],
+      "maximumPartialCharge": 118,
+      "whereMaximumOccurs": [
+        27
+      ],
+      "heightBelow10Inclusive": [
+        195,
+        434
+      ]
+    },
+    "2": {
+      "criticalMiddle": 198,
+      "exceptionalSmallWidths": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        75,
+        76,
+        77,
+        195,
+        196,
+        197
+      ],
+      "actualSeedWidths": [
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221
+      ],
+      "maximumPartialCharge": 120,
+      "whereMaximumOccurs": [
+        29
+      ],
+      "heightBelow10Inclusive": [
+        198,
+        437
+      ]
+    }
+  },
+  "modules": {
+    "RaisedTwoSliceCoordinates": {
+      "source": "RaisedTwoSliceCoordinates.lean",
+      "sourceSHA256": "2f745c90ebb781b6366438f3656321de755a2deac0eda9b28612914125f08a58",
+      "objectSHA256": "6968282664609e8e1636559fec60173b0136cfd244ac8506705d69b719d3b32c",
+      "seconds": 8.0,
+      "peakMiB": 6099,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaisedTwo.all_counts_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.partial_balance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.partial_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.shift_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.initial_height' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.second_tally' does not depend on any axioms"
+      ],
+      "verifiedUTC": "2026-12-03T04:44:30.760993+00:00"
+    },
+    "RaisedTwoSliceUnbalanced": {
+      "source": "RaisedTwoSliceUnbalanced.lean",
+      "sourceSHA256": "c1a3e287e07a3cbb3c53f90506775d41f82ec89cb87c8e79138e7747e64a3c29",
+      "objectSHA256": "0755930930ef4d484e96399382913264ded02495c949a8bae22a1ea7b585025f",
+      "seconds": 4.17,
+      "peakMiB": 5913,
+      "exit": 0,
+      "lean": "4.33.1",
+      "workers": 1,
+      "warningsAsErrors": true,
+      "axioms": [
+        "'FriedlandRaisedTwo.flat_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FriedlandRaisedTwo.all_widths_of_critical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "verifiedUTC": "2026-12-03T04:46:34.502610+00:00"
+    }
+  },
+  "tableSHA256": "c6e5f39793e32df8e3c10934694da977b2d40c5483d4d1361712fdfc3aef7185",
+  "priorManifestSHA256": "278375e634a56539768079aa2ff6f203177cb7d351a4589992a5734cd10ef5c7"
+}

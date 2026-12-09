@@ -1,0 +1,18 @@
+{
+  "source": "FriedlandThreeSliceBand.lean",
+  "sha256": "381fdce6f690662fbd63463a819987b0da8fc397ed8d5fc9782a902da3c71fe2",
+  "oleanSHA256": "887c8be8361276b9486f7d3f8094607187dad12c24a2977098d056e4545002e7",
+  "exit": 0,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "lean": "4.33.1",
+  "checkedUTC": "2026-12-03T12:24:21.354681+00:00",
+  "seconds": 7.35,
+  "axioms": [
+    "'FriedlandThreeSliceBand.packets' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandThreeSliceBand.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandThreeSliceBand.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandThreeSliceBand.band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandThreeSliceBand.all_raised_widths' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

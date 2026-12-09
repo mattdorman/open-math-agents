@@ -1,0 +1,17 @@
+{
+  "source": "RaisedTwoSliceUnbalanced.lean",
+  "sourceSHA256": "c1a3e287e07a3cbb3c53f90506775d41f82ec89cb87c8e79138e7747e64a3c29",
+  "objectSHA256": "0755930930ef4d484e96399382913264ded02495c949a8bae22a1ea7b585025f",
+  "seconds": 4.17,
+  "peakMiB": 5913,
+  "exit": 0,
+  "lean": "4.33.1",
+  "workers": 1,
+  "warningsAsErrors": true,
+  "axioms": [
+    "'FriedlandRaisedTwo.flat_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FriedlandRaisedTwo.all_widths_of_critical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "verifiedUTC": "2026-12-03T04:46:34.502610+00:00"
+}

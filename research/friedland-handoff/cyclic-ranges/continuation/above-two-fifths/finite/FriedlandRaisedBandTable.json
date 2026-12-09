@@ -1,0 +1,23 @@
+{
+  "source": "FriedlandRaisedBandTable.lean",
+  "sha256": "7aabfb34be2f9f79cd427ef62c21ab75e7cbe40219309350d3cf60b73ba5d35b",
+  "exit": 0,
+  "seconds": 13.1,
+  "peakMiB": 6417,
+  "workers": 1,
+  "warningsAsErrors": true,
+  "checkedUTC": "2026-12-03T04:39:04.118302+00:00",
+  "oleanSHA256": "d3080be77e1bd5481ef80236595cd5f716abf5f547dd3174d333a1f804b1c176",
+  "axioms": {
+    "FriedlandRaisedFinite.bands_of_first_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FriedlandRaisedFinite.first_lift_seed_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
